@@ -2,7 +2,7 @@
 
 Open `index.html` through a local web server (the 3D film loads three.js from a CDN, which browsers block on `file://`):
 
-    cd ~/Desktop/Savyy_Website
+    cd webbbbb
     python3 -m http.server 8766
 
 Then visit http://localhost:8766
