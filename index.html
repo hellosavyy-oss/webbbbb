@@ -71,9 +71,11 @@ body.open{overflow:hidden}
 
 /* hero */
 .hero{position:relative;min-height:max(100svh,700px);padding:120px var(--g) 36px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
-.hero h1{position:relative;z-index:2;margin:auto 0;font-size:clamp(54px,11.4vw,188px);line-height:.86;letter-spacing:-.05em;text-align:center}
+.hero h1{position:relative;z-index:2;margin:auto 0;font-size:clamp(54px,9.6vw,164px);line-height:.88;letter-spacing:-.025em;word-spacing:.04em;text-align:center}
 .hero h1 .l{display:block}
 .hero h1 .hl{color:var(--indigo)}
+.hero h1 .inimg{display:inline-block;width:1.15em;height:.72em;border-radius:999px;overflow:hidden;vertical-align:-.02em;transform:rotate(4deg);box-shadow:0 18px 30px -16px rgba(21,18,43,.6)}
+.hero h1 .inimg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .hero h1 .pill{display:inline-block;background:var(--coral);color:var(--ink);border-radius:999px;padding:0 .22em .04em;transform:rotate(-3deg)}
 .hero .foot{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px}
 .hero .foot p{max-width:40ch;font-size:clamp(16px,1.3vw,19px);font-weight:500}
@@ -97,7 +99,9 @@ body.open{overflow:hidden}
 .star{width:var(--w,70px);height:auto;fill:var(--c,var(--yellow))}
 .b1{left:3%;top:16%}.b2{left:3%;top:56%}.b3{right:4%;top:14%}.b4{right:3%;top:58%}
 .b5{left:30%;top:12%}.b6{left:71%;top:25%}.b7{left:17%;bottom:13%}.b8{right:8%;top:47%}
-.b9{left:9%;top:42%}.b10{right:24%;top:9%}
+.b9{left:9%;top:42%}.b10{right:24%;top:9%}.b11{left:43%;top:79.5%}
+.logo-card{display:block;background:#fff;border-radius:22px;padding:14px 22px;box-shadow:0 22px 34px -18px rgba(21,18,43,.55);transform:rotate(var(--r0,0deg))}
+.logo-card img{width:clamp(110px,10vw,170px);height:auto}
 
 /* ticker */
 .tick{background:var(--ink);color:var(--yellow);overflow:hidden;padding:20px 0;border-block:2px solid var(--ink)}
@@ -136,6 +140,7 @@ body.open{overflow:hidden}
 .card .pic{position:relative;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;min-height:260px}
 .card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .card:hover .pic img{transform:scale(1.04)}
+.card .pic .chip{position:absolute;left:6%;top:7%;z-index:2}
 .card .pic .mascot{position:absolute;right:6%;bottom:-6%;--w:clamp(70px,8vw,120px);z-index:2}
 .c1{background:var(--indigo);color:#fff}
 .c2{background:var(--coral)}
@@ -257,7 +262,7 @@ legend{margin-bottom:10px;padding:0}
   .hero .foot{flex-direction:column;align-items:flex-start}
   .hero .cta{justify-content:flex-start}
   .scroll{display:none}
-  .b1{left:-3%;top:11%}.b3{right:-4%;top:10%}.b2{left:-4%;top:62%}.b4{right:6%;top:63%}.b6{left:auto;right:8%;top:53%}.b9{left:4%;top:34%}.b7,.b10,.b8{display:none}
+  .b1{left:-3%;top:11%}.b3{right:-4%;top:10%}.b2{left:-4%;top:62%}.b4{right:6%;top:63%}.b6{display:none}.b9{left:4%;top:34%}.b7,.b10,.b8{display:none}.b11{left:36%;top:65%}
   .shot{--w:120px!important}
   .svc .head,.work .head{display:block}
   .svc .head p,.work .head p{margin-top:18px}
@@ -310,9 +315,10 @@ legend{margin-bottom:10px;padding:0}
     <div class="bit b7" data-depth="20"><svg class="star" style="--w:clamp(44px,5vw,80px);--c:var(--coral)" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
     <div class="bit b8" data-depth="-18"><svg class="star" style="--w:clamp(30px,3vw,52px);--c:var(--indigo);--d:-2.5s" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
     <div class="bit b9 front" data-depth="12"><span class="sticker" style="background:#fff;--r0:-4deg;--d:-.5s">Ads that pay back</span></div>
+    <div class="bit b11 front" data-depth="-10"><span class="logo-card" style="--r0:-5deg;--d:-3.5s"><img src="assets/savyy-logo-primary.svg" alt="" width="464" height="139"></span></div>
     <div class="bit b10" data-depth="28"><svg class="mascot" style="--w:clamp(60px,6vw,100px);--c:var(--coral);--h:var(--indigo);--rb:8deg;--d:-4.5s" viewBox="-50 -14 100 145"><use href="#y"/></svg></div>
   </div>
-  <h1 id="h1"><span class="l">We make</span> <span class="l hl">brands</span> <span class="l">people <span class="pill">stop</span></span> <span class="l">scrolling for</span></h1>
+  <h1 id="h1"><span class="l">We make</span> <span class="l hl">brands</span> <span class="l">people <span class="pill">stop</span></span> <span class="l">scrolling <span class="inimg" aria-hidden="true"><img src="assets/renders/work-1.webp" alt="" width="1000" height="1250"></span> for</span></h1>
   <div class="foot">
     <p>Savyy is a social-first marketing agency. Strategy, short video, creators, ads and brand, planned and run by one team.</p>
     <div class="cta">
@@ -353,7 +359,7 @@ legend{margin-bottom:10px;padding:0}
           <ul><li>Content pillars</li><li>Calendars</li><li>Community</li><li>Reporting</li></ul>
           <a class="btn go" href="#contact" data-pick="Social media">Plan my channels <span class="ar">→</span></a>
         </div>
-        <div class="pic"><img src="assets/renders/svc-1.webp" alt="A phone showing a monthly content calendar, surrounded by floating app tiles" loading="lazy"></div>
+        <div class="pic"><img src="assets/renders/svc-1.webp" alt="A phone showing a monthly content calendar, surrounded by floating app tiles"><span class="sticker chip" style="background:var(--yellow);color:var(--ink);--r0:-6deg">30-day plan</span><svg class="mascot" style="--c:#fff;--h:var(--coral)" viewBox="-50 -14 100 145" aria-hidden="true"><use href="#y"/></svg></div>
       </article>
       <article class="card c2" style="--i:1">
         <div class="txt">
