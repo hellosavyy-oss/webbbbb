@@ -3,547 +3,569 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Savyy | Social Media Agency</title>
-<meta name="description" content="Savyy is a social-first media agency: strategy, content, creators and ads, planned and run by one team.">
-<meta name="theme-color" content="#2B2B2B">
+<title>Savyy | Social-First Marketing Agency</title>
+<meta name="description" content="Savyy is a social-first marketing agency: strategy, short video, creators, performance ads and brand, planned and run by one team.">
+<meta name="theme-color" content="#15122B">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,800;0,900;1,400;1,800;1,900&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* VOICE   a marketer's portfolio deck turned into a website: confident, numbers-first, plain words
-   IDEA    each section is a chapter of a case-study deck: charcoal title slide, then the evidence
-   PICTURE phone renders inside case-study spreads; black number tiles; pale-blue capability cards
-   COLOUR  charcoal and black structure, white pages, pale blue cards; Savyy Indigo and Coral as the tabs and accents
-   TYPE    Montserrat 800/900 with italic, outlined chapter numerals; Poppins body
-   LAYOUT  chapter band, then two-column spreads that stack on phones */
+/* VOICE   playful, loud, sure of itself: a marketing agency that would rather show than tell
+   IDEA    personality first: the two "y" figures from the Savyy logo become the agency's mascots
+   PICTURE a floating collage of mascots, stickers and renders in the hero; one render per service card
+   COLOUR  Stone hero, Night Ink chapters, service cards in Indigo, Coral, Spark Yellow, Mist and Night
+   TYPE    Bricolage Grotesque 800 in caps for display, Figtree for reading, DM Mono for labels
+   LAYOUT  full-bleed chapters: hero, manifesto, stacked service cards, work, method, CTA */
 :root{
-  --char:#2B2B2B;--black:#161616;--ink:#1E1E1E;--muted:#5F6368;--line:#D9DEE5;
-  --sky:#E8F0FC;--sky2:#F4F8FE;--paper:#fff;--grey:#F2F4F6;
-  --indigo:#4128F5;--coral:#FF5C39;--yellow:#FFD23F;--up:#1FC16B;
-  --g:max(5vw,18px);--r:24px;
-  --display:"Montserrat","Avenir Next",system-ui,sans-serif;
-  --body:"Poppins","Helvetica Neue",Arial,system-ui,sans-serif;
+  --ink:#15122B;--night:#0D0A22;--indigo:#4128F5;--coral:#FF5C39;--yellow:#FFD23F;--mist:#F2F0FF;
+  --stone:#E2E0EA;--muted:#5D5878;--line:#D6D3E4;
+  --g:max(4.5vw,18px);--r:28px;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Figtree","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button,input,textarea{font:inherit;color:inherit}
-h1,h2,h3,h4{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h3{font-size:19px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:-.035em;margin:0;text-transform:uppercase;text-wrap:balance}
 p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(56px,7vw,100px) var(--g)}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1360px;margin:0 auto}
+.lab{font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:10px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--yellow);padding:10px 14px;z-index:99}
 .skip:focus{left:8px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid transparent;font:700 15px/1 var(--display);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s,color .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-dark{background:var(--char);color:#fff}
-.btn-dark:hover{background:var(--indigo)}
-.btn-pri{background:var(--indigo);color:#fff}
-.btn-pri:hover{background:var(--char)}
-.btn-line{border-color:var(--char);color:var(--char);background:transparent}
-.btn-line:hover{background:var(--char);color:#fff}
-.btn-white{background:#fff;color:var(--char)}
-.btn-white:hover{background:var(--yellow)}
-.btn-sm{min-height:44px;padding:0 20px;font-size:14px}
-
-.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.pills li{border:1.5px solid var(--char);border-radius:8px;padding:4px 12px;font-size:13px;font-weight:500;background:#fff;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid transparent;font:700 16px/1 var(--display);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--indigo)}
+.btn-coral{background:var(--coral);color:var(--ink)}
+.btn-coral:hover{background:var(--yellow)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn .ar{display:inline-block;transition:transform .25s}
+.btn:hover .ar{transform:translateX(4px)}
 
 /* header */
-.top{position:fixed;inset:0 0 auto;z-index:50;height:74px;display:flex;align-items:center;gap:28px;padding:0 var(--g);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .3s}
-.top.solid{box-shadow:0 1px 0 var(--line)}
-.brand img{width:100px;height:30px}
-.nav{display:flex;gap:28px;margin-left:auto}
-.nav a{text-decoration:none;font:600 15px var(--display);padding:6px 0;background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 2px no-repeat;transition:background-size .3s}
-.nav a:hover{background-size:100% 2px}
-.menu-btn{display:none;margin-left:auto;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--char);background:#fff;font:700 14px var(--display);cursor:pointer}
-.menu{position:fixed;inset:0;z-index:45;background:var(--char);color:#fff;padding:110px var(--g) 40px;display:flex;flex-direction:column;gap:2px}
+.top{position:fixed;inset:14px var(--g) auto;z-index:50;display:flex;align-items:center;gap:12px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;height:56px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand img{width:96px;height:29px}
+.nav{display:flex;gap:4px;margin-left:auto;height:56px;align-items:center;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav a{text-decoration:none;font:700 15px var(--display);padding:9px 16px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--ink);color:#fff}
+.top .btn{height:56px;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.brand,.nav{box-shadow:0 0 0 1px rgba(21,18,43,.08)}
+.menu-btn{display:none;margin-left:auto;height:56px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 15px var(--display);cursor:pointer}
+.menu{position:fixed;inset:0;z-index:45;background:var(--indigo);color:#fff;padding:110px var(--g) 40px;display:flex;flex-direction:column}
 .menu[hidden]{display:none}
-.menu a{font:800 italic clamp(34px,9vw,52px)/1.2 var(--display);text-decoration:none}
-.menu .btn{margin-top:24px;align-self:flex-start;font:700 16px var(--display)}
+.menu a{font:800 clamp(44px,12vw,72px)/1.05 var(--display);text-transform:uppercase;letter-spacing:-.04em;text-decoration:none}
+.menu a:hover{color:var(--yellow)}
+.menu .lab{margin-top:auto;opacity:.8}
 body.open{overflow:hidden}
-body.open .top{background:var(--char)}
-body.open .brand img{filter:brightness(0) invert(1)}
-body.open .menu-btn{background:transparent;color:#fff;border-color:#fff}
 
 /* hero */
-.hero{padding:124px var(--g) clamp(56px,6vw,90px);background:linear-gradient(180deg,var(--sky) 0%,#fff 85%)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
-.hero .kick{font:700 14px var(--display);color:var(--indigo);margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.hero .kick::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--coral)}
-.hero h1{font-size:clamp(40px,5.4vw,74px);font-weight:900;font-style:italic;line-height:1.02;letter-spacing:-.03em}
-.hero h1 span{font-weight:400}
-.hero h1 em{font-style:italic;color:var(--indigo)}
-.hero .lede{margin-top:22px;color:var(--muted);font-size:clamp(16px,1.3vw,18px);max-width:52ch}
-.hero .pills{margin-top:24px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.stage{position:relative;aspect-ratio:1/1.02}
-.stage .ph{position:absolute;inset:0 12% 0 8%;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(22,22,22,.5)}
-.stage .ph img{width:100%;height:100%;object-fit:cover}
-.tile{background:var(--black);color:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
-.tile b{display:flex;align-items:flex-start;gap:4px;font:900 clamp(30px,3vw,44px)/1 var(--display);letter-spacing:-.03em}
-.tile b i{font-style:normal;color:var(--up);font-size:.6em;line-height:1}
-.tile span{display:block;font:700 13px/1.25 var(--display);margin-top:8px;color:#E9E9E9}
-.stage .tile{position:absolute;width:clamp(140px,13vw,180px)}
-.stage .t1{left:0;top:10%}
-.stage .t2{right:0;top:38%}
-.stage .t3{left:4%;bottom:6%}
+.hero{position:relative;min-height:max(100svh,700px);padding:120px var(--g) 36px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero h1{position:relative;z-index:2;margin:auto 0;font-size:clamp(54px,11.4vw,188px);line-height:.86;letter-spacing:-.05em;text-align:center}
+.hero h1 .l{display:block}
+.hero h1 .hl{color:var(--indigo)}
+.hero h1 .pill{display:inline-block;background:var(--coral);color:var(--ink);border-radius:999px;padding:0 .22em .04em;transform:rotate(-3deg)}
+.hero .foot{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px}
+.hero .foot p{max-width:40ch;font-size:clamp(16px,1.3vw,19px);font-weight:500}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.scroll{display:inline-flex;align-items:center;gap:10px}
+.scroll i{width:22px;height:34px;border:2px solid var(--ink);border-radius:12px;position:relative}
+.scroll i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--ink);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
-/* chapter header: charcoal band, outlined numeral */
-.chap{background:var(--char);color:#fff;padding:clamp(30px,4vw,48px) var(--g)}
-.chap .wrap{display:flex;align-items:center;gap:clamp(18px,3vw,40px)}
-.chap .no{font:900 italic clamp(64px,9vw,128px)/.85 var(--display);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.8);letter-spacing:-.04em;flex:none}
-.chap h2{font-size:clamp(28px,4vw,54px);font-style:italic;font-weight:900;line-height:1.05}
-.chap h2 span{font-weight:400}
-.chap p{margin-left:auto;max-width:36ch;color:rgba(255,255,255,.72);font-size:15px}
+/* collage */
+.bits{position:absolute;inset:0;pointer-events:none}
+.bit{position:absolute;z-index:1;will-change:transform}
+.bit.front{z-index:3}
+.bit>*{animation:bob 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{50%{transform:translateY(-14px) rotate(var(--rb,3deg))}}
+.mascot{display:block;width:var(--w,90px);height:auto;overflow:visible;filter:drop-shadow(0 18px 22px rgba(21,18,43,.22))}
+.mascot use{stroke:var(--c,var(--ink))}
+.shot{width:var(--w,180px);border-radius:24px;overflow:hidden;box-shadow:0 30px 50px -24px rgba(21,18,43,.55);transform:rotate(var(--r0,0deg))}
+.shot img{width:100%;aspect-ratio:var(--ar,1);object-fit:cover}
+.sticker{display:inline-block;padding:10px 18px;border-radius:999px;font:800 clamp(14px,1.3vw,19px)/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 14px 24px -14px rgba(21,18,43,.6);transform:rotate(var(--r0,0deg))}
+.star{width:var(--w,70px);height:auto;fill:var(--c,var(--yellow))}
+.b1{left:3%;top:16%}.b2{left:3%;top:56%}.b3{right:4%;top:14%}.b4{right:3%;top:58%}
+.b5{left:30%;top:12%}.b6{left:71%;top:25%}.b7{left:17%;bottom:13%}.b8{right:8%;top:47%}
+.b9{left:9%;top:42%}.b10{right:24%;top:9%}
 
-/* services: pale-blue capability cards */
-.caps{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.cap{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 60%,#fff 100%);border-radius:32px 32px var(--r) var(--r);padding:clamp(24px,3vw,36px);border:1px solid #DCE7F7}
-.cap>h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1}
-.cap .pills{margin:18px 0 8px}
-.rows{list-style:none;padding:0;margin:0}
-.rows li{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;padding:20px 0;border-bottom:1px solid #D6E1F2}
-.rows li:last-child{border-bottom:0}
-.ibox{width:64px;height:64px;border-radius:16px;border:2px solid var(--char);background:#fff;display:grid;place-items:center}
-.ibox svg{width:32px;height:32px;fill:none;stroke:var(--char);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.rows h4{font-size:17px}
-.rows p{color:var(--muted);font-size:15px;margin-top:4px}
-.rows a{display:inline-block;margin-top:8px;font:700 14px var(--display);color:var(--indigo);text-decoration:none}
-.rows a:hover{text-decoration:underline}
-.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
-.strip figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:1;background:var(--grey);position:relative}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.strip figure:hover img{transform:scale(1.06)}
-.strip figcaption{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:8px;padding:3px 10px;font:700 12px var(--display)}
+/* ticker */
+.tick{background:var(--ink);color:var(--yellow);overflow:hidden;padding:20px 0;border-block:2px solid var(--ink)}
+.tick .row{display:flex;width:max-content;animation:tick 32s linear infinite}
+.tick span{font:800 clamp(28px,3.6vw,52px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;padding-right:.6em;display:flex;align-items:center;gap:.6em;white-space:nowrap}
+.tick span svg{width:.7em;height:.7em;fill:var(--coral)}
+@keyframes tick{to{transform:translateX(-50%)}}
 
-/* case studies */
-.cases{display:grid;gap:clamp(28px,4vw,48px)}
-.case{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--grey);border-radius:32px;padding:clamp(28px,4vw,52px);overflow:hidden}
-.case .tab{position:absolute;top:0;left:0;width:150px;height:110px;background:var(--coral);clip-path:polygon(0 0,100% 0,0 100%);color:#fff;font:900 italic 40px/1 var(--display);padding:16px 0 0 20px;z-index:2}
-.case.b .tab{left:auto;right:0;background:var(--indigo);clip-path:polygon(0 0,100% 0,100% 100%);text-align:right;padding:16px 20px 0 0}
-.case.b .pic{order:2}
-.case .pic{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/4.4;background:#ddd}
-.case .pic img{width:100%;height:100%;object-fit:cover}
-.case .who{font:800 22px var(--display);margin-bottom:4px}
-.case .fmt{color:var(--muted);font-size:14px;margin-bottom:18px}
-.case h4{font:900 clamp(22px,2.2vw,30px)/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin-top:18px}
-.case h4:first-of-type{margin-top:0}
-.case .txt p,.case ul{margin-top:8px;color:#3B3F44}
-.case ul{padding-left:20px}
-.case li{margin:3px 0}
-.res{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
-.res>strong{font:900 22px var(--display);text-transform:uppercase;margin-right:4px}
-.res .pv{background:#fff;border-radius:18px;padding:10px 18px;text-align:center;box-shadow:0 12px 26px -18px rgba(0,0,0,.45)}
-.res .pv small{display:block;font:700 12px var(--display)}
-.res .pv b{font:900 26px/1.1 var(--display);letter-spacing:-.02em}
-.note{margin-top:20px;color:var(--muted);font-size:14px}
+/* manifesto */
+.mani{background:var(--ink);color:#fff;padding:clamp(90px,12vw,170px) var(--g)}
+.mani .lab{color:var(--yellow);margin-bottom:34px}
+.mani p.big{font:700 clamp(32px,5.2vw,82px)/1.04 var(--display);letter-spacing:-.035em;max-width:20ch}
+.mani .w{color:rgba(255,255,255,.16);transition:color .45s}
+.mani .w.on{color:#fff}
+.mani .w.on.c{color:var(--coral)}
+.mani .w.on.y{color:var(--yellow)}
+.mani .sig{display:flex;align-items:center;gap:18px;margin-top:56px;color:rgba(255,255,255,.75);max-width:52ch}
+.mani .sig svg{flex:none;width:58px}
 
-/* why: black number tiles */
-.why .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:center}
-.why h3{font-size:clamp(28px,3vw,40px);font-style:italic;font-weight:900;line-height:1.08}
-.why h3 span{font-weight:400}
-.why .lede{color:var(--muted);margin-top:16px;max-width:48ch}
-.why ul.ticks{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:10px}
-.why ul.ticks li{display:flex;gap:12px;font-weight:500}
-.why ul.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:6px;background:var(--char) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tiles .tile{aspect-ratio:1/.92;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;transition:transform .3s}
-.tiles .tile:hover{transform:translateY(-6px) rotate(-1deg)}
-.tiles .tile b{justify-content:center}
+/* services: sticky stacked cards */
+.svc{background:var(--ink);color:#fff;padding:0 var(--g) clamp(80px,9vw,140px)}
+.svc .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:clamp(36px,5vw,70px)}
+.svc h2{font-size:clamp(52px,10vw,170px);line-height:.84}
+.svc h2 span{color:var(--coral)}
+.svc .head p{max-width:34ch;color:rgba(255,255,255,.72)}
+.stack{display:grid;gap:clamp(20px,3vh,40px)}
+.card{position:sticky;top:calc(96px + var(--i)*16px);min-height:min(76vh,640px);border-radius:clamp(26px,3vw,44px);padding:clamp(26px,3.6vw,56px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,64px);align-items:stretch;transform-origin:50% 0;color:var(--ink)}
+.card .txt{display:flex;flex-direction:column}
+.card .no{font:500 15px var(--mono)}
+.card h3{font-size:clamp(40px,5.6vw,92px);line-height:.88;margin:18px 0 22px}
+.card .txt>p{font-size:clamp(17px,1.35vw,20px);max-width:38ch}
+.card ul{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.card li{border:2px solid currentColor;border-radius:999px;padding:6px 14px;font:700 14px var(--display);white-space:nowrap}
+.card .go{margin-top:auto;align-self:flex-start}
+.card ul{margin-bottom:30px}
+.card .pic{position:relative;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;min-height:260px}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .pic img{transform:scale(1.04)}
+.card .pic .mascot{position:absolute;right:6%;bottom:-6%;--w:clamp(70px,8vw,120px);z-index:2}
+.c1{background:var(--indigo);color:#fff}
+.c2{background:var(--coral)}
+.c3{background:var(--yellow)}
+.c4{background:var(--mist)}
+.c5{background:radial-gradient(120% 120% at 100% 0,#2A1FA0 0,var(--night) 60%);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.c1 .btn,.c5 .btn{background:#fff;color:var(--ink)}
+.c1 .btn:hover,.c5 .btn:hover{background:var(--yellow)}
 
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-.step{background:linear-gradient(180deg,var(--sky),#fff);border:1px solid #DCE7F7;border-radius:var(--r);padding:26px;position:relative}
-.step .n{font:900 italic 64px/.9 var(--display);color:transparent;-webkit-text-stroke:2px var(--char);letter-spacing:-.04em}
-.step h3{margin-top:16px;font-size:21px}
-.step p{color:var(--muted);font-size:15px;margin-top:8px}
-.step .get{margin-top:14px;display:inline-block;background:var(--char);color:#fff;border-radius:8px;padding:4px 10px;font:700 13px var(--display)}
+/* work */
+.work{padding:clamp(90px,10vw,150px) var(--g)}
+.work .head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.work h2{font-size:clamp(48px,8.6vw,146px);line-height:.86}
+.work h2 em{font-style:normal;color:var(--indigo)}
+.work .head p{max-width:34ch;color:var(--muted)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.proj{text-decoration:none;display:block}
+.proj .pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#ccc;transition:transform .5s cubic-bezier(.3,1.4,.5,1),border-radius .5s}
+.proj .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.proj:hover .pic{transform:rotate(-1.5deg) translateY(-6px)}
+.proj:hover .pic img{transform:scale(1.06)}
+.proj .tag{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.proj .tag span{background:#fff;border-radius:999px;padding:5px 12px;font:700 13px var(--display)}
+.proj .meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:18px}
+.proj h3{font-size:clamp(24px,2.2vw,34px)}
+.proj .meta span{color:var(--muted);font-size:15px;text-align:right}
+.proj>p{margin-top:8px;color:var(--muted);max-width:42ch}
+.proj:nth-child(2){margin-top:clamp(0px,6vw,90px)}
+.note{margin-top:30px;color:var(--muted)}
 
-/* plans */
-.plans .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.plan{border:1.5px solid var(--char);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;background:#fff;transition:transform .3s}
-.plan:hover{transform:translateY(-6px)}
-.plan.hot{background:var(--char);color:#fff}
-.plan .t{align-self:flex-start;border:1.5px solid currentColor;border-radius:8px;padding:3px 10px;font:700 12px var(--display)}
-.plan.hot .t{color:var(--yellow)}
-.plan h3{font-size:28px;font-style:italic;font-weight:900;margin-top:16px}
-.plan>p{color:var(--muted);margin-top:6px}
-.plan.hot>p,.plan.hot li{color:rgba(255,255,255,.82)}
-.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:9px}
-.plan li{display:flex;gap:10px;font-size:15px}
-.plan li::before{content:"↑";color:var(--up);font-weight:900}
-.plan .btn{margin-top:auto}
-
-/* faq */
-.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,70px);align-items:start}
-.faq .side{position:sticky;top:100px}
-.faq .side h3{font-size:clamp(26px,2.6vw,36px);font-style:italic;font-weight:900}
-.faq .side p{color:var(--muted);margin:12px 0 22px}
-.qs details{border-bottom:1.5px solid var(--line)}
-.qs details:first-child{border-top:1.5px solid var(--line)}
-.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;padding:20px 0;font:700 18px/1.35 var(--display)}
-.qs summary::-webkit-details-marker{display:none}
-.qs summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:8px;border:1.5px solid var(--char);display:grid;place-items:center;font:500 20px/1 var(--body);transition:background .3s,color .3s}
-.qs details[open] summary::after{content:"−";background:var(--char);color:#fff}
-.qs details p{color:var(--muted);padding:0 0 20px;max-width:64ch}
+/* method */
+.method{background:#fff;padding:clamp(90px,10vw,150px) var(--g)}
+.method h2{font-size:clamp(38px,6.4vw,104px);line-height:.9;max-width:15ch}
+.method h2 .u{position:relative;white-space:nowrap;color:var(--indigo)}
+.method h2 .u svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.3em;overflow:visible}
+.method h2 .u path{fill:none;stroke:var(--coral);stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.2s .3s cubic-bezier(.6,0,.2,1)}
+.method h2.in .u path{stroke-dashoffset:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(50px,6vw,90px)}
+.step{border-top:3px solid var(--ink);padding-top:22px}
+.step .n{font:800 clamp(60px,6vw,96px)/.8 var(--display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--ink);transition:color .3s}
+.step:hover .n{color:var(--coral);-webkit-text-stroke-color:var(--coral)}
+.step h3{font-size:clamp(24px,2.2vw,32px);margin-top:20px}
+.step p{color:var(--muted);margin-top:10px}
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(50px,6vw,90px)}
+.promise div{background:var(--mist);border-radius:22px;padding:24px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.promise div:nth-child(2){background:var(--yellow)}
+.promise div:nth-child(3){background:var(--ink);color:#fff}
+.promise div:nth-child(4){background:var(--coral)}
+.promise div:hover{transform:rotate(-2deg) translateY(-4px)}
+.promise b{display:block;font:800 clamp(44px,4.6vw,72px)/.9 var(--display);letter-spacing:-.04em}
+.promise span{display:block;margin-top:10px;font-weight:600}
 
 /* contact */
-.contact{background:var(--char);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px)}
-.contact h3{font-size:clamp(30px,3.4vw,46px);font-style:italic;font-weight:900;line-height:1.05}
-.contact h3 span{font-weight:400}
-.contact .lede{color:rgba(255,255,255,.75);margin-top:16px}
-.contact .tiles{grid-template-columns:repeat(3,1fr);margin-top:28px;gap:12px}
-.contact .tiles .tile{background:#111;aspect-ratio:auto;padding:16px 10px}
-.contact .tiles .tile b{font-size:26px}
-.contact .mail{margin-top:24px;color:rgba(255,255,255,.75)}
-.form{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,34px)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f{margin-bottom:16px}
-.f label,.form legend{display:block;font:700 14px var(--display);margin-bottom:8px}
-.f input,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--sky2);outline:none;font-size:16px;transition:border-color .2s,background .2s}
-.f input:focus,.f textarea:focus{border-color:var(--char);background:#fff}
-.f textarea{min-height:110px;resize:vertical}
-.form fieldset{border:0;padding:0;margin:0 0 18px}
+.contact{background:var(--coral);padding:clamp(90px,10vw,150px) var(--g)}
+.contact h2{font-size:clamp(52px,11vw,190px);line-height:.84;text-align:center}
+.contact h2 .verb{display:inline-block;background:var(--ink);color:var(--yellow);border-radius:999px;padding:0 .26em .06em;transform:rotate(-2deg);min-width:3.2em;transition:opacity .25s,transform .25s}
+.contact h2 .verb.swap{opacity:0;transform:rotate(-2deg) translateY(.2em)}
+.contact .lede{text-align:center;max-width:52ch;margin:30px auto 0;font-size:clamp(17px,1.4vw,20px);font-weight:500}
+.contact .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,60px);margin-top:clamp(50px,6vw,80px);align-items:start}
+.contact .side{display:grid;gap:14px}
+.contact .side .mascots{display:flex;gap:4px;align-items:flex-end;margin-bottom:10px}
+.contact .side .mascots .mascot{--w:clamp(70px,8vw,110px)}
+.contact .side h3{font-size:clamp(28px,2.8vw,42px)}
+.contact .side p{font-size:17px}
+.contact .side a{font-weight:700}
+.form{background:var(--ink);color:#fff;border-radius:clamp(26px,3vw,40px);padding:clamp(24px,3.4vw,48px)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.f label,legend{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.75)}
+.f input,.f textarea{background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.3);padding:10px 0;font-size:18px;color:#fff;border-radius:0;transition:border-color .2s}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--yellow)}
+.f textarea{min-height:90px;resize:vertical}
+fieldset{border:0;padding:0;margin:4px 0 18px}
+legend{margin-bottom:10px;padding:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt input{position:absolute;opacity:0;pointer-events:none}
-.opt span{display:inline-block;border:1.5px solid var(--char);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s}
-.opt input:checked+span{background:var(--char);color:#fff}
-.opt input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
-.err{color:#C42E10;font-size:13px;font-weight:600;margin-top:6px}
-.form .btn{width:100%}
-.done{text-align:center;padding:30px 10px}
-.done h4{font-size:26px;font-style:italic;font-weight:900}
-.done p{color:var(--muted);margin:12px auto 22px;max-width:40ch}
-.done .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opt span{display:inline-block;border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font:700 15px var(--display);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.opt span:hover{border-color:#fff}
+.opt input:checked+span{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.opt input:focus-visible+span{outline:3px solid var(--coral);outline-offset:3px}
+.err{color:#FFB3A3;font-size:14px;min-height:0}
+.err:empty{display:none}
+.form .btn{background:var(--coral);color:var(--ink);margin-top:8px}
+.form .btn:hover{background:var(--yellow)}
+.done h4{font-size:clamp(30px,3vw,44px)}
+.done p{margin-top:12px;color:rgba(255,255,255,.8)}
+.done .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.done .btn-line{background:transparent;color:#fff}
 
 /* footer */
-.foot{background:var(--black);color:#fff;padding:48px var(--g) 30px}
-.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.14)}
-.fcols img{filter:brightness(0) invert(1)}
-.fcols p{color:rgba(255,255,255,.65);font-size:15px;margin-top:14px;max-width:32ch}
-.fcols h4{font:700 13px var(--display);color:rgba(255,255,255,.55);margin-bottom:12px}
+.foot-s{background:var(--ink);color:#fff;padding:clamp(60px,7vw,100px) var(--g) 28px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.fcols h4{font:500 13px var(--mono);letter-spacing:.04em;color:var(--yellow);margin-bottom:14px}
 .fcols ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.fcols a{text-decoration:none;font-weight:500}
-.fcols a:hover{color:var(--yellow)}
-.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;color:rgba(255,255,255,.55);font-size:14px}
+.fcols a{text-decoration:none;font-weight:600}
+.fcols a:hover{color:var(--coral)}
+.fcols p{color:rgba(255,255,255,.7);max-width:34ch}
+.bigmark{margin-top:clamp(50px,6vw,90px)}
+.bigmark img{width:100%;height:auto}
+.fbase{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:14px;color:rgba(255,255,255,.6)}
 
-.fab{position:fixed;right:20px;bottom:20px;z-index:40;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
-.fab.show{opacity:1;transform:none;pointer-events:auto}
-
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
-@media (max-width:1000px){
+@media (max-width:1020px){
   .nav,.top>.btn{display:none}
   .menu-btn{display:block}
-  .hero .wrap,.caps,.why .wrap,.faq .wrap,.contact .wrap{grid-template-columns:1fr}
-  .stage{max-width:520px;width:100%;margin:0 auto}
-  .chap p{display:none}
-  .case,.case.b{grid-template-columns:1fr}
-  .case.b .pic{order:0}
-  .case .pic{aspect-ratio:4/3.4}
-  .strip{grid-template-columns:repeat(3,1fr)}
-  .strip figure:nth-child(n+4){display:none}
-  .steps{grid-template-columns:1fr 1fr}
-  .plans .grid{grid-template-columns:1fr}
-  .faq .side{position:static}
+  .card{grid-template-columns:1fr;min-height:0}
+  .card .pic{min-height:0;aspect-ratio:16/10;order:-1}
+  .steps,.promise{grid-template-columns:1fr 1fr}
+  .contact .grid{grid-template-columns:1fr}
   .fcols{grid-template-columns:1fr 1fr}
+  .b5,.b8,.b9{display:none}
 }
-@media (max-width:600px){
-  .row2,.steps{grid-template-columns:1fr}
-  .tiles{grid-template-columns:1fr 1fr}
-  .contact .tiles{grid-template-columns:repeat(3,1fr)}
-  .contact .tiles .tile b{font-size:22px}
-  .stage .tile{width:132px;padding:14px}
-  .stage .tile b{font-size:28px}
-  .case .tab{width:110px;height:80px;font-size:30px;padding:10px 0 0 14px}
-  .case.b .tab{padding:10px 14px 0 0}
-  .case{padding:56px 20px 26px}
-  .rows li{grid-template-columns:52px 1fr;gap:14px}
-  .ibox{width:52px;height:52px}
-  .ibox svg{width:26px;height:26px}
+@media (max-width:720px){
+  .hero{padding-top:100px}
+  .hero h1{font-size:clamp(46px,14.5vw,90px)}
+  .hero .foot{flex-direction:column;align-items:flex-start}
+  .hero .cta{justify-content:flex-start}
+  .scroll{display:none}
+  .b1{left:-3%;top:11%}.b3{right:-4%;top:10%}.b2{left:-4%;top:62%}.b4{right:6%;top:63%}.b6{left:auto;right:8%;top:53%}.b9{left:4%;top:34%}.b7,.b10,.b8{display:none}
+  .shot{--w:120px!important}
+  .svc .head,.work .head{display:block}
+  .svc .head p,.work .head p{margin-top:18px}
+  .card{position:relative;top:auto}
+  .projects{grid-template-columns:1fr}
+  .proj:nth-child(2){margin-top:0}
+  .steps,.promise{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
   .fcols{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
   .rv{opacity:1;transform:none}
+  .mani .w{color:#fff}
+  .method h2 .u path{stroke-dashoffset:0}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- the mascot: one "y" figure from the Savyy wordmark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="y" viewBox="-50 -14 100 145"><path d="M-37 0L0 49L37 0M0 49V117" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="3" r="11" fill="var(--h,#FF5C39)" stroke="none"/></symbol>
+  <symbol id="spark" viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></symbol>
+</svg>
+
 <header class="top" id="top">
-  <a class="brand" href="#main" aria-label="Savyy home"><img src="assets/savyy-logo-primary.svg" alt="Savyy" width="100" height="30"></a>
-  <nav class="nav" aria-label="Main">
-    <a href="#services">Services</a><a href="#work">Case studies</a><a href="#why">Why Savyy</a><a href="#process">Process</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a>
-  </nav>
-  <a class="btn btn-dark btn-sm" href="#contact">Get a proposal</a>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="#main" aria-label="Savyy home"><img src="assets/savyy-logo-primary.svg" alt="Savyy" width="96" height="29"></a>
+  <nav class="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#method">Method</a><a href="#contact">Contact</a></nav>
+  <a class="btn btn-ink" href="#contact">Start a project <span class="ar">→</span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
-<nav class="menu" id="menu" aria-label="Mobile" hidden>
-  <a href="#services">Services</a><a href="#work">Case studies</a><a href="#why">Why Savyy</a><a href="#process">Process</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a>
-  <a class="btn btn-white" href="#contact">Get a proposal</a>
-</nav>
+<div class="menu" id="menu" hidden>
+  <a href="#services">Services</a><a href="#work">Work</a><a href="#method">Method</a><a href="#contact">Contact</a>
+  <p class="lab">hello@savyy.example</p>
+</div>
 
 <main id="main">
 <!-- HERO -->
 <section class="hero" aria-labelledby="h1">
-  <div class="wrap">
-    <div>
-      <p class="kick">Social media agency, India</p>
-      <h1 id="h1">Social Media <span>And</span> <em>Brand Growth</em>, run by one team.</h1>
-      <p class="lede">Strategy, content, creators and ads under one roof. We plan every post around a goal, and report what it did in plain words every month.</p>
-      <ul class="pills" aria-label="What we do">
-        <li>Social media &amp; strategy</li><li>Reels &amp; short video</li><li>Creator campaigns</li><li>Performance ads</li><li>Brand &amp; web</li>
-      </ul>
-      <div class="cta">
-        <a class="btn btn-dark" href="#contact">Get a free proposal →</a>
-        <a class="btn btn-line" href="#work">See case studies</a>
-      </div>
+  <div class="bits" id="bits" aria-hidden="true">
+    <div class="bit b1" data-depth="30"><svg class="mascot" style="--w:clamp(70px,8vw,130px);--c:var(--indigo);--rb:-6deg" viewBox="-50 -14 100 145"><use href="#y"/></svg></div>
+    <div class="bit b2" data-depth="-22"><div class="shot" style="--w:clamp(120px,12vw,190px);--r0:-7deg;--d:-2s"><img src="assets/renders/svc-1.webp" alt="" width="1200" height="1200" fetchpriority="high"></div></div>
+    <div class="bit b3" data-depth="24"><div class="shot" style="--w:clamp(130px,14vw,230px);--r0:6deg;--ar:4/5;--d:-1s"><img src="assets/renders/work-2.webp" alt="" width="1000" height="1250"></div></div>
+    <div class="bit b4" data-depth="-34"><svg class="mascot" style="--w:clamp(80px,9vw,150px);--c:var(--ink);--h:var(--yellow);--d:-3s" viewBox="-50 -14 100 145"><use href="#y"/></svg></div>
+    <div class="bit b5 front" data-depth="16"><span class="sticker" style="background:var(--yellow);--r0:-8deg;--d:-4s">Reels</span></div>
+    <div class="bit b6 front" data-depth="-14"><span class="sticker" style="background:var(--indigo);color:#fff;--r0:5deg;--d:-1.5s">Creators</span></div>
+    <div class="bit b7" data-depth="20"><svg class="star" style="--w:clamp(44px,5vw,80px);--c:var(--coral)" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
+    <div class="bit b8" data-depth="-18"><svg class="star" style="--w:clamp(30px,3vw,52px);--c:var(--indigo);--d:-2.5s" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
+    <div class="bit b9 front" data-depth="12"><span class="sticker" style="background:#fff;--r0:-4deg;--d:-.5s">Ads that pay back</span></div>
+    <div class="bit b10" data-depth="28"><svg class="mascot" style="--w:clamp(60px,6vw,100px);--c:var(--coral);--h:var(--indigo);--rb:8deg;--d:-4.5s" viewBox="-50 -14 100 145"><use href="#y"/></svg></div>
+  </div>
+  <h1 id="h1"><span class="l">We make</span> <span class="l hl">brands</span> <span class="l">people <span class="pill">stop</span></span> <span class="l">scrolling for</span></h1>
+  <div class="foot">
+    <p>Savyy is a social-first marketing agency. Strategy, short video, creators, ads and brand, planned and run by one team.</p>
+    <div class="cta">
+      <a class="btn btn-ink" href="#contact">Start a project <span class="ar">→</span></a>
+      <a class="btn btn-line" href="#services">What we do</a>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="ph"><img src="assets/renders/work-1.webp" alt="" width="1000" height="1250" fetchpriority="high"></div>
-      <div class="tile t1"><b>48h</b><span>Reply to every brief</span></div>
-      <div class="tile t2"><b>5<i>↑</i></b><span>Services, one team</span></div>
-      <div class="tile t3"><b>90</b><span>Day plan before we post</span></div>
-    </div>
+    <span class="scroll lab" aria-hidden="true"><i></i>Scroll</span>
   </div>
 </section>
 
-<!-- 01 SERVICES -->
-<header class="chap" id="services"><div class="wrap"><span class="no" aria-hidden="true">01</span><h2>What We <span>Do</span></h2><p>Five services. Run one on its own, or all five as one plan with one report.</p></div></header>
-<section class="band" aria-label="Services">
+<div class="tick" aria-hidden="true"><div class="row">
+  <span>Social strategy <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span><span>Reels &amp; shorts <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span><span>Creator campaigns <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span><span>Performance ads <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span><span>Brand &amp; web <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span>
+  <span>Social strategy <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span><span>Reels &amp; shorts <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span><span>Creator campaigns <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span><span>Performance ads <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span><span>Brand &amp; web <svg viewBox="0 0 100 100"><use href="#spark"/></svg></span>
+</div></div>
+
+<!-- MANIFESTO -->
+<section class="mani" aria-label="What we believe">
   <div class="wrap">
-    <div class="caps">
-      <article class="cap rv">
-        <h3>Social Media And<br>Brand Strategy</h3>
-        <ul class="pills"><li>Social media &amp; strategy</li><li>Content</li><li>Brand management</li></ul>
-        <ul class="rows">
-          <li><span class="ibox"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 13h22M11 4v6M21 4v6M10 18h4M18 18h4M10 22h4"/></svg></span><div><h4>Social media management</h4><p>A monthly plan built from your goals, daily posting, fast replies and an honest review every month.</p><a href="#contact" data-pick="Social media">Plan my channels →</a></div></li>
-          <li><span class="ibox"><svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 12l5 3.5-5 3.5z"/></svg></span><div><h4>Reels and short-form video</h4><p>Hooked in the first second, captioned, cut tight, with versions for Instagram, YouTube Shorts and more.</p><a href="#contact" data-pick="Short-form video">Make my videos →</a></div></li>
-          <li><span class="ibox"><svg viewBox="0 0 32 32"><path d="M16 4l3.5 7 7.5 1-5.5 5.5 1.5 7.5-7-3.5-7 3.5 1.5-7.5L5 12l7.5-1z"/></svg></span><div><h4>Brand and web</h4><p>Identity, tone of voice and fast websites that say clearly what you do and make it easy to buy.</p><a href="#contact" data-pick="Brand and web">Refresh my brand →</a></div></li>
-        </ul>
-      </article>
-      <article class="cap rv">
-        <h3>Growth And<br>Campaign Marketing</h3>
-        <ul class="pills"><li>Creators &amp; UGC</li><li>Paid ads</li><li>Analytics</li></ul>
-        <ul class="rows">
-          <li><span class="ibox"><svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="5"/><path d="M3 27c0-5 4-9 9-9s9 4 9 9"/><circle cx="23" cy="9" r="3.5"/><path d="M23 16c3.5 0 6 3 6 7"/></svg></span><div><h4>Influencer and creator campaigns</h4><p>Creators your customers already trust, picked by audience match and checked for fake followers. Contracts, usage rights and tracking included.</p><a href="#contact" data-pick="Creator campaigns">Find my creators →</a></div></li>
-          <li><span class="ibox"><svg viewBox="0 0 32 32"><path d="M4 26h24M7 22v-5M13 22v-9M19 22v-6M25 22V8"/><path d="M6 12l7-5 6 4 7-6"/></svg></span><div><h4>Performance ads</h4><p>Meta, Google and YouTube ads built around testing creative, with tracking set up before a rupee is spent.</p><a href="#contact" data-pick="Performance ads">Grow my sales →</a></div></li>
-          <li><span class="ibox"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="17" rx="2"/><path d="M12 27h8M16 22v5M9 17l4-4 3 3 6-6"/></svg></span><div><h4>Analytics and reporting</h4><p>A live ad dashboard plus a one-page monthly report: what we did, what it brought back, what changes next.</p><a href="#contact" data-pick="Performance ads">See my numbers →</a></div></li>
-        </ul>
-      </article>
-    </div>
-    <div class="strip rv" aria-hidden="true">
-      <figure><img src="assets/renders/svc-1.webp" alt="" loading="lazy"><figcaption>Plan</figcaption></figure>
-      <figure><img src="assets/renders/svc-2.webp" alt="" loading="lazy"><figcaption>Video</figcaption></figure>
-      <figure><img src="assets/renders/svc-3.webp" alt="" loading="lazy"><figcaption>Creators</figcaption></figure>
-      <figure><img src="assets/renders/svc-4.webp" alt="" loading="lazy"><figcaption>Ads</figcaption></figure>
-      <figure><img src="assets/renders/svc-5.webp" alt="" loading="lazy"><figcaption>Brand</figcaption></figure>
-    </div>
+    <p class="lab">(What we believe)</p>
+    <p class="big" id="mani">Most brands post. Few get [c]remembered. We plan every post around a goal, make content people [y]actually want to watch, and put money behind what works. Then we tell you, in plain words, what it [c]brought back.</p>
+    <div class="sig"><svg viewBox="0 0 230 145" aria-hidden="true"><use href="#y" x="-25" width="140" height="145" style="stroke:#fff"/><use href="#y" x="65" width="140" height="145" style="stroke:var(--yellow);--h:var(--coral)"/></svg><p>Two y's, side by side, arms up. That's the Savyy mark, and it's how we work with you: together, and a little excited about it.</p></div>
   </div>
 </section>
 
-<!-- 02 CASE STUDIES -->
-<header class="chap" id="work"><div class="wrap"><span class="no" aria-hidden="true">02</span><h2>Notable <span>Projects</span></h2><p>How we'd plan a campaign, from objective to the numbers we'd deliver.</p></div></header>
-<section class="band" aria-label="Case studies">
+<!-- SERVICES -->
+<section class="svc" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="cases">
-      <article class="case rv">
-        <span class="tab" aria-hidden="true">01</span>
-        <div class="pic"><img src="assets/renders/work-1.webp" alt="Phone showing a chai-or-coffee poll story, beside a cup of chai" loading="lazy"></div>
+    <div class="head">
+      <h2 id="svc-h">What we<br>do <span>best</span></h2>
+      <p>Five services. Run one on its own, or all five as one plan with one monthly report.</p>
+    </div>
+    <div class="stack" id="stack">
+      <article class="card c1" style="--i:0">
         <div class="txt">
-          <p class="who">Kadak Chai Co.</p><p class="fmt">Reels and Shorts series · Instagram, YouTube</p>
-          <h4>Objectives</h4><p>Make a new chai brand part of the daily chai-or-coffee argument, and get people commenting, not just watching.</p>
-          <h4>Our scope</h4><ul><li>Content strategy and pillars</li><li>Scripts and street shoots</li><li>Community replies</li></ul>
-          <h4>Strategy</h4><ul><li>A recurring street-poll format viewers can predict and look forward to</li><li>Poll stickers in Stories to carry the debate into DMs</li></ul>
-          <div class="res"><strong>Plan</strong><span class="pv"><small>Reels a week</small><b>3</b></span><span class="pv"><small>Shoot days</small><b>2/mo</b></span><span class="pv"><small>Reply time</small><b>&lt;24h</b></span></div>
+          <span class="no">01 / 05</span>
+          <h3>Social strategy</h3>
+          <p>A monthly plan built from your goals, daily posting, fast replies and an honest review every month. Your channels, finally with a point.</p>
+          <ul><li>Content pillars</li><li>Calendars</li><li>Community</li><li>Reporting</li></ul>
+          <a class="btn go" href="#contact" data-pick="Social media">Plan my channels <span class="ar">→</span></a>
         </div>
+        <div class="pic"><img src="assets/renders/svc-1.webp" alt="A phone showing a monthly content calendar, surrounded by floating app tiles" loading="lazy"></div>
       </article>
-      <article class="case b rv">
-        <span class="tab" aria-hidden="true">02</span>
-        <div class="pic"><img src="assets/renders/work-2.webp" alt="Phone showing a drop countdown story next to a shoebox" loading="lazy"></div>
+      <article class="card c2" style="--i:1">
         <div class="txt">
-          <p class="who">Loop Sneakers</p><p class="fmt">Drop-day campaign · Instagram Stories, Meta ads</p>
-          <h4>Objectives</h4><p>Sell out a limited sneaker drop by building a waiting list before launch day.</p>
-          <h4>Our scope</h4><ul><li>Campaign idea and countdown design</li><li>Creator teasers</li><li>Retargeting ads</li></ul>
-          <h4>Strategy</h4><ul><li>A seven-day countdown with reminder stickers</li><li>Ads aimed only at people who tapped "remind me"</li></ul>
-          <div class="res"><strong>Plan</strong><span class="pv"><small>Countdown</small><b>7 days</b></span><span class="pv"><small>Creators</small><b>6</b></span><span class="pv"><small>Ad sets</small><b>4</b></span></div>
+          <span class="no">02 / 05</span>
+          <h3>Reels &amp; short video</h3>
+          <p>Hooked in the first second, captioned, cut tight, with versions for Instagram, YouTube Shorts and wherever your people scroll.</p>
+          <ul><li>Scripts</li><li>Shoots</li><li>Editing</li><li>Series formats</li></ul>
+          <a class="btn btn-ink go" href="#contact" data-pick="Short-form video">Make my videos <span class="ar">→</span></a>
         </div>
+        <div class="pic"><img src="assets/renders/svc-2.webp" alt="A stopwatch next to a phone playing a short video" loading="lazy"></div>
       </article>
-      <article class="case rv">
-        <span class="tab" aria-hidden="true">03</span>
-        <div class="pic"><img src="assets/renders/work-3.webp" alt="Phone showing a creator post about sunscreen, with two sunscreen tubes in summer light" loading="lazy"></div>
+      <article class="card c3" style="--i:2">
         <div class="txt">
-          <p class="who">Dhoop Sunscreen</p><p class="fmt">Summer creator drive · Instagram, YouTube</p>
-          <h4>Objectives</h4><p>Make daily sunscreen feel like self-care, not a chore, for 18 to 30 year olds.</p>
-          <h4>Our scope</h4><ul><li>Creator shortlist and briefs</li><li>Contracts and usage rights</li><li>UGC ads from creator footage</li></ul>
-          <h4>Strategy</h4><ul><li>One shared hot take, told twelve ways by twelve creators</li><li>A personal code for each creator to track sales</li></ul>
-          <div class="res"><strong>Plan</strong><span class="pv"><small>Creators</small><b>12</b></span><span class="pv"><small>Tracking codes</small><b>12</b></span><span class="pv"><small>Weeks</small><b>8</b></span></div>
+          <span class="no">03 / 05</span>
+          <h3>Creator campaigns</h3>
+          <p>Creators your customers already trust, picked by audience match and checked for fake followers. Contracts, usage rights and tracking included.</p>
+          <ul><li>Shortlists</li><li>Briefs</li><li>UGC</li><li>Usage rights</li></ul>
+          <a class="btn btn-ink go" href="#contact" data-pick="Creator campaigns">Find my creators <span class="ar">→</span></a>
         </div>
+        <div class="pic"><img src="assets/renders/svc-3.webp" alt="One figure in a spotlight, raised above a crowd of smaller figures" loading="lazy"></div>
+      </article>
+      <article class="card c4" style="--i:3">
+        <div class="txt">
+          <span class="no">04 / 05</span>
+          <h3>Performance ads</h3>
+          <p>Meta, Google and YouTube ads built around testing creative, with tracking set up before a rupee is spent, and a live dashboard you can open any time.</p>
+          <ul><li>Meta</li><li>Google</li><li>YouTube</li><li>Analytics</li></ul>
+          <a class="btn btn-ink go" href="#contact" data-pick="Performance ads">Grow my sales <span class="ar">→</span></a>
+        </div>
+        <div class="pic"><img src="assets/renders/svc-4.webp" alt="Stacks of gold coins growing taller from left to right" loading="lazy"></div>
+      </article>
+      <article class="card c5" style="--i:4">
+        <div class="txt">
+          <span class="no">05 / 05</span>
+          <h3>Brand &amp; web</h3>
+          <p>Identity, tone of voice and fast websites that say clearly what you do and make it easy to buy.</p>
+          <ul><li>Identity</li><li>Tone of voice</li><li>Websites</li><li>Landing pages</li></ul>
+          <a class="btn go" href="#contact" data-pick="Brand and web">Refresh my brand <span class="ar">→</span></a>
+        </div>
+        <div class="pic"><img src="assets/renders/svc-5.webp" alt="A plain grey phone screen beside a bright, branded one" loading="lazy"></div>
       </article>
     </div>
-    <p class="note">Sample concepts made to show how we plan. These brands are fictional, not client work.</p>
   </div>
 </section>
 
-<!-- 03 WHY -->
-<header class="chap" id="why"><div class="wrap"><span class="no" aria-hidden="true">03</span><h2>Why <span>Savyy</span></h2><p>Not just posts. A team that cares whether they worked.</p></div></header>
-<section class="band why" aria-label="Why Savyy">
+<!-- WORK -->
+<section class="work" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="rv">
-      <h3>Promises you can <span>hold us to.</span></h3>
-      <p class="lede">Every number on the right is part of how we work with every client, written into the plan from day one.</p>
-      <ul class="ticks"><li>Data before ideas: we start from your numbers and your comments</li><li>Creators picked by audience fit, not follower count</li><li>Nothing goes live without your approval</li><li>Regional, pan-India or international</li></ul>
-      <a class="btn btn-dark" href="#contact">Start a project →</a>
+    <div class="head">
+      <h2 id="work-h" class="rv">Ideas that<br><em>stop thumbs</em></h2>
+      <p class="rv">How we'd plan a campaign, from the first idea to the numbers we'd report back.</p>
     </div>
-    <div class="tiles rv">
-      <div class="tile"><b>48h</b><span>To reply to every brief</span></div>
-      <div class="tile"><b>90</b><span>Day plan before we post</span></div>
-      <div class="tile"><b>5<i>↑</i></b><span>Services, one team</span></div>
-      <div class="tile"><b>1</b><span>Page monthly report</span></div>
-      <div class="tile"><b>100%</b><span>Posts approved by you</span></div>
-      <div class="tile"><b>0</b><span>Lock-in contracts</span></div>
+    <div class="projects">
+      <a class="proj rv" href="#contact">
+        <div class="pic"><img src="assets/renders/work-1.webp" alt="Phone showing a chai-or-coffee poll story, beside a cup of chai" loading="lazy"><div class="tag"><span>Reels</span><span>Community</span></div></div>
+        <div class="meta"><h3>Kadak Chai Co.</h3><span>Reels series</span></div>
+        <p>A street-poll format that drags the daily chai-or-coffee argument into the comments and DMs.</p>
+      </a>
+      <a class="proj rv" href="#contact">
+        <div class="pic"><img src="assets/renders/work-2.webp" alt="Phone showing a drop countdown story next to a shoebox" loading="lazy"><div class="tag"><span>Launch</span><span>Ads</span></div></div>
+        <div class="meta"><h3>Loop Sneakers</h3><span>Drop-day campaign</span></div>
+        <p>A seven-day countdown with reminder stickers, and ads aimed only at people who tapped "remind me".</p>
+      </a>
+      <a class="proj rv" href="#contact">
+        <div class="pic"><img src="assets/renders/work-3.webp" alt="Phone showing a creator post about sunscreen, with two sunscreen tubes in summer light" loading="lazy"><div class="tag"><span>Creators</span><span>UGC</span></div></div>
+        <div class="meta"><h3>Dhoop Sunscreen</h3><span>Creator drive</span></div>
+        <p>One hot take, told twelve ways by twelve creators, each with a personal code to track sales.</p>
+      </a>
     </div>
+    <p class="note lab">Sample concepts to show how we think. Real case studies coming soon.</p>
   </div>
 </section>
 
-<!-- 04 PROCESS -->
-<header class="chap" id="process"><div class="wrap"><span class="no" aria-hidden="true">04</span><h2>How We <span>Work</span></h2><p>The same four steps every time, so you always know what happens next.</p></div></header>
-<section class="band" aria-label="Process">
+<!-- METHOD -->
+<section class="method" id="method" aria-labelledby="method-h">
   <div class="wrap">
-    <ol class="steps" style="list-style:none;padding:0;margin:0">
-      <li class="step rv"><span class="n" aria-hidden="true">1</span><h3>Listen</h3><p>A 45-minute call, then a close look at your numbers, competitors and comment sections.</p><span class="get">You get a one-page brief</span></li>
-      <li class="step rv"><span class="n" aria-hidden="true">2</span><h3>Plan</h3><p>Channels, content pillars, creators, budget split and what success looks like in numbers.</p><span class="get">You get a 90-day plan</span></li>
-      <li class="step rv"><span class="n" aria-hidden="true">3</span><h3>Make</h3><p>Scripts, shoots, edits and design. You review everything before it goes live.</p><span class="get">You get a month of content</span></li>
-      <li class="step rv"><span class="n" aria-hidden="true">4</span><h3>Run and learn</h3><p>We post, reply, put money behind what works and cut what doesn't.</p><span class="get">You get a monthly report</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 05 PRICING -->
-<header class="chap" id="plans"><div class="wrap"><span class="no" aria-hidden="true">05</span><h2>Ways To <span>Work</span></h2><p>Most brands start with a sprint or a launch kit, then stay on for always-on.</p></div></header>
-<section class="band plans" aria-label="Pricing">
-  <div class="wrap grid">
-    <article class="plan rv"><span class="t">Monthly</span><h3>Always-on</h3><p>For brands that need to show up every week.</p>
-      <ul><li>Monthly content plan</li><li>Shoots, edits and design</li><li>Posting and community replies</li><li>Report and planning call each month</li></ul>
-      <a class="btn btn-line" href="#contact" data-plan="Always-on">Ask for pricing</a></article>
-    <article class="plan hot rv"><span class="t">6 to 8 weeks · Good first step</span><h3>Campaign sprint</h3><p>Everything around one launch, sale or season.</p>
-      <ul><li>Campaign idea and key visual</li><li>Creator line-up</li><li>Ad creative and paid media</li><li>Wrap-up report</li></ul>
-      <a class="btn btn-white" href="#contact" data-plan="Campaign sprint">Ask for pricing</a></article>
-    <article class="plan rv"><span class="t">One-time</span><h3>Launch kit</h3><p>For new brands getting ready to go live.</p>
-      <ul><li>Logo and brand identity</li><li>Social profiles and templates</li><li>A landing page</li><li>First 30 days of content</li></ul>
-      <a class="btn btn-line" href="#contact" data-plan="Launch kit">Ask for pricing</a></article>
-  </div>
-</section>
-
-<!-- 06 FAQ -->
-<header class="chap" id="faq"><div class="wrap"><span class="no" aria-hidden="true">06</span><h2>Questions <span>Answered</span></h2><p>The things brands usually ask on the first call.</p></div></header>
-<section class="band faq" aria-label="FAQ">
-  <div class="wrap">
-    <div class="side rv"><h3>Still deciding?</h3><p>If your question isn't here, send it with your brief and we'll answer it on the call.</p><a class="btn btn-dark" href="#contact">Ask us anything</a></div>
-    <div class="qs">
-      <details open><summary>Do I need all five services?</summary><p>No. Plenty of brands start with one, usually social media management or a creator campaign, and add more once they see it working.</p></details>
-      <details><summary>What's the process from first call to launch?</summary><p>A call and a look at your numbers in week one, a 90-day plan in week two, first content for your approval in week three, and live by week four.</p></details>
-      <details><summary>How do you pick creators and avoid fake followers?</summary><p>We start with who your customers already follow, then check audience location, age, engagement, follower growth and comment quality before we shortlist anyone.</p></details>
-      <details><summary>Nano, micro, macro or celebrity creators?</summary><p>All of them, chosen by goal. Smaller creators usually win on trust and cost; bigger ones on reach for launches. Most campaigns mix both.</p></details>
-      <details><summary>How do you measure results?</summary><p>We agree the numbers that matter before we start: reach, saves, clicks, leads or sales. Every creator gets their own link or code, so you can see what each one drove.</p></details>
-      <details><summary>How soon will I see results?</summary><p>Ads and creator campaigns move numbers within weeks. Organic growth usually takes two to three months of steady posting to show a clear trend.</p></details>
-      <details><summary>Do you work with brands outside India?</summary><p>Yes. We plan for regional, pan-India and international audiences, and can run creators and ads in other markets.</p></details>
+    <p class="lab" style="margin-bottom:24px;color:var(--muted)">(Our method)</p>
+    <h2 id="method-h" class="ul-h">Our creative method is <span class="u">simple<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C60 6 140 4 296 16"/></svg></span>: listen, plan, make, learn.</h2>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h3>Listen</h3><p>A free 45-minute call and a look at your channels, competitors and numbers. We ask more than we pitch.</p></div>
+      <div class="step rv"><div class="n">02</div><h3>Plan</h3><p>A 90-day plan with one clear goal, the content mix to get there, and how we'll measure it.</p></div>
+      <div class="step rv"><div class="n">03</div><h3>Make</h3><p>Scripts, shoots, edits, creators and ads, made in-house and posted on schedule.</p></div>
+      <div class="step rv"><div class="n">04</div><h3>Learn</h3><p>A one-page report every month: what we did, what it brought back, and what changes next.</p></div>
+    </div>
+    <div class="promise">
+      <div class="rv"><b>48h</b><span>Reply to every brief</span></div>
+      <div class="rv"><b>45</b><span>Minute free first call</span></div>
+      <div class="rv"><b>1</b><span>Team for everything</span></div>
+      <div class="rv"><b>0</b><span>Lock-in contracts</span></div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="band contact" id="contact" aria-labelledby="contact-h">
+<section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <div>
-      <h3 id="contact-h">Let's grow <span>your brand</span> together.</h3>
-      <p class="lede">Tell us what you're working on. We reply to every brief within 48 hours with honest next steps, even if the answer is that you don't need an agency yet.</p>
-      <div class="tiles"><div class="tile"><b>45</b><span>Min free call</span></div><div class="tile"><b>48h</b><span>Reply</span></div><div class="tile"><b>0</b><span>Lock-in</span></div></div>
-      <p class="mail">Prefer email? <a href="mailto:hello@savyy.example">hello@savyy.example</a></p>
-    </div>
-    <div class="form">
-      <form id="brief" novalidate>
-        <div class="row2">
-          <div class="f"><label for="f-name">Your name</label><input id="f-name" autocomplete="name"><p class="err" id="e-name"></p></div>
-          <div class="f"><label for="f-email">Work email</label><input id="f-email" type="email" autocomplete="email"><p class="err" id="e-email"></p></div>
+    <h2 id="contact-h">Let's <span class="verb" id="verb">grow</span><br>together</h2>
+    <p class="lede">Tell us what you're working on. We reply to every brief within 48 hours with honest next steps, even if the answer is that you don't need an agency yet.</p>
+    <div class="grid">
+      <div class="side">
+        <div class="mascots" aria-hidden="true">
+          <svg class="mascot" style="--c:var(--ink);--h:var(--yellow)" viewBox="-50 -14 100 145"><use href="#y"/></svg>
+          <svg class="mascot" style="--c:#fff;--h:var(--indigo)" viewBox="-50 -14 100 145"><use href="#y"/></svg>
         </div>
-        <div class="row2">
-          <div class="f"><label for="f-phone">Phone (optional)</label><input id="f-phone" type="tel" autocomplete="tel"></div>
-          <div class="f"><label for="f-brand">Brand or company</label><input id="f-brand" autocomplete="organization"></div>
+        <h3>Say hello</h3>
+        <p>Prefer email? <a href="mailto:hello@savyy.example">hello@savyy.example</a></p>
+        <p>Or fill in the brief. It opens your email app with everything filled in, ready to send.</p>
+      </div>
+      <div class="form">
+        <form id="brief" novalidate>
+          <div class="row2">
+            <div class="f"><label for="f-name">Your name</label><input id="f-name" autocomplete="name"><p class="err" id="e-name"></p></div>
+            <div class="f"><label for="f-email">Work email</label><input id="f-email" type="email" autocomplete="email"><p class="err" id="e-email"></p></div>
+          </div>
+          <div class="row2">
+            <div class="f"><label for="f-phone">Phone (optional)</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+            <div class="f"><label for="f-brand">Brand or company</label><input id="f-brand" autocomplete="organization"></div>
+          </div>
+          <fieldset><legend>What do you need?</legend><div class="opts" id="needs">
+            <label class="opt"><input type="checkbox" name="need" value="Social media"><span>Social</span></label>
+            <label class="opt"><input type="checkbox" name="need" value="Short-form video"><span>Reels &amp; video</span></label>
+            <label class="opt"><input type="checkbox" name="need" value="Creator campaigns"><span>Creators</span></label>
+            <label class="opt"><input type="checkbox" name="need" value="Performance ads"><span>Ads</span></label>
+            <label class="opt"><input type="checkbox" name="need" value="Brand and web"><span>Brand &amp; web</span></label>
+          </div><p class="err" id="e-need"></p></fieldset>
+          <fieldset><legend>Monthly budget</legend><div class="opts">
+            <label class="opt"><input type="radio" name="budget" value="Under ₹50k"><span>Under ₹50k</span></label>
+            <label class="opt"><input type="radio" name="budget" value="₹50k to ₹1.5L"><span>₹50k–1.5L</span></label>
+            <label class="opt"><input type="radio" name="budget" value="₹1.5L to ₹5L"><span>₹1.5L–5L</span></label>
+            <label class="opt"><input type="radio" name="budget" value="Above ₹5L"><span>₹5L+</span></label>
+            <label class="opt"><input type="radio" name="budget" value="Not sure yet" checked><span>Not sure</span></label>
+          </div></fieldset>
+          <div class="f"><label for="f-msg">Anything else we should know?</label><textarea id="f-msg" placeholder="What you sell, who buys it, and what's not working yet."></textarea></div>
+          <button class="btn" type="submit">Send my brief <span class="ar">→</span></button>
+        </form>
+        <div class="done" id="done" hidden>
+          <h4 tabindex="-1">Your brief is ready.</h4>
+          <p>Your email app should have opened with it. If it didn't, copy the brief and send it to hello@savyy.example.</p>
+          <div class="acts"><button class="btn" type="button" id="copy">Copy brief</button><button class="btn btn-line" type="button" id="again">Edit answers</button></div>
         </div>
-        <fieldset><legend>What do you need?</legend><div class="opts" id="needs">
-          <label class="opt"><input type="checkbox" name="need" value="Social media"><span>Social media</span></label>
-          <label class="opt"><input type="checkbox" name="need" value="Short-form video"><span>Reels and video</span></label>
-          <label class="opt"><input type="checkbox" name="need" value="Creator campaigns"><span>Creators</span></label>
-          <label class="opt"><input type="checkbox" name="need" value="Performance ads"><span>Ads</span></label>
-          <label class="opt"><input type="checkbox" name="need" value="Brand and web"><span>Brand and web</span></label>
-        </div><p class="err" id="e-need"></p></fieldset>
-        <fieldset><legend>Monthly budget</legend><div class="opts">
-          <label class="opt"><input type="radio" name="budget" value="Under ₹50k"><span>Under ₹50k</span></label>
-          <label class="opt"><input type="radio" name="budget" value="₹50k to ₹1.5L"><span>₹50k–1.5L</span></label>
-          <label class="opt"><input type="radio" name="budget" value="₹1.5L to ₹5L"><span>₹1.5L–5L</span></label>
-          <label class="opt"><input type="radio" name="budget" value="Above ₹5L"><span>₹5L+</span></label>
-          <label class="opt"><input type="radio" name="budget" value="Not sure yet" checked><span>Not sure</span></label>
-        </div></fieldset>
-        <div class="f"><label for="f-msg">Anything else we should know?</label><textarea id="f-msg" placeholder="What you sell, who buys it, and what's not working yet."></textarea></div>
-        <button class="btn btn-dark" type="submit">Send my brief →</button>
-      </form>
-      <div class="done" id="done" hidden>
-        <h4 tabindex="-1">Your brief is ready.</h4>
-        <p>Your email app should have opened with it. If it didn't, copy the brief and send it to hello@savyy.example.</p>
-        <div class="acts"><button class="btn btn-dark btn-sm" type="button" id="copy">Copy brief</button><button class="btn btn-line btn-sm" type="button" id="again">Edit answers</button></div>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
+<footer class="foot-s">
   <div class="wrap">
     <div class="fcols">
-      <div><img src="assets/savyy-logo-primary.svg" alt="Savyy" width="120" height="36"><p>A social-first media agency. Strategy, content, creators and ads, run by one team.</p></div>
-      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#work">Case studies</a></li><li><a href="#process">Process</a></li><li><a href="#plans">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Savyy</h4><p>A social-first marketing agency. Strategy, short video, creators, ads and brand, run by one team.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#method">Method</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li></ul></div>
       <div><h4>Say hello</h4><ul><li><a href="mailto:hello@savyy.example">hello@savyy.example</a></li><li><a href="#contact">Send a brief</a></li></ul></div>
     </div>
+    <div class="bigmark"><img src="assets/savyy-logo-reverse.svg" alt="" width="464" height="139" loading="lazy"></div>
     <div class="fbase"><span>&copy; 2026 Savyy</span><span>Sample work and contact details are placeholders.</span></div>
   </div>
 </footer>
 
-<a class="btn btn-pri fab" id="fab" href="#contact">Get a proposal</a>
-
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const top_=$('#top'),fab=$('#fab'),contact=$('#contact');
-const onScroll=()=>{top_.classList.toggle('solid',scrollY>10);fab.classList.toggle('show',scrollY>innerHeight*.9&&contact.getBoundingClientRect().top>innerHeight)};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* menu */
 const mb=$('#menuBtn'),menu=$('#menu');
 const setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';document.body.classList.toggle('open',o)};
 mb.onclick=()=>setMenu(menu.hidden);
 $$('a',menu).forEach(a=>a.onclick=()=>setMenu(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}});
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px'});
-$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
+/* manifesto: split into words, light them as they cross the screen */
+const mani=$('#mani');
+mani.innerHTML=mani.textContent.trim().split(/\s+/).map(w=>{const m=w.match(/^\[(c|y)\](.*)$/);return m?`<span class="w ${m[1]}">${m[2]}</span>`:`<span class="w">${w}</span>`}).join(' ');
+const words=$$('.w',mani);
 
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+io.observe($('.ul-h'));
+
+/* hero parallax */
+const bits=$$('.bit');let mx=0,my=0;
+if(!still&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;req()},{passive:true});
+
+/* stacked cards shrink as the next one covers them */
+const cards=$$('.card');
+
+let ticking=false;
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+function frame(){
+  ticking=false;
+  const vh=innerHeight,sy=scrollY;
+  if(sy<vh*1.2)bits.forEach(b=>{const d=+b.dataset.depth;b.style.transform=`translate3d(${mx*d}px,${my*d - sy*d*.012}px,0)`});
+  if(still)return;
+  const line=vh*.72;
+  words.forEach(w=>w.classList.toggle('on',w.getBoundingClientRect().top<line));
+  if(innerWidth>720)cards.forEach((c,i)=>{
+    const n=cards[i+1];if(!n){c.style.transform='';return}
+    const top=c.getBoundingClientRect().top,nt=n.getBoundingClientRect().top;
+    const p=Math.min(1,Math.max(0,1-(nt-top)/c.offsetHeight));
+    c.style.transform=`scale(${1-p*.06})`;c.style.filter=`brightness(${1-p*.25})`;
+  });
+}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+
+/* rotating verb */
+const verbs=['grow','launch','go loud','sell out','stand out','get noticed'],vb=$('#verb');let vi=0;
+if(!still)setInterval(()=>{vb.classList.add('swap');setTimeout(()=>{vi=(vi+1)%verbs.length;vb.textContent=verbs[vi];vb.classList.remove('swap')},250)},2200);
+
+/* brief form */
 $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const c=$(`#needs input[value="${a.dataset.pick}"]`);if(c)c.checked=true}));
-$$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const m=$('#f-msg');if(!m.value)m.value=`I'm interested in the ${a.dataset.plan} plan.`}));
-
 const form=$('#brief'),done=$('#done');let text='';
 form.addEventListener('submit',e=>{
   e.preventDefault();
