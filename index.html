@@ -562,6 +562,14 @@ const icons={pause:'<path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>',play:'<path d="
 const setReel=play=>{if(play){const p=reel.play();if(p)p.catch(()=>{})}else reel.pause();rb.setAttribute('aria-label',play?'Pause background video':'Play background video');$('svg',rb).innerHTML=play?icons.pause:icons.play};
 if(still)setReel(false);else{reel.muted=true;const p=reel.play();if(p)p.catch(()=>setReel(false))}
 rb.onclick=()=>setReel(reel.paused);
+/* loop reliably: some hosts can't seek back to the start, so load the reel into memory and restart it by hand at the end */
+reel.loop=true;
+reel.addEventListener('ended',()=>{reel.currentTime=0;const p=reel.play();if(p)p.catch(()=>{})});
+{const pick=[...reel.querySelectorAll('source')].find(x=>reel.canPlayType(x.type));
+ if(pick&&window.fetch&&window.URL)fetch(pick.getAttribute('src')).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{
+   const t=reel.currentTime,was=!reel.paused;reel.src=URL.createObjectURL(b);
+   reel.addEventListener('loadedmetadata',()=>{try{reel.currentTime=t}catch(e){}if(was){const p=reel.play();if(p)p.catch(()=>{})}},{once:true});
+ }).catch(()=>{})}
 /* hero parallax */
 const bits=$$('.bit');let mx=0,my=0;
 if(!still&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;req()},{passive:true});
