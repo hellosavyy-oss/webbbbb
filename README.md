@@ -16,12 +16,9 @@ Then visit http://localhost:8766
 Placeholders still to replace: hello@savyy.example, social links (#), the six fictional sample brands. There are no testimonials or client logos yet: add real ones when you have them. The brief form opens the visitor's email app with the brief filled in; it doesn't send on its own.
 Published version: https://claude.ai/artifact/GZ5SoHsyZUh7kqbEDCnyAB
 
-## Personal portfolio
 
-`portfolio/index.html` is a separate one-page personal portfolio (client servicing and social media strategy). Open it at http://localhost:8766/portfolio/
+## Personal portfolio (PDF)
 
-To edit it:
-- In the browser: click "Edit page" in the footer (or add `?edit` to the address). Click any text to change it, add, remove or reorder projects, services and roles, and click the round avatar to upload a photo. Edits save in that browser. Click "Download page" and replace `portfolio/index.html` with the downloaded file to make them permanent.
-- In code: everything on the page comes from the JSON block near the top of `portfolio/index.html` (profile, calendar, projects, services, steps, experience, contact).
+`portfolio-pdf/Rohit-Portfolio.pdf` is an 11-page A4 landscape portfolio (client servicing and social media strategy). Every word is real text, so it can be imported into Canva and edited there; the grey "Add visual" boxes and "Logo" boxes are where campaign images and client logos go.
 
-Still to fill in: email, LinkedIn and phone, your start year at Red Dash Media, surname (if wanted) and a photo.
+`portfolio-pdf/portfolio.html` is its source. To rebuild the PDF after editing it, open it in Chrome and print to PDF (A4 landscape, no margins, background graphics on).
