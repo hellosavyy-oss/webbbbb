@@ -55,7 +55,9 @@ p{margin:0}
 .top{position:fixed;inset:14px var(--g) auto;z-index:50;display:flex;align-items:center;gap:12px;pointer-events:none}
 .top>*{pointer-events:auto}
 .brand{display:flex;align-items:center;height:56px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.brand img{width:96px;height:29px}
+.logo{display:block;stroke:var(--ink);overflow:visible}
+.logo.rev{stroke:#fff}
+.brand .logo{width:96px;height:29px}
 .nav{display:flex;gap:4px;margin-left:auto;height:56px;align-items:center;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .nav a{text-decoration:none;font:700 15px var(--display);padding:9px 16px;border-radius:999px;transition:background .2s,color .2s}
 .nav a:hover{background:var(--ink);color:#fff}
@@ -101,7 +103,7 @@ body.open{overflow:hidden}
 .b5{left:30%;top:12%}.b6{left:71%;top:25%}.b7{left:17%;bottom:13%}.b8{right:8%;top:47%}
 .b9{left:9%;top:42%}.b10{right:24%;top:9%}.b11{left:43%;top:79.5%}
 .logo-card{display:block;background:#fff;border-radius:22px;padding:14px 22px;box-shadow:0 22px 34px -18px rgba(21,18,43,.55);transform:rotate(var(--r0,0deg))}
-.logo-card img{width:clamp(110px,10vw,170px);height:auto}
+.logo-card .logo{width:clamp(110px,10vw,170px);height:auto;aspect-ratio:464/139}
 
 /* ticker */
 .tick{background:var(--ink);color:var(--yellow);overflow:hidden;padding:20px 0;border-block:2px solid var(--ink)}
@@ -239,7 +241,7 @@ legend{margin-bottom:10px;padding:0}
 .fcols a:hover{color:var(--coral)}
 .fcols p{color:rgba(255,255,255,.7);max-width:34ch}
 .bigmark{margin-top:clamp(50px,6vw,90px)}
-.bigmark img{width:100%;height:auto}
+.bigmark .logo{width:100%;height:auto;aspect-ratio:464/139}
 .fbase{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:14px;color:rgba(255,255,255,.6)}
 
 /* reveal */
@@ -288,11 +290,12 @@ legend{margin-bottom:10px;padding:0}
 <!-- the mascot: one "y" figure from the Savyy wordmark -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="y" viewBox="-50 -14 100 145"><path d="M-37 0L0 49L37 0M0 49V117" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="3" r="11" fill="var(--h,#FF5C39)" stroke="none"/></symbol>
+  <symbol id="logo" viewBox="0 0 464 139"><path d="M55.42 20.81A22 18.5 0 1 0 36 48A25 20.5 0 1 1 13.93 78.12M169 50A36 39 0 1 1 97 50A36 39 0 1 1 169 50ZM169 11V89M205 11L237 89L269 11M305 11L342 60L379 11M342 60V128M379 11L416 60L453 11M416 60V128" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="342" cy="14" r="11" fill="#FF5C39" stroke="none"/><circle cx="416" cy="14" r="11" fill="#FF5C39" stroke="none"/></symbol>
   <symbol id="spark" viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></symbol>
 </svg>
 
 <header class="top" id="top">
-  <a class="brand" href="#main" aria-label="Savyy home"><img src="assets/savyy-logo-primary.svg" alt="Savyy" width="96" height="29"></a>
+  <a class="brand" href="#main" aria-label="Savyy home"><svg class="logo" viewBox="0 0 464 139" role="img" aria-label="Savyy"><use href="#logo"/></svg></a>
   <nav class="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#method">Method</a><a href="#contact">Contact</a></nav>
   <a class="btn btn-ink" href="#contact">Start a project <span class="ar">→</span></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -315,7 +318,7 @@ legend{margin-bottom:10px;padding:0}
     <div class="bit b7" data-depth="20"><svg class="star" style="--w:clamp(44px,5vw,80px);--c:var(--coral)" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
     <div class="bit b8" data-depth="-18"><svg class="star" style="--w:clamp(30px,3vw,52px);--c:var(--indigo);--d:-2.5s" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
     <div class="bit b9 front" data-depth="12"><span class="sticker" style="background:#fff;--r0:-4deg;--d:-.5s">Ads that pay back</span></div>
-    <div class="bit b11 front" data-depth="-10"><span class="logo-card" style="--r0:-5deg;--d:-3.5s"><img src="assets/savyy-logo-primary.svg" alt="" width="464" height="139"></span></div>
+    <div class="bit b11 front" data-depth="-10"><span class="logo-card" style="--r0:-5deg;--d:-3.5s"><svg class="logo" viewBox="0 0 464 139" aria-hidden="true"><use href="#logo"/></svg></span></div>
     <div class="bit b10" data-depth="28"><svg class="mascot" style="--w:clamp(60px,6vw,100px);--c:var(--coral);--h:var(--indigo);--rb:8deg;--d:-4.5s" viewBox="-50 -14 100 145"><use href="#y"/></svg></div>
   </div>
   <h1 id="h1"><span class="l">We make</span> <span class="l hl">brands</span> <span class="l">people <span class="pill">stop</span></span> <span class="l">scrolling <span class="inimg" aria-hidden="true"><img src="assets/renders/work-1.webp" alt="" width="1000" height="1250"></span> for</span></h1>
@@ -514,7 +517,7 @@ legend{margin-bottom:10px;padding:0}
       <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li></ul></div>
       <div><h4>Say hello</h4><ul><li><a href="mailto:hello@savyy.example">hello@savyy.example</a></li><li><a href="#contact">Send a brief</a></li></ul></div>
     </div>
-    <div class="bigmark"><img src="assets/savyy-logo-reverse.svg" alt="" width="464" height="139" loading="lazy"></div>
+    <div class="bigmark"><svg class="logo rev" viewBox="0 0 464 139" aria-hidden="true"><use href="#logo"/></svg></div>
     <div class="fbase"><span>&copy; 2026 Savyy</span><span>Sample work and contact details are placeholders.</span></div>
   </div>
 </footer>
