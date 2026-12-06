@@ -19,6 +19,6 @@ Published version: https://claude.ai/artifact/GZ5SoHsyZUh7kqbEDCnyAB
 
 ## Personal portfolio (PDF)
 
-`portfolio-pdf/Rohit-Portfolio.pdf` is an 11-page A4 landscape portfolio (client servicing and social media strategy). Every word is real text, so it can be imported into Canva and edited there; the grey "Add visual" boxes and "Logo" boxes are where campaign images and client logos go.
+`portfolio-pdf/Rohit-Portfolio.pdf` is a 13-page 16:9 portfolio (client servicing and social media strategy): hero, about, experience, skills, numbered project sections, testimonials, supporting documents and contact. Every word is real text, so it can be imported into Canva and edited there; the grey dashed boxes are where photos, logos, campaign visuals and documents go, and the 00 result tiles are for real figures.
 
-`portfolio-pdf/portfolio.html` is its source. To rebuild the PDF after editing it, open it in Chrome and print to PDF (A4 landscape, no margins, background graphics on).
+`portfolio-pdf/portfolio.html` is its source. To rebuild the PDF after editing it, open it in Chrome and print to PDF (custom size 1280 x 720 px, no margins, background graphics on).

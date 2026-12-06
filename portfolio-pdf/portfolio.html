@@ -3,308 +3,376 @@
 <head>
 <meta charset="utf-8">
 <title>Rohit | Portfolio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap">
 <style>
-/* Source for portfolio.pdf. A4 landscape, one .page per sheet.
-   Kept to flat shapes and real text (no shadows, filters or rotations)
-   so Canva's PDF import turns every word into an editable text box.
-   Grey boxes marked "Add visual" are where your campaign images go. */
-@page{size:297mm 210mm;margin:0}
-:root{--red:#E3241B;--ink:#141213;--soft:#5F5A5C;--line:#E4DFDF;--card:#F5F2F1}
+/* Source for Rohit-Portfolio.pdf: 16:9 pages (1280x720), one .pg per slide.
+   Flat shapes and real text only, so Canva's PDF import keeps every word editable.
+   Grey dashed boxes are where photos, logos, mock-ups and documents go. */
+@page{size:1280px 720px;margin:0}
+:root{--or:#F7A04F;--ch:#2D2D2D;--ink:#151515;--soft:#5C5C66;--bg:#F6F6F8;--line:#E3E3EA;--blue:#3E4BF2;--green:#22B455}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{font:14px/1.55 "Poppins",Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:297mm;height:210mm;padding:48px 56px;position:relative;overflow:hidden;page-break-after:always;background:#fff}
-.page:last-child{page-break-after:auto}
-h1,h2,h3{font-family:"Anton",Impact,sans-serif;font-weight:400;margin:0;line-height:1.02;letter-spacing:.005em}
-h2{font-size:52px}h3{font-size:30px}
+html,body{margin:0}
+body{font:15px/1.5 "Poppins",Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--bg);page-break-after:always}
+.pg:last-child{page-break-after:auto}
 p{margin:0}
-.red{background:var(--red);color:#fff}
-.dark{background:var(--ink);color:#fff}
-.kicker{font-size:14px;font-weight:600;color:var(--red);margin-bottom:12px}
-.red .kicker,.dark .kicker{color:#fff;opacity:.85}
-.soft{color:var(--soft)}
-.dash{width:56px;height:8px;background:var(--red);border-radius:4px}
-.red .dash{background:#fff}
-.foot{position:absolute;left:56px;right:56px;bottom:26px;display:flex;justify-content:space-between;font-size:11px;color:var(--soft)}
-.red .foot,.dark .foot{color:#fff;opacity:.75}
-.vis{background:#ECE8E7;border:2px dashed #C9C2C2;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8A8486;font-size:13px;font-weight:600;padding:12px}
-.dark .vis{background:#262223;border-color:#4A4446;color:#9A9294}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:12px;font-weight:500;border:1.5px solid currentColor;border-radius:99px;padding:3px 11px}
-.badge{display:inline-block;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:4px 12px}
-
-/* cover */
-.cover{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:0}
-.cover .l{padding:56px 0 56px 56px;display:flex;flex-direction:column}
-.cover h1{font-size:150px;line-height:.9;margin:28px 0 22px}
-.cover .role{font-size:24px;font-weight:600}
-.cover .sub{font-size:17px;opacity:.9;max-width:440px;margin-top:16px}
-.cover .meta{margin-top:auto;display:flex;gap:36px;font-size:14px}
-.cover .meta b{display:block;font-size:16px}
-.cover .r{padding:40px 40px 40px 0;display:grid;grid-template-rows:1.3fr 1fr;gap:16px}
-.cover .r .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cover .vis{background:#ffffff26;border-color:#ffffff80;color:#fff}
-
-/* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.about .lede{font-size:21px;line-height:1.45;margin-top:20px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:34px}
-.stats b{display:block;font:400 64px/1 "Anton",sans-serif;color:var(--red)}
-.stats span{font-size:14px;color:var(--soft)}
-.skills{display:grid;gap:0;border-top:1.5px solid var(--line)}
-.skills div{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:13px 0;border-bottom:1.5px solid var(--line)}
-.skills i{width:34px;height:34px;border-radius:10px;background:var(--red);display:block}
-.skills b{display:block;font-size:16px}
-.skills span{font-size:13.5px;color:var(--soft)}
-
-/* clients */
-.cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
-.cl{background:var(--card);border-radius:14px;padding:18px;height:236px;display:flex;flex-direction:column}
-.cl .logo{height:84px;border-radius:10px;border:2px dashed #CFC8C8;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9A9294;font-weight:600;margin-bottom:auto}
-.cl b{font-family:"Anton",sans-serif;font-weight:400;font-size:21px;line-height:1.05;margin-top:12px}
-.cl.red{background:var(--red);color:#fff}
-.cl span{font-size:12px;color:var(--soft)}
-
-/* case: featured */
-.case{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;height:100%}
-.case h2{font-size:64px;line-height:1.1;margin:6px 0 14px}
-.case .sec{font-size:14px;color:var(--soft);font-weight:500}
-.dark .case .sec{color:#B3ABAD}
-.case .sum{font-size:17px;line-height:1.55;margin-bottom:22px}
-.case h4{margin:0 0 8px;font-size:13px;font-weight:700}
-.case ul{margin:0 0 22px;padding-left:18px;font-size:14.5px}
-.case li{margin-bottom:5px}
-.case .l{display:flex;flex-direction:column;padding-bottom:30px}
-.case .l .tags{margin-top:auto}
-.case .g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr;gap:14px;padding-bottom:28px}
-.case .g .vis:first-child{grid-column:span 2}
-
-/* case: pair */
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;height:588px}
-.pc{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column}
-.pc .vis{height:230px;margin-bottom:18px;background:#E6E1E0}
-.pc .sec{font-size:13px;color:var(--soft);font-weight:500}
-.pc h3{font-size:36px;margin:4px 0 10px}
-.pc p{font-size:14.5px;color:var(--soft);margin-bottom:14px}
-.pc .tags{margin-top:auto}
-.trio{grid-template-columns:1fr 1fr 1fr}
-.trio .vis{height:190px}
-.trio h3{font-size:30px}
-
-/* process + experience */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:26px}
-.steps div{border-top:5px solid var(--red);padding-top:14px}
-.steps b{font:400 26px/1.05 "Anton",sans-serif;display:block;margin-bottom:6px}
-.steps span{font-size:13.5px;color:#B3ABAD}
-.job{display:grid;grid-template-columns:200px 1fr;gap:28px;margin-top:40px;padding-top:26px;border-top:1.5px solid #3A3536}
-.job .when{color:#B3ABAD;font-weight:500}
-.job h3{font-size:30px}
-.job .org{color:#FF5047;font-weight:600;margin:4px 0 12px}
-.job ul{margin:0;padding-left:18px;font-size:14.5px;color:#D6D0D1}
-.job li{margin-bottom:5px}
-
-/* contact */
-.contact{display:flex;flex-direction:column;justify-content:center;height:100%}
-.contact h1{font-size:112px;line-height:1.04;margin:18px 0 26px;max-width:900px}
-.contact p{font-size:19px;opacity:.92;max-width:620px}
-.links{display:flex;gap:56px;margin-top:44px}
-.links small{display:block;font-size:13px;opacity:.8}
-.links b{font-size:21px;font-weight:600}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.big{font-size:84px;letter-spacing:-.045em}
+.ph{background:#E7E7EC;border:2px dashed #C3C3CD;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8B8B96;font-size:13px;font-weight:600;padding:10px}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:10px;padding:3px 13px;font-size:15px;font-weight:500;background:#fff}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:9px 20px;font-weight:600;font-size:18px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--or);display:inline-block}
+.dot li{list-style:none;position:relative;padding-left:20px;margin-bottom:6px}
+.dot li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--or)}
+ul{margin:0;padding:0}
+.bar{background:var(--ch);color:#fff;height:132px;display:flex;align-items:center;gap:28px;padding:0 70px}
+.num{font:italic 800 96px/1 "Poppins";color:transparent;-webkit-text-stroke:1.6px #fff;letter-spacing:-.03em}
+.bar h2{font-size:52px;font-weight:700;letter-spacing:-.02em}
+.bar h2 em{font-style:italic;font-weight:800}
+.bar h2 span{font-weight:300}
+.hero{background:#fff}
+.hero .hola{position:absolute;left:50%;top:34px;transform:translateX(-50%);border:1.5px solid var(--ink);border-radius:99px;padding:4px 22px;font-size:17px}
+.hero h1{position:absolute;left:0;right:0;top:78px;text-align:center;font-size:76px;font-weight:600;letter-spacing:-.035em}
+.hero h1 b{color:var(--or);font-weight:600}
+.hero h3{position:absolute;left:0;right:0;top:162px;text-align:center;font-size:50px;font-weight:600;letter-spacing:-.03em}
+.arc{position:absolute;left:50%;top:330px;width:620px;height:620px;margin-left:-310px;border-radius:50%;background:var(--or)}
+.photo{position:absolute;left:50%;top:262px;width:330px;height:458px;margin-left:-165px;border-radius:165px 165px 0 0;background:#F3D2B3;border:2px dashed #fff;display:flex;align-items:center;justify-content:center;text-align:center;color:#8A5A33;font-weight:600;font-size:14px;padding:30px}
+.hero .t1{position:absolute;left:300px;top:300px}.hero .t2{position:absolute;left:840px;top:330px}
+.hero .t3{position:absolute;left:330px;top:480px}.hero .t4{position:absolute;left:820px;top:520px}
+.hero .quote{position:absolute;left:40px;top:390px;width:260px;color:var(--soft);font-size:15px}
+.hero .quote b{display:block;font-size:44px;line-height:.6;color:var(--ink);margin-bottom:12px}
+.hero .yrs{position:absolute;right:48px;top:340px;width:230px;text-align:center}
+.hero .yrs b{font-size:46px;font-weight:600;display:block;line-height:1.05}
+.hero .btns{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;background:#fff;border:1.5px solid #ddd;border-radius:99px;padding:5px}
+.hero .btns span{padding:8px 24px;border-radius:99px;font-size:16px}
+.hero .btns span:first-child{background:var(--or);color:#fff;font-weight:600}
+.stats{background:var(--ch);color:#fff;height:150px;display:flex;align-items:center;justify-content:space-around;padding:0 40px}
+.stats div{text-align:center}
+.stats b{display:block;font-size:66px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.stats span{font-weight:600;font-size:17px}
+.star{width:54px;height:54px;background:var(--or);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.tick{background:#fff;height:66px;display:flex;align-items:center;gap:22px;padding:0 30px;font-size:36px;font-weight:500;white-space:nowrap;letter-spacing:-.02em;margin-top:14px;transform:rotate(-1.4deg);width:1320px;margin-left:-20px;border-block:1px solid var(--line)}
+.tick i{width:22px;height:22px;background:var(--or);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);flex:none}
+.about{display:grid;grid-template-columns:1fr 420px;gap:40px;padding:22px 70px 0}
+.about p{font-size:16.5px;color:#3A3A44;margin-top:14px;line-height:1.55}
+.about u{text-decoration-color:var(--or);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:600;color:var(--ink)}
+.about .ap{position:relative;height:440px}
+.about .ap .c{position:absolute;right:-110px;bottom:-140px;width:440px;height:440px;border-radius:50%;background:var(--or)}
+.about .ap .ph{position:absolute;inset:0 40px 0 30px;border-radius:200px 200px 0 0;background:#EEEEF2}
+.box{background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line);padding:26px 30px}
+.three{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;padding:30px 50px}
+.job{display:grid;grid-template-columns:62px 1fr;gap:16px;margin-top:18px}
+.job .lg{width:62px;height:62px;border-radius:12px;font-size:11px;padding:2px}
+.job h4{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.job small{display:block;font-size:13px;color:var(--soft);margin:2px 0 4px}
+.job p{font-size:13.5px;color:#3A3A44}
+.job .cl{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.job .cl span{font-size:12px;border:1.3px solid var(--ink);border-radius:8px;padding:1px 8px;background:#fff}
+.badge{display:inline-block;background:var(--or);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:2px 12px;margin-left:8px;vertical-align:3px}
+.skills{text-align:center;padding:26px 60px 0}
+.skills .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.skills .pill{font-size:19px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:24px 50px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin-top:14px}
+.tools .ic{display:flex;gap:10px;margin-bottom:8px}
+.tools .ic .ph{width:56px;height:56px;border-radius:12px;font-size:10px;padding:2px}
+.tools .cat{display:inline-block;background:#F0F0F4;border-radius:99px;padding:4px 16px;font-size:13px;margin-bottom:6px}
+.tools ul{font-size:13.5px;display:flex;flex-wrap:wrap;gap:0 18px}
+.cert{display:grid;grid-template-columns:52px 1fr;gap:14px;margin-top:16px}
+.cert .ph{width:52px;height:52px;border-radius:12px;font-size:10px;padding:2px}
+.cert b{font-size:16px;display:block;line-height:1.25}
+.cert small{color:var(--soft);font-size:13px}
+.ov{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:26px 50px}
+.oc{border-radius:30px;padding:22px 28px;background:linear-gradient(180deg,#E8EEFF 0%,#F4F6FF 100%)}
+.oc.g{background:linear-gradient(180deg,#EDEDF0,#F7F7F9)}
+.oc.b{background:var(--blue);color:#fff}
+.oc.o{background:linear-gradient(180deg,#FFE9D6,#FFF5EC)}
+.oc h3{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-bottom:10px}
+.oc .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.oc .row span{font-size:12.5px;border:1.3px solid currentColor;border-radius:8px;padding:1px 9px}
+.oc .it{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:8px 0;border-top:1px solid #0000000f}
+.oc.b .it{border-color:#ffffff30}
+.oc .it i{width:44px;height:44px;border-radius:10px;border:2px solid var(--blue);background:#fff;display:block}
+.oc.b .it i{border-color:#fff;background:#ffffff22}
+.oc .it b{font-size:16px;font-weight:600;display:block}
+.oc .it span{font-size:13px;opacity:.85}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:18px 50px 0}
+.chead{display:flex;align-items:center;gap:18px;padding:20px 50px 0}
+.chead h2{font-size:54px;font-weight:800;letter-spacing:-.045em;white-space:nowrap}
+.chead .sep{width:2px;height:54px;background:var(--ink);flex:none}
+.chead p{font-size:14px;color:#3A3A44;max-width:660px}
+.case .k{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px;text-transform:uppercase}
+.case ul{font-size:14.5px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.res div{background:var(--ink);color:#fff;border-radius:22px;padding:14px 12px;text-align:center;height:116px;display:flex;flex-direction:column;justify-content:center}
+.res b{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.res b::after{content:"";display:inline-block;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:20px solid var(--green);margin-left:6px;vertical-align:4px}
+.res span{font-size:12.5px;font-weight:600;margin-top:6px;line-height:1.25}
+.mock{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:420px}
+.mock .ph:first-child{grid-row:span 2}
+.cbadge{display:inline-block;background:var(--or);color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:3px 14px}
+.mb{display:grid;gap:18px;padding:20px 50px}
+.mb.c3{grid-template-columns:repeat(3,1fr)}
+.mb.c4{grid-template-columns:repeat(4,1fr)}
+.bc{background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line);padding:20px;display:flex;flex-direction:column;height:548px}
+.bc .ph{height:170px;margin-bottom:14px;flex:none}
+.mb.c4 .bc .ph{height:150px}
+.bc small{font-size:12.5px;color:var(--soft);font-weight:500}
+.bc h3{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:2px 0 8px}
+.bc p{font-size:13.5px;color:#3A3A44;margin-bottom:10px}
+.bc .k{font-size:15px;font-weight:800;text-transform:uppercase;margin:4px 0;color:var(--ink)}
+.bc ul{font-size:13.5px}
+.tm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;padding:30px 50px}
+.tc{background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line);padding:26px;height:500px;display:flex;flex-direction:column}
+.tc .who{display:flex;align-items:center;gap:12px}
+.tc .ph{width:52px;height:52px;border-radius:50%;font-size:9px;padding:2px}
+.tc .who b{display:block;font-size:17px;font-weight:600}
+.tc .who small{color:var(--soft);font-size:13px}
+.tc .q{font-size:84px;font-weight:800;line-height:.9;color:var(--or);margin:18px 0 0;height:60px}
+.tc:nth-child(2) .q{color:#8EB3F2}.tc:nth-child(3) .q{color:var(--ink)}
+.tc p{font-size:16px;color:#55555F;font-style:italic}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:18px;padding:28px 50px;height:588px}
+.docs div{display:flex;flex-direction:column;gap:8px}
+.docs .ph{flex:1}
+.docs b{font-size:14px}
+.end{background:var(--ch);color:#fff}
+.end .arc2{position:absolute;right:-180px;bottom:-260px;width:720px;height:720px;border-radius:50%;background:var(--or)}
+.end .in{position:absolute;left:80px;top:110px;width:720px}
+.end h1{font-size:110px;letter-spacing:-.05em;line-height:.95}
+.end h1 b{color:var(--or)}
+.end p{font-size:20px;color:#CFCFD6;margin:24px 0 40px}
+.end .ln{display:grid;gap:14px}
+.end .ln div{display:flex;gap:16px;align-items:baseline;font-size:22px;font-weight:600}
+.end .ln small{width:110px;font-size:14px;color:var(--or);font-weight:600}
+.end .ph{position:absolute;right:120px;bottom:0;width:360px;height:470px;border-radius:180px 180px 0 0;background:#4a4a4a;border-color:#ffffff66;color:#fff}
 </style>
 </head>
 <body>
 
-<!-- 1 · Cover -->
-<section class="page red cover">
-  <div class="l">
-    <div class="dash"></div>
-    <h1>Rohit</h1>
-    <p class="role">Client servicing &amp; social media strategy</p>
-    <p class="sub">I keep brands and creative teams moving in the same direction, from the first brief to the post going live.</p>
-    <div class="meta"><span>Portfolio<b>2026</b></span><span>Currently at<b>Red Dash Media</b></span><span>Based in<b>Delhi NCR, India</b></span></div>
-  </div>
-  <div class="r">
-    <div class="vis">Add visual: your best campaign or shoot image</div>
-    <div class="row"><div class="vis">Add visual</div><div class="vis">Add visual or your photo</div></div>
-  </div>
+<!-- 1 HERO -->
+<section class="pg hero">
+  <span class="hola">Hello</span>
+  <h1>I'm <b>Rohit</b>,</h1>
+  <h3>Client Servicing &amp; Social Media Strategist</h3>
+  <div class="arc"></div>
+  <div class="photo">Add your photo here<br>(use Canva's background remover for a cut-out)</div>
+  <span class="tag t1"><i></i>Client Servicing</span>
+  <span class="tag t2"><i></i>Strategy</span>
+  <span class="tag t3"><i></i>Production</span>
+  <span class="tag t4"><i></i>Social Media</span>
+  <div class="quote"><b>“</b>I keep brands and creative teams moving in the same direction, from the first brief to the post going live.</div>
+  <div class="yrs"><b>11 Brands</b>handled across energy, healthcare, auto, real estate &amp; diplomacy</div>
+  <div class="btns"><span>Portfolio</span><span>Hire me</span></div>
 </section>
 
-<!-- 2 · About -->
-<section class="page">
+<!-- 2 STATS + ABOUT -->
+<section class="pg">
+  <div class="stats">
+    <div><b>11+</b><span>Brands handled</span></div>
+    <div><b>10</b><span>Sectors</span></div>
+    <div class="star"></div>
+    <div><b>1</b><span>Embassy account</span></div>
+    <div><b>6</b><span>Core skills</span></div>
+  </div>
+  <div class="tick"><span>Client Servicing</span><i></i><span>Social Media</span><i></i><span>Strategy</span><i></i><span>Content Calendar</span><i></i><span>Production</span><i></i><span>Ads</span><i></i><span>Internal Comms</span></div>
   <div class="about">
     <div>
-      <p class="kicker">About me</p>
-      <h2>Strategy, calendars and delivery, handled end to end.</h2>
-      <p class="lede">From a brief on a call to a post going live, I run the work in between: client communication, social media strategy, monthly content calendars, shoot coordination and quick-turn ads.</p>
-      <div class="stats">
-        <div><b>11</b><span>brands handled</span></div>
-        <div><b>10</b><span>sectors, from energy to diplomacy</span></div>
-        <div><b>6</b><span>core skills</span></div>
-        <div><b>1</b><span>live production account: Embassy of Italy</span></div>
+      <h2 class="big">about.</h2>
+      <p>Call me Rohit. I handle client communication and social media strategy at <u>Red Dash Media</u>, the link between brands and the creative teams who make their content.</p>
+      <p>I've managed accounts across <u>11 brands and 10 sectors</u>: Tata Power, the Embassy of Italy, Jabra Connect, MAPSKO, Asian Hospital, Volkswagen and Škoda dealerships, MCI, SCOPE, Qissa and TCG London.</p>
+      <p>My work runs from the brief to the post going live: strategy and monthly social media calendars, shoot coordination, internal communication and quick-turn ads.</p>
+    </div>
+    <div class="ap"><div class="c"></div><div class="ph">Add your photo</div></div>
+  </div>
+</section>
+
+<!-- 3 EXPERIENCE / EDUCATION / ACCOLADES -->
+<section class="pg">
+  <div class="three">
+    <div class="box" style="height:640px">
+      <h2 class="big" style="font-size:64px">experience.</h2>
+      <div class="job"><div class="ph lg">Red Dash logo</div><div>
+        <h4>Red Dash Media – Client Servicing &amp; Social Media Strategy</h4><small>Start month &amp; year – Present</small>
+        <p>Handle client communication and the social media calendar for a portfolio of brands; run shoots and production; deliver internal communication and ad-hoc ads.</p>
+        <div class="cl"><span>Tata Power</span><span>Embassy of Italy</span><span>Jabra Connect</span><span>MAPSKO</span><span>Asian Hospital</span><span>Volkswagen</span><span>Škoda</span><span>MCI</span><span>SCOPE</span><span>Qissa</span><span>TCG London</span></div>
+      </div></div>
+      <div class="job"><div class="ph lg">Logo</div><div>
+        <h4>Previous company – Role</h4><small>Month &amp; year – Month &amp; year</small>
+        <p>Add a line on what you did and achieved here, or delete this entry.</p>
+      </div></div>
+      <div class="job"><div class="ph lg">Logo</div><div>
+        <h4>Previous company – Role</h4><small>Month &amp; year – Month &amp; year</small>
+        <p>Add a line on what you did and achieved here, or delete this entry.</p>
+      </div></div>
+    </div>
+    <div style="display:grid;grid-template-rows:auto 1fr;gap:22px">
+      <div class="box">
+        <h2 class="big" style="font-size:64px">education.</h2>
+        <div class="job"><div class="ph lg">Logo</div><div>
+          <h4>University / college name <span class="badge">Degree</span></h4><small>Year – Year</small>
+          <p>Add your course, grade or a highlight here.</p>
+        </div></div>
+      </div>
+      <div class="box">
+        <h2 class="big" style="font-size:56px">accolades.</h2>
+        <ul class="dot" style="margin-top:14px;font-size:14.5px">
+          <li>Trusted with ongoing production and social media for the Embassy of Italy.</li>
+          <li>Led internal communication work for Tata Power.</li>
+          <li>Add an award, speaking slot or recognition here.</li>
+        </ul>
       </div>
     </div>
-    <div>
-      <p class="kicker">What I bring</p>
-      <div class="skills">
-        <div><i></i><p><b>Client communication</b><span>One point of contact for briefs, timelines, feedback and approvals.</span></p></div>
-        <div><i></i><p><b>Social media strategy</b><span>Platforms, content pillars and tone built around each brand's goals.</span></p></div>
-        <div><i></i><p><b>Content calendars</b><span>Monthly calendars planned ahead, signed off on time, published on schedule.</span></p></div>
-        <div><i></i><p><b>Shoot &amp; production</b><span>Shoot days planned with the crew, shot lists agreed, edits taken through review.</span></p></div>
-        <div><i></i><p><b>Internal communication</b><span>Employee-facing campaigns and messages that are clear and on-brand.</span></p></div>
-        <div><i></i><p><b>Ads &amp; ad-hoc work</b><span>Quick-turn ad creatives and campaign support when a brand needs to move fast.</span></p></div>
+  </div>
+</section>
+
+<!-- 4 SKILLS / TOOLS / CERTIFICATION -->
+<section class="pg">
+  <div class="skills">
+    <h2 class="big" style="font-size:72px">skills.</h2>
+    <div class="row"><span class="pill">Client Servicing</span><span class="pill">Social Media Strategy</span><span class="pill">Content Calendars</span><span class="pill">Shoot &amp; Production</span></div>
+    <div class="row"><span class="pill">Internal Communication</span><span class="pill">Ad Campaigns</span><span class="pill">Account Management</span></div>
+  </div>
+  <div class="two">
+    <div class="box" style="height:430px">
+      <h2 class="big" style="font-size:58px">tools.</h2>
+      <div class="tools">
+        <div><div class="ic"><div class="ph">Icon</div><div class="ph">Icon</div><div class="ph">Icon</div></div><span class="cat">Planning &amp; Client Work</span><ul class="dot"><li>Google Sheets</li><li>Google Drive</li><li>WhatsApp</li></ul></div>
+        <div><div class="ic"><div class="ph">Icon</div><div class="ph">Icon</div><div class="ph">Icon</div></div><span class="cat">Social &amp; Ads</span><ul class="dot"><li>Meta Business Suite</li><li>Meta Ads</li><li>LinkedIn</li></ul></div>
+        <div><div class="ic"><div class="ph">Icon</div><div class="ph">Icon</div></div><span class="cat">Design &amp; Content</span><ul class="dot"><li>Canva</li><li>CapCut</li></ul></div>
+        <div><div class="ic"><div class="ph">Icon</div><div class="ph">Icon</div></div><span class="cat">Reporting</span><ul class="dot"><li>Meta Insights</li><li>Excel</li></ul></div>
       </div>
     </div>
-  </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>02</span></div>
-</section>
-
-<!-- 3 · Clients -->
-<section class="page">
-  <p class="kicker">Clients</p>
-  <h2>Brands I've worked on</h2>
-  <p class="soft" style="font-size:17px;margin-top:10px">Client communication, strategy and delivery across a wide mix of sectors.</p>
-  <div class="cgrid">
-    <div class="cl"><div class="logo">Logo</div><b>Embassy of Italy</b><span>Diplomacy &amp; culture</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>Tata Power</b><span>Energy</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>Volkswagen</b><span>Automotive · dealership</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>Škoda</b><span>Automotive · dealership</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>Jabra Connect</b><span>Consumer tech</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>MAPSKO</b><span>Real estate</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>Asian Hospital</b><span>Healthcare</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>MCI</b><span>Brand communication</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>SCOPE</b><span>Institutional</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>Qissa</b><span>Lifestyle</span></div>
-    <div class="cl"><div class="logo">Logo</div><b>TCG London</b><span>International</span></div>
-    <div class="cl red"><b style="font-size:44px;margin-top:0">11</b><span style="color:#fff">brands across 10 sectors, one team lead</span></div>
-  </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>03</span></div>
-</section>
-
-<!-- 4 · Embassy of Italy -->
-<section class="page dark">
-  <div class="case">
-    <div class="l">
-      <p class="kicker">Featured work</p>
-      <span><span class="badge">Ongoing</span></span>
-      <h2>Embassy of Italy</h2>
-      <p class="sec" style="margin-bottom:16px">Diplomacy &amp; culture · Production and social media</p>
-      <p class="sum">Running production for the Embassy's shoots and its social media: planning shoot days with the crew, keeping every frame true to the Embassy's tone, and moving approved content onto the calendar.</p>
-      <h4>My role</h4>
-      <ul><li>Shoot planning and on-ground coordination</li><li>Social media management and calendar</li><li>Content approvals with the Embassy team</li><li>Day-to-day client communication</li></ul>
-      <div class="tags"><span>Shoot coordination</span><span>Social media</span><span>Approvals</span><span>Client servicing</span></div>
+    <div class="box" style="height:430px;background:#F0F0F3">
+      <h2 class="big" style="font-size:58px">certification.</h2>
+      <div class="cert"><div class="ph">Logo</div><div><b>Course or certificate name</b><small>Issuer · Month Year</small></div></div>
+      <div class="cert"><div class="ph">Logo</div><div><b>Course or certificate name</b><small>Issuer · Month Year</small></div></div>
+      <div class="cert"><div class="ph">Logo</div><div><b>Course or certificate name</b><small>Issuer · Month Year</small></div></div>
+      <div class="cert"><div class="ph">Logo</div><div><b>Course or certificate name</b><small>Issuer · Month Year</small></div></div>
     </div>
-    <div class="g"><div class="vis">Add visual: shoot still</div><div class="vis">Add visual: social post</div><div class="vis">Add visual: behind the scenes</div></div>
   </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>04</span></div>
 </section>
 
-<!-- 5 · Tata Power -->
-<section class="page">
+<!-- 5 NOTABLE PROJECTS -->
+<section class="pg">
+  <div class="bar"><span class="num">00</span><h2>notable <em>Projects</em></h2></div>
+  <div class="ov">
+    <div class="oc"><h3>Production &amp; Social Media</h3><div class="row"><span>Shoot Coordination</span><span>Social Media</span><span>Approvals</span></div>
+      <div class="it"><i></i><div><b>Embassy of Italy</b><span>Ongoing shoots and social media management.</span></div></div>
+      <div class="it"><i></i><div><b>Content approvals</b><span>Keeping every post true to the client's tone.</span></div></div></div>
+    <div class="oc g"><h3>Internal Communication</h3><div class="row"><span>Internal Campaigns</span><span>Employee Messaging</span></div>
+      <div class="it"><i></i><div><b>Tata Power</b><span>Employee-facing messages and creative, brief to delivery.</span></div></div>
+      <div class="it"><i></i><div><b>Creative coordination</b><span>Feedback rounds managed to final sign-off.</span></div></div></div>
+    <div class="oc o"><h3>Social Media Strategy &amp; Calendars</h3><div class="row"><span>Content Calendar</span><span>Strategy</span><span>Client Servicing</span></div>
+      <div class="it"><i></i><div><b>Asian Hospital · MAPSKO · Jabra Connect</b><span>Monthly calendars built around each brand's goals.</span></div></div>
+      <div class="it"><i></i><div><b>MCI · SCOPE · Qissa · TCG London</b><span>Strategy and day-to-day communication.</span></div></div></div>
+    <div class="oc b"><h3>Ads &amp; Automotive</h3><div class="row"><span>Dealership Social</span><span>Offer Ads</span><span>Ad-hoc Work</span></div>
+      <div class="it"><i></i><div><b>Volkswagen &amp; Škoda dealerships</b><span>Launch, offer and test-drive campaigns.</span></div></div>
+      <div class="it"><i></i><div><b>Ad-hoc ads</b><span>Quick-turn creatives on tight timelines.</span></div></div></div>
+  </div>
+</section>
+
+<!-- 6 CASE: EMBASSY OF ITALY -->
+<section class="pg">
+  <div class="bar"><span class="num">01</span><h2>Production <span>And</span> <em>Social Media</em></h2></div>
+  <div class="chead"><h2>Embassy of Italy</h2><div class="sep"></div><p>Running production for the Embassy's shoots and its social media: planning shoot days with the crew and moving approved content onto the calendar. <span class="cbadge">Ongoing</span></p></div>
   <div class="case">
-    <div class="l">
-      <p class="kicker">Featured work</p>
-      <h2>Tata Power</h2>
-      <p class="sec" style="margin-bottom:16px">Energy · Internal communication</p>
-      <p class="sum">Internal communication work: employee-facing messages and creative, managed from the brief to final delivery.</p>
-      <h4>My role</h4>
-      <ul><li>Briefing and timelines for internal campaigns</li><li>Employee messaging and creative coordination</li><li>Feedback rounds and final delivery</li></ul>
-      <div class="tags"><span>Internal campaigns</span><span>Employee messaging</span><span>Creative coordination</span></div>
-    </div>
-    <div class="g"><div class="vis">Add visual: internal campaign creative</div><div class="vis">Add visual</div><div class="vis">Add visual</div></div>
-  </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>05</span></div>
-</section>
-
-<!-- 6 · VW & Skoda -->
-<section class="page">
-  <div class="case">
-    <div class="l">
-      <p class="kicker">Featured work</p>
-      <h2>Volkswagen &amp; Škoda dealerships</h2>
-      <p class="sec" style="margin-bottom:16px">Automotive · Social media and ads</p>
-      <p class="sum">Dealership social media and ads: model launches, offers and test-drive campaigns, adapted to each brand's guidelines and to the local audience each showroom serves.</p>
-      <h4>My role</h4>
-      <ul><li>Monthly social calendars for the dealerships</li><li>Launch, offer and test-drive ad creatives</li><li>Brand guideline checks before publishing</li></ul>
-      <div class="tags"><span>Dealership social</span><span>Offer &amp; launch ads</span><span>Brand guidelines</span></div>
-    </div>
-    <div class="g"><div class="vis">Add visual: launch or offer creative</div><div class="vis">Add visual: Volkswagen post</div><div class="vis">Add visual: Škoda post</div></div>
-  </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>06</span></div>
-</section>
-
-<!-- 7 · Jabra + MAPSKO -->
-<section class="page">
-  <p class="kicker">Selected work</p>
-  <h2>Tech and real estate</h2>
-  <div class="pair">
-    <div class="pc"><div class="vis">Add visual: Jabra creative</div><span class="sec">Consumer tech · Social media and ads</span><h3>Jabra Connect</h3><p>Social communication planned around product moments, with creatives coordinated for both organic posts and ads.</p><div class="tags"><span>Content planning</span><span>Ad creatives</span><span>Client communication</span></div></div>
-    <div class="pc"><div class="vis">Add visual: MAPSKO creative</div><span class="sec">Real estate · Social media and ads</span><h3>MAPSKO</h3><p>Project-led content calendars, launch announcements and ad creatives that support enquiries for a Delhi NCR developer.</p><div class="tags"><span>Content calendar</span><span>Launch posts</span><span>Lead ads</span></div></div>
-  </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>07</span></div>
-</section>
-
-<!-- 8 · Asian Hospital + MCI -->
-<section class="page">
-  <p class="kicker">Selected work</p>
-  <h2>Healthcare and brand</h2>
-  <div class="pair">
-    <div class="pc"><div class="vis">Add visual: Asian Hospital post</div><span class="sec">Healthcare · Social media strategy</span><h3>Asian Hospital</h3><p>Social media strategy for a multi-speciality hospital: awareness days, doctor-led content and patient information, planned monthly and reviewed with care.</p><div class="tags"><span>Social strategy</span><span>Awareness days</span><span>Doctor-led content</span></div></div>
-    <div class="pc"><div class="vis">Add visual: MCI creative</div><span class="sec">Brand communication · Social media</span><h3>MCI</h3><p>Client communication and a structured social calendar, keeping approvals and posting schedules on track.</p><div class="tags"><span>Content calendar</span><span>Approvals</span><span>Client communication</span></div></div>
-  </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>08</span></div>
-</section>
-
-<!-- 9 · SCOPE + Qissa + TCG London -->
-<section class="page">
-  <p class="kicker">Selected work</p>
-  <h2>Institutional, lifestyle and international</h2>
-  <div class="pair trio">
-    <div class="pc"><div class="vis">Add visual: SCOPE</div><span class="sec">Institutional · Social media</span><h3>SCOPE</h3><p>Social media planning and day-to-day client communication for an institutional account.</p><div class="tags"><span>Social planning</span><span>Event coverage</span></div></div>
-    <div class="pc"><div class="vis">Add visual: Qissa</div><span class="sec">Lifestyle · Content strategy</span><h3>Qissa</h3><p>Content strategy and calendar planning for a story-led brand.</p><div class="tags"><span>Content strategy</span><span>Calendar</span></div></div>
-    <div class="pc"><div class="vis">Add visual: TCG London</div><span class="sec">International · Social media</span><h3>TCG London</h3><p>Working across time zones with a London-based client on communication and social content.</p><div class="tags"><span>Remote servicing</span><span>Social content</span></div></div>
-  </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>09</span></div>
-</section>
-
-<!-- 10 · How I work + experience -->
-<section class="page dark">
-  <p class="kicker">How I work</p>
-  <h2>The same loop for every account</h2>
-  <div class="steps">
-    <div><b>Listen</b><span>Understand the brief, the audience and what success looks like.</span></div>
-    <div><b>Plan</b><span>Turn it into a strategy and a month-by-month content calendar.</span></div>
-    <div><b>Make</b><span>Brief designers, writers and crew; run shoots; keep quality high.</span></div>
-    <div><b>Ship</b><span>Take work through approvals and publish on schedule.</span></div>
-    <div><b>Learn</b><span>Review what worked and fold it into next month's plan.</span></div>
-  </div>
-  <div class="job">
-    <div class="when">Start year – Present</div>
     <div>
-      <h3>Client servicing &amp; social media strategy</h3>
-      <p class="org">Red Dash Media · reddashmedia.com/portfolio</p>
-      <ul>
-        <li>Handled client communication and social media strategy for 11 brands across energy, healthcare, real estate, automotive, tech and diplomacy.</li>
-        <li>Planned and delivered monthly social media calendars from strategy to sign-off.</li>
-        <li>Running production for the Embassy of Italy's shoots and social media.</li>
-        <li>Led internal communication work for Tata Power.</li>
-        <li>Delivered ad-hoc ad campaigns and creatives on tight timelines.</li>
-      </ul>
+      <p class="k">My Scope</p>
+      <ul class="dot"><li>Shoot planning and on-ground coordination</li><li>Social media management and monthly calendar</li><li>Content approvals with the Embassy team</li><li>Day-to-day client communication</li></ul>
+      <p class="k">Result</p>
+      <div class="res"><div><b>00K</b><span>add a result (e.g. reach)</span></div><div><b>00</b><span>shoots delivered</span></div><div><b>00%</b><span>add a result (e.g. engagement)</span></div></div>
     </div>
+    <div class="mock"><div class="ph">Add visual: shoot still or social grid mock-up</div><div class="ph">Add visual: post</div><div class="ph">Add visual: behind the scenes</div></div>
   </div>
-  <div class="foot"><span>Rohit · Portfolio 2026</span><span>10</span></div>
 </section>
 
-<!-- 11 · Contact -->
-<section class="page red">
-  <div class="contact">
-    <div class="dash"></div>
-    <h1>Let's plan your next month together.</h1>
+<!-- 7 CASE: TATA POWER -->
+<section class="pg">
+  <div class="bar"><span class="num">02</span><h2>Internal <em>Communication</em></h2></div>
+  <div class="chead"><h2>Tata Power</h2><div class="sep"></div><p>Internal communication work: employee-facing messages and creative, managed from the brief to final delivery.</p></div>
+  <div class="case">
+    <div>
+      <p class="k">My Scope</p>
+      <ul class="dot"><li>Briefing and timelines for internal campaigns</li><li>Employee messaging and creative coordination</li><li>Feedback rounds and final delivery</li></ul>
+      <p class="k">Result</p>
+      <div class="res"><div><b>00</b><span>campaigns delivered</span></div><div><b>00</b><span>creatives produced</span></div><div><b>00%</b><span>add a result</span></div></div>
+    </div>
+    <div class="mock"><div class="ph">Add visual: internal campaign creative</div><div class="ph">Add visual: mailer</div><div class="ph">Add visual: poster or deck</div></div>
+  </div>
+</section>
+
+<!-- 8 CASE: VW & SKODA -->
+<section class="pg">
+  <div class="bar"><span class="num">03</span><h2>Automotive <span>Social And</span> <em>Ads</em></h2></div>
+  <div class="chead"><h2 style="font-size:44px">Volkswagen &amp; Škoda</h2><div class="sep"></div><p>Dealership social media and ads: model launches, offers and test-drive campaigns, adapted to each brand's guidelines and to the local audience.</p></div>
+  <div class="case">
+    <div>
+      <p class="k">My Scope</p>
+      <ul class="dot"><li>Monthly social calendars for the dealerships</li><li>Launch, offer and test-drive ad creatives</li><li>Brand guideline checks before publishing</li><li>Client communication with dealership teams</li></ul>
+      <p class="k">Result</p>
+      <div class="res"><div><b>00K</b><span>add a result (e.g. reach)</span></div><div><b>00</b><span>test-drive leads</span></div><div><b>00%</b><span>add a result</span></div></div>
+    </div>
+    <div class="mock"><div class="ph">Add visual: launch or offer creative</div><div class="ph">Add visual: Volkswagen post</div><div class="ph">Add visual: Škoda post</div></div>
+  </div>
+</section>
+
+<!-- 9 SOCIAL MEDIA STRATEGY -->
+<section class="pg">
+  <div class="bar"><span class="num">04</span><h2>Social Media <span>And</span> <em>Brand Strategy</em></h2></div>
+  <div class="mb c3">
+    <div class="bc"><div class="ph">Add visual: Asian Hospital post</div><small>Healthcare</small><h3>Asian Hospital</h3><p>Social media strategy for a multi-speciality hospital: awareness days, doctor-led content and patient information.</p><p class="k">My Scope</p><ul class="dot"><li>Social strategy</li><li>Awareness-day calendar</li><li>Doctor-led content</li></ul></div>
+    <div class="bc"><div class="ph">Add visual: MAPSKO creative</div><small>Real estate</small><h3>MAPSKO</h3><p>Project-led content calendars, launch announcements and ad creatives that support enquiries.</p><p class="k">My Scope</p><ul class="dot"><li>Content calendar</li><li>Launch posts</li><li>Lead ads</li></ul></div>
+    <div class="bc"><div class="ph">Add visual: Jabra creative</div><small>Consumer tech</small><h3>Jabra Connect</h3><p>Social communication planned around product moments, with creatives for organic posts and ads.</p><p class="k">My Scope</p><ul class="dot"><li>Content planning</li><li>Ad creatives</li><li>Client communication</li></ul></div>
+  </div>
+</section>
+
+<!-- 10 MORE BRANDS -->
+<section class="pg">
+  <div class="bar"><span class="num">05</span><h2>More <em>Brands</em></h2></div>
+  <div class="mb c4">
+    <div class="bc"><div class="ph">Add visual</div><small>Brand communication</small><h3>MCI</h3><p>Client communication and a structured social calendar, keeping approvals and posting on track.</p><ul class="dot"><li>Content calendar</li><li>Approvals</li></ul></div>
+    <div class="bc"><div class="ph">Add visual</div><small>Institutional</small><h3>SCOPE</h3><p>Social media planning and day-to-day client communication for an institutional account.</p><ul class="dot"><li>Social planning</li><li>Event coverage</li></ul></div>
+    <div class="bc"><div class="ph">Add visual</div><small>Lifestyle</small><h3>Qissa</h3><p>Content strategy and calendar planning for a story-led brand.</p><ul class="dot"><li>Content strategy</li><li>Calendar planning</li></ul></div>
+    <div class="bc"><div class="ph">Add visual</div><small>International</small><h3>TCG London</h3><p>Working across time zones with a London-based client on communication and social content.</p><ul class="dot"><li>Remote servicing</li><li>Social content</li></ul></div>
+  </div>
+</section>
+
+<!-- 11 WHAT OTHERS SAY -->
+<section class="pg">
+  <div class="bar"><span class="num">06</span><h2>what others say</h2></div>
+  <div class="tm">
+    <div class="tc"><div class="who"><div class="ph">Photo</div><div><b>Name</b><small>Role, company</small></div></div><div class="q">”</div><p>Paste a real recommendation here, from a client, manager or teammate. LinkedIn recommendations work well.</p></div>
+    <div class="tc"><div class="who"><div class="ph">Photo</div><div><b>Name</b><small>Role, company</small></div></div><div class="q">”</div><p>Paste a real recommendation here, from a client, manager or teammate.</p></div>
+    <div class="tc"><div class="who"><div class="ph">Photo</div><div><b>Name</b><small>Role, company</small></div></div><div class="q">”</div><p>Paste a real recommendation here, from a client, manager or teammate.</p></div>
+  </div>
+</section>
+
+<!-- 12 SUPPORTING DOCUMENT -->
+<section class="pg">
+  <div class="bar"><span class="num">07</span><h2>supporting document</h2></div>
+  <div class="docs">
+    <div><div class="ph">Certificate</div><b>Description: add title</b></div>
+    <div><div class="ph">Certificate</div><b>Description: add title</b></div>
+    <div><div class="ph">Experience letter</div><b>Description: add title</b></div>
+    <div><div class="ph">Experience letter</div><b>Description: add title</b></div>
+    <div><div class="ph">Award or event photo</div><b>Description: add title</b></div>
+    <div><div class="ph">Award or event photo</div><b>Description: add title</b></div>
+    <div><div class="ph">Client appreciation</div><b>Description: add title</b></div>
+    <div><div class="ph">Any other document</div><b>Description: add title</b></div>
+  </div>
+</section>
+
+<!-- 13 CONTACT -->
+<section class="pg end">
+  <div class="arc2"></div>
+  <div class="ph">Add your photo</div>
+  <div class="in">
+    <h1>let's work <b>together.</b></h1>
     <p>Open to roles and projects in client servicing, account management and social media strategy.</p>
-    <div class="links">
-      <div><small>Email</small><b>your.name@email.com</b></div>
-      <div><small>LinkedIn</small><b>linkedin.com/in/your-profile</b></div>
-      <div><small>Phone</small><b>+91 00000 00000</b></div>
+    <div class="ln">
+      <div><small>Email</small>your.name@email.com</div>
+      <div><small>LinkedIn</small>linkedin.com/in/your-profile</div>
+      <div><small>Phone</small>+91 00000 00000</div>
     </div>
   </div>
 </section>
