@@ -152,21 +152,6 @@ p{margin:0}
 .card h3{font-size:24px;letter-spacing:-.035em;margin:0 8px 12px}
 .card h3 span{color:var(--ink3);font-weight:500}
 
-/* lanes */
-.lanes .head{display:block;text-align:center}
-.lanes .lede{margin:22px auto 0}
-.panel{border-radius:32px;padding:clamp(18px,3vw,36px);max-width:1080px;margin:0 auto}
-.lanes-top{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.lane{border-radius:22px;padding:clamp(20px,2.4vw,30px);background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
-.lane.hi{background:radial-gradient(120% 120% at 0% 0%,rgba(65,40,245,.45),rgba(65,40,245,.08) 60%);box-shadow:inset 0 0 0 1px rgba(143,128,255,.35)}
-.lane-no{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink3)}
-.lane-name{display:block;font:600 clamp(26px,2.4vw,36px)/1 var(--display);letter-spacing:-.04em;margin:12px 0 8px}
-.lane-desc{color:var(--ink2);font-size:15px}
-.rows{margin-top:10px}
-.row{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:14px;padding:18px clamp(6px,1vw,14px);border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
-.row b{color:var(--ink);font-weight:600}
-.row:first-child{border-top:0}
-
 /* services */
 .svc{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(30px,6vw,90px);align-items:start}
 .svc .display{position:sticky;top:120px;font-size:clamp(36px,4.6vw,72px)}
@@ -205,13 +190,6 @@ p{margin:0}
 .fact b{display:block;font:700 clamp(36px,3.4vw,52px)/1 var(--display);letter-spacing:-.05em}
 .fact span{display:block;margin:10px 0 6px;font-weight:600}
 .fact p{color:var(--ink2);font-size:14.5px}
-
-/* why */
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.wc{border-radius:26px;padding:28px;min-height:280px;display:flex;flex-direction:column}
-.wc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,92,57,.14);color:var(--coral);font-weight:700;margin-bottom:auto}
-.wc h3{font-size:24px;letter-spacing:-.035em;margin:26px 0 10px}
-.wc p{color:var(--ink2);font-size:15px}
 
 /* faq */
 .faq{display:grid;grid-template-columns:1fr 1.45fr;gap:6vw;align-items:start}
@@ -278,8 +256,8 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
   .links,.pill>.btn{display:none}
   .menu-btn{display:block}
   .svc,.process,.faq,.cta-in{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
   .svc .display,.faq .display,.p-side{position:static}
-  .why,.facts{grid-template-columns:1fr 1fr}
   .step{min-height:0}
   .counter{display:none}
   .pbar{display:none}
@@ -291,13 +269,7 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
   .stats div{font-size:12.5px}
   .screen{grid-template-columns:1fr 1fr}
   .screen img:first-child{grid-column:1/-1;aspect-ratio:16/10}
-  .lanes-top{grid-template-columns:1fr}
-  .row{grid-template-columns:1fr;gap:4px}
-  .row>span:first-child{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-  .row>:nth-child(2)::before{content:"Sprint · ";color:var(--ink3);font-weight:500}
-  .row>:nth-child(3)::before{content:"Always-on · ";color:#b4a9ff;font-weight:500}
-  .why,.facts,.two{grid-template-columns:1fr}
-  .wc{min-height:0}
+  .facts,.two{grid-template-columns:1fr}
   .s{grid-template-columns:auto 1fr;padding:14px}
   .s img{width:64px;height:64px}
   .s .arr{display:none}
@@ -322,13 +294,13 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
 <header class="nav" id="top">
   <div class="pill glass">
     <a class="logo" href="#main" aria-label="Savyy home"><svg viewBox="0 0 464 139" aria-hidden="true"><use href="#logo"/></svg></a>
-    <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#ways">Ways to work</a><a href="#how">How we work</a><a href="#faq">FAQ</a></nav>
+    <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#how">How we work</a><a href="#faq">FAQ</a></nav>
     <a class="btn btn-solid btn-sm" href="#contact">Book a free call</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 <nav id="menu" class="glass" hidden aria-label="Mobile">
-  <a href="#work">Work</a><a href="#services">Services</a><a href="#ways">Ways to work</a><a href="#how">How we work</a><a href="#faq">FAQ</a>
+  <a href="#work">Work</a><a href="#services">Services</a><a href="#how">How we work</a><a href="#faq">FAQ</a>
   <a class="btn btn-solid" href="#contact">Book a free call</a>
 </nav>
 
@@ -404,24 +376,6 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
   </div>
 </section>
 
-<section class="sec lanes" id="ways" aria-labelledby="ways-h">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Two ways to work</span><h2 id="ways-h" class="display rv">Pick your pace. <span class="chrome">Keep the craft.</span></h2><p class="lede rv">Both are planned from scratch around your goal. Only the length and the rhythm change.</p></div>
-    <div class="panel glass rv">
-      <div class="lanes-top">
-        <div class="lane"><span class="lane-no">Option 01</span><span class="lane-name">Sprint</span><span class="lane-desc">One campaign, start to finish. Good for a launch, a sale or a test.</span></div>
-        <div class="lane hi"><span class="lane-no">Option 02</span><span class="lane-name">Always-on</span><span class="lane-desc">A monthly team for your channels. Good for steady growth.</span></div>
-      </div>
-      <div class="rows">
-        <div class="row"><span>Length</span><b>4 to 8 weeks</b><b>Month to month</b></div>
-        <div class="row"><span>You get</span><span>Idea, shoot, edits, ads and a launch plan</span><span>Daily posting, monthly shoots, ads and community</span></div>
-        <div class="row"><span>Reporting</span><span>A wrap-up report at the end</span><span>A one-page report every month</span></div>
-        <div class="row"><span>Lock-in</span><span>None, it ends when it ends</span><span>None, 30 days' notice</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="services" aria-labelledby="svc-h">
   <div class="wrap svc">
     <div><span class="eyebrow rv">Services</span><h2 id="svc-h" class="display rv" style="margin-top:18px">Stop paying five agencies for work that should <span class="chrome">fit together.</span></h2></div>
@@ -467,27 +421,15 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="why-h">
-  <div class="wrap">
-    <div class="head"><div><span class="eyebrow rv">Why Savyy</span><h2 id="why-h" class="display rv">Why growing brands <span class="chrome">pick us.</span></h2></div></div>
-    <div class="why">
-      <div class="wc glass rv"><span class="ic">01</span><h3>We post on time.</h3><p>A calendar you can see, and content that's ready before the day it goes out.</p></div>
-      <div class="wc glass rv"><span class="ic">02</span><h3>We tell you the number.</h3><p>Good month or bad, you get the real result and what we'll change.</p></div>
-      <div class="wc glass rv"><span class="ic">03</span><h3>We speak plainly.</h3><p>No jargon, no fluff. Just what's working and what isn't.</p></div>
-      <div class="wc glass rv"><span class="ic">04</span><h3>We stay curious.</h3><p>New formats, new platforms, new tests every month, so your feed never goes stale.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq">
     <div><span class="eyebrow rv">FAQ</span><h2 id="faq-h" class="display rv" style="margin-top:18px">Good questions, <span class="chrome">straight answers.</span></h2></div>
     <div class="faq-list">
-      <details class="glass rv" open><summary>How soon can we start?<i aria-hidden="true"></i></summary><p>Usually within two weeks of the first call. Sprints can move faster if the launch date is close.</p></details>
+      <details class="glass rv" open><summary>How soon can we start?<i aria-hidden="true"></i></summary><p>Usually within two weeks of the first call. One-off campaigns can move faster if the launch date is close.</p></details>
       <details class="glass rv"><summary>Do you work with small brands?<i aria-hidden="true"></i></summary><p>Yes. Many of our plans start small, with one channel and one goal, then grow as the numbers do.</p></details>
       <details class="glass rv"><summary>Who owns the content you make?<i aria-hidden="true"></i></summary><p>You do. Raw footage, edits and ad accounts stay in your name, even if we stop working together.</p></details>
       <details class="glass rv"><summary>What does a monthly report look like?<i aria-hidden="true"></i></summary><p>One page: what we posted, what it cost, what it brought back, and the three things we'll change next month.</p></details>
-      <details class="glass rv"><summary>Is there a minimum contract?<i aria-hidden="true"></i></summary><p>No. Always-on plans run month to month with 30 days' notice. Sprints end when the campaign does.</p></details>
+      <details class="glass rv"><summary>Is there a minimum contract?<i aria-hidden="true"></i></summary><p>No. Monthly plans run month to month with 30 days' notice. One-off campaigns end when the campaign does.</p></details>
     </div>
   </div>
 </section>
