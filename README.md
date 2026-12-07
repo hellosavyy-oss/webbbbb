@@ -15,5 +15,5 @@ It opens http://127.0.0.1:8000 in your browser and reloads the page by itself wh
 - `reference-teardown.md` - notes from the three reference agency sites
 - `backups/` - earlier versions: v1 flat, v2 3D, v3 photoreal, v4 photoreal 3D scroll film (needs a local server: it loads three.js from a CDN), v5 light long-scroll, v6 portfolio deck, v7 playful Emblematica-style
 
-Placeholders still to replace: hello@savyy.example, social links (#), the six fictional sample brands. There are no testimonials or client logos yet: add real ones when you have them. The brief form opens the visitor's email app with the brief filled in; it doesn't send on its own.
+Contact: hello.savyy@gmail.com, +91 72948 10237. Placeholders still to replace: social links (#), the six fictional sample brands. There are no testimonials or client logos yet: add real ones when you have them. The brief form opens the visitor's email app with the brief filled in; it doesn't send on its own.
 Published version: https://claude.ai/artifact/GZ5SoHsyZUh7kqbEDCnyAB

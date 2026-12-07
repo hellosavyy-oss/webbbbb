@@ -53,7 +53,7 @@ if(form&&done){
     if(!ok){const f=$('.err:not(:empty)');if(f)f.closest('.f,fieldset').querySelector('input').focus();return}
     const b=$('input[name=budget]:checked');
     text=`Name: ${v('f-name')}\nEmail: ${v('f-email')}\nBrand: ${v('f-brand')||'-'}\nNeeds: ${needs.join(', ')}\nBudget: ${b?b.value:'-'}\n\n${v('f-msg')}`;
-    location.href='mailto:hello@savyy.example?subject='+encodeURIComponent('New brief from '+v('f-name'))+'&body='+encodeURIComponent(text);
+    location.href='mailto:hello.savyy@gmail.com?subject='+encodeURIComponent('New brief from '+v('f-name'))+'&body='+encodeURIComponent(text);
     form.hidden=true;done.hidden=false;$('h4',done).focus();
   });
   $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copied'}catch{e.target.textContent='Copy failed'}};

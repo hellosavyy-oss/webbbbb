@@ -287,7 +287,7 @@ legend{padding:0;margin-bottom:12px}
 </header>
 <div class="menu" id="menu" hidden>
   <a href="#services">Services</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#contact">Contact</a>
-  <p>hello@savyy.example</p>
+  <p><a href="mailto:hello.savyy@gmail.com">hello.savyy@gmail.com</a><br><a href="tel:+917294810237">+91 72948 10237</a></p>
 </div>
 
 <main id="main">
@@ -384,7 +384,7 @@ legend{padding:0;margin-bottom:12px}
       <p class="kick" style="margin-bottom:26px">Start a project</p>
       <h2 id="contact-h">Let's make something worth <em class="s">stopping</em> for.</h2>
       <p class="lede">Tell us what you're working on. We reply to every brief within 48 hours with honest next steps, even if the answer is that you don't need an agency yet.</p>
-      <p class="mail"><span>Prefer email?</span><a class="tlink" href="mailto:hello@savyy.example">hello@savyy.example</a></p>
+      <p class="mail"><span>Prefer email or a call?</span><a class="tlink" href="mailto:hello.savyy@gmail.com">hello.savyy@gmail.com</a><br><a class="tlink" href="tel:+917294810237">+91 72948 10237</a></p>
     </div>
     <div>
       <form id="brief" novalidate>
@@ -415,7 +415,7 @@ legend{padding:0;margin-bottom:12px}
       </form>
       <div class="done" id="done" hidden>
         <h4 tabindex="-1">Your brief is ready.</h4>
-        <p>Your email app should have opened with it. If it didn't, copy the brief and send it to hello@savyy.example.</p>
+        <p>Your email app should have opened with it. If it didn't, copy the brief and send it to hello.savyy@gmail.com.</p>
         <div class="acts"><button class="btn btn-solid" type="button" id="copy">Copy brief</button><button class="btn btn-ghost" type="button" id="again">Edit answers</button></div>
       </div>
     </div>
@@ -429,7 +429,7 @@ legend{padding:0;margin-bottom:12px}
       <div><p>Social-first marketing, made with care.</p></div>
       <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#approach">Approach</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li></ul></div>
-      <div><h4>Say hello</h4><ul><li><a href="mailto:hello@savyy.example">hello@savyy.example</a></li><li><a href="#contact">Send a brief</a></li></ul></div>
+      <div><h4>Say hello</h4><ul><li><a href="mailto:hello.savyy@gmail.com">hello.savyy@gmail.com</a></li><li><a href="tel:+917294810237">+91 72948 10237</a></li><li><a href="#contact">Send a brief</a></li></ul></div>
     </div>
     <div class="bigmark" aria-hidden="true"><svg class="logo" viewBox="0 0 464 139"><use href="#logo"/></svg></div>
     <div class="fbase"><span>&copy; 2026 Savyy</span><span>Sample work and contact details are placeholders.</span></div>
@@ -521,7 +521,7 @@ form.addEventListener('submit',e=>{
     err('need',needs.length?'':'Pick at least one.')].every(Boolean);
   if(!ok){const f=$('.err:not(:empty)');if(f)f.closest('.f,fieldset').querySelector('input').focus();return}
   text=`Name: ${v('f-name')}\nEmail: ${v('f-email')}\nPhone: ${v('f-phone')||'-'}\nBrand: ${v('f-brand')||'-'}\nNeeds: ${needs.join(', ')}\nBudget: ${$('input[name=budget]:checked').value}\n\n${v('f-msg')}`;
-  location.href='mailto:hello@savyy.example?subject='+encodeURIComponent('New brief from '+v('f-name'))+'&body='+encodeURIComponent(text);
+  location.href='mailto:hello.savyy@gmail.com?subject='+encodeURIComponent('New brief from '+v('f-name'))+'&body='+encodeURIComponent(text);
   form.hidden=true;done.hidden=false;$('h4',done).focus();
 });
 $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copied'}catch{e.target.textContent='Copy failed'}};
