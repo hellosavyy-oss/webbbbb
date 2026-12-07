@@ -8,7 +8,7 @@ Open `index.html` in a browser, or through a local web server:
 It opens http://127.0.0.1:8000 in your browser and reloads the page by itself whenever you save a file. Press Ctrl+C in the Terminal to stop it. It needs nothing but Python 3, and it serves the hero video the way Safari needs.
 
 - `index.html` - the live site (v8: premium, editorial look: full-screen product reel hero, light Bricolage Grotesque with Instrument Serif italic accents, word-by-word statement, service accordion with hover previews, offset work grid, four-step approach, brief form on Night Ink with an Indigo glow)
-- `design-a.html`, `design-b.html`, `design-c.html` - three alternative design directions (A Atelier: light gallery; B Spectrum: bold Indigo; C Journal: serif magazine). With the preview server running, open http://127.0.0.1:8000/design-a.html (or -b, -c). They share `assets/savyy.js`.
+- `design-a.html`, `design-b.html`, `design-c.html`, `design-d.html` - alternative design directions (A Atelier: light gallery; B Spectrum: bold Indigo; C Journal: serif magazine; D Glass: dark frosted-glass studio with scroll-driven motion). With the preview server running, open http://127.0.0.1:8000/design-a.html (or -b, -c, -d). They share `assets/savyy.js`.
 - `assets/` - logo, favicons, and `renders/` (the 11 service and work images)
 - `tools/live.py` - local preview server with live reload (see above)
 - `tools/shots.html` + `tools/serve_save.py` - re-render the images: run `python3 tools/serve_save.py 8767 .` and open http://localhost:8767/tools/shots.html (dev only, not part of the site)
