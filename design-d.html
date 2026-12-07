@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savyy · Design D: Glass</title>
+<meta name="description" content="Savyy is a social-first marketing agency: strategy, short video, creators, performance ads and brand, run by one team.">
+<meta name="theme-color" content="#0D0A22">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --night:#0D0A22;--deep:#07051A;--ink:#F5F4FF;--ink2:rgba(245,244,255,.66);--ink3:rgba(245,244,255,.42);
+  --line:rgba(255,255,255,.09);--indigo:#4128F5;--coral:#FF5C39;--yellow:#FFD23F;--mist:#F2F0FF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--g:clamp(20px,4.6vw,64px);--max:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.045em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:10px;z-index:99;background:var(--ink);color:var(--deep);padding:10px 16px;border-radius:999px}
+.skip:focus{left:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:calc(var(--max) + var(--g)*2);margin:0 auto;padding:0 var(--g)}
+.eyebrow{display:inline-block;font:600 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.chrome{background:linear-gradient(180deg,#fff 10%,#c9c2ff 60%,#8f80ff 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hot{color:var(--coral)}
+
+/* glass */
+.glass{isolation:isolate;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1),0 24px 60px -18px rgba(0,0,0,.7)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;font-weight:600;font-size:16px;letter-spacing:-.005em;cursor:pointer;white-space:nowrap;transition:transform .6s var(--ease),box-shadow .6s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{color:var(--deep);background:linear-gradient(180deg,#fff,#e4e1f5);box-shadow:inset 0 1px #fff,inset 0 -1px rgba(0,0,0,.14),0 14px 40px -12px rgba(255,255,255,.45)}
+.btn-solid:hover{box-shadow:inset 0 1px #fff,inset 0 -1px rgba(0,0,0,.14),0 18px 50px -10px rgba(255,255,255,.6)}
+.btn-glass{color:#fff}
+.btn-sm{padding:11px 18px;font-size:14px}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,92,57,.2)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:14px;left:0;right:0;display:flex;justify-content:center;padding:0 14px;transition:transform .7s var(--ease)}
+.nav.hide{transform:translateY(-130%)}
+.pill{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(1180px,100%);height:60px;border-radius:999px;padding:0 8px 0 22px;background:linear-gradient(180deg,rgba(22,18,48,.62),rgba(13,10,34,.5))}
+.pill .logo{color:#fff;display:flex;align-items:center}
+.pill .logo svg{width:92px;height:28px;stroke:currentColor}
+.links{display:flex;gap:2px}
+.links a{padding:9px 14px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--ink2);transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.menu-btn{display:none;border:0;background:rgba(255,255,255,.08);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
+#menu{position:fixed;inset:86px 14px auto;z-index:49;border-radius:28px;padding:14px;display:grid;gap:4px}
+#menu[hidden]{display:none}
+#menu a{padding:14px 16px;border-radius:16px;font:600 22px/1.1 var(--display);letter-spacing:-.03em}
+#menu a:hover{background:rgba(255,255,255,.06)}
+#menu .btn{margin-top:8px;font-family:var(--body);font-size:16px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;display:grid;place-items:center;overflow:hidden;text-align:center}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 46%,rgba(7,5,26,.15),rgba(7,5,26,.75) 80%),linear-gradient(180deg,rgba(7,5,26,.45) 0%,transparent 30% 60%,var(--deep) 100%)}
+.hero-in{position:relative;z-index:1;padding:90px var(--g) 0;max-width:1200px}
+.tag{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:9px 16px 9px 12px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral)}
+.hero h1{font-size:clamp(54px,min(10.4vw,18.5vh),172px);letter-spacing:-.05em;line-height:.9;font-weight:700;margin-top:30px}
+.ln{display:block;overflow:hidden;padding:.06em .08em .14em;margin:-.06em -.08em -.14em}
+.ln>span{display:block;animation:rise 1.4s var(--ease) both}
+.ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.hero .sub{max-width:600px;margin:28px auto 0;color:var(--ink2);font-size:clamp(16px,1.35vw,19px);animation:fade 1.2s .35s var(--ease) both}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;animation:fade 1.2s .5s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stats{display:flex;gap:clamp(18px,4vw,56px);justify-content:center;margin-top:42px;color:var(--ink2);font-size:14px;animation:fade 1.2s .65s var(--ease) both}
+.stats b{display:block;font:600 22px/1.1 var(--display);letter-spacing:-.03em;color:#fff}
+.cue{position:absolute;z-index:1;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink3)}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--ink3),transparent);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.reel-btn{position:absolute;z-index:2;right:var(--g);bottom:24px;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.reel-btn svg{width:14px;height:14px;fill:#fff}
+
+/* section heads */
+.sec{padding:clamp(80px,12vh,140px) 0}
+.display{font-size:clamp(40px,6.2vw,96px);letter-spacing:-.055em;line-height:.95;font-weight:700}
+.lede{color:var(--ink2);font-size:clamp(16px,1.3vw,19px);max-width:560px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(36px,6vh,64px)}
+.head .eyebrow{margin-bottom:18px}
+
+/* showcase */
+.built{text-align:center;padding-top:clamp(70px,11vh,130px)}
+.built .display{margin-top:16px}
+.url{display:inline-flex;margin-top:22px;border-radius:999px;padding:8px 16px;font:500 14px/1 var(--body);color:var(--ink2)}
+.stage{perspective:1800px;margin-top:clamp(40px,7vh,72px)}
+.frame{--t:1;max-width:1120px;margin:0 auto;border-radius:30px;padding:10px;transform:rotateX(calc(var(--t)*22deg)) scale(calc(1 - var(--t)*.12));transform-origin:50% 0;will-change:transform;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.frame .bar{display:flex;align-items:center;gap:7px;padding:8px 12px 14px}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.frame .bar i:first-child{background:var(--coral)}
+.frame .bar span{margin-left:12px;font-size:12px;color:var(--ink3)}
+.screen{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;border-radius:22px;overflow:hidden}
+.screen img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.screen img:first-child{aspect-ratio:auto}
+.built .note{margin:34px auto 0;max-width:520px;color:var(--ink2)}
+
+/* marquee */
+.trusted{padding:clamp(50px,7vh,90px) 0 clamp(60px,9vh,110px)}
+.trusted p{text-align:center;font:600 clamp(20px,2.1vw,30px)/1.2 var(--display);letter-spacing:-.025em;color:var(--ink2);margin-bottom:clamp(28px,5vh,48px);padding:0 var(--g)}
+.marquee{display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);overflow:hidden}
+.track{display:flex;gap:14px;width:max-content;animation:slide 48s linear infinite}
+.track.rev{animation-direction:reverse;animation-duration:56s}
+@keyframes slide{to{transform:translateX(-50%)}}
+.chip{border-radius:999px;padding:14px 24px;font:500 17px/1 var(--body);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.chip.v i{background:#8f80ff}
+
+/* statement */
+.statement{font-size:clamp(34px,5.3vw,84px);letter-spacing:-.045em;line-height:1.03;font-weight:600}
+.statement .w{color:rgba(245,244,255,.16);transition:color .5s}
+.statement .w.on{color:var(--ink)}
+.statement .w.on.c{color:var(--coral)}
+.intro .lede{margin-top:clamp(28px,5vh,48px);margin-left:auto}
+
+/* pain */
+.pain{text-align:center;max-width:980px;margin:0 auto;padding:clamp(60px,10vh,120px) var(--g)}
+.pain-big{font:600 clamp(28px,4.2vw,64px)/1.1 var(--display);letter-spacing:-.04em}
+.pain-big em{font-style:normal;color:var(--ink3)}
+.pain-small{color:var(--ink2);max-width:600px;margin:26px auto 34px;font-size:clamp(16px,1.3vw,19px)}
+
+/* work carousel */
+.ctrl{display:flex;gap:10px}
+.round{width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;font-size:18px;transition:transform .4s var(--ease)}
+.round:hover{transform:scale(1.06)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding:4px var(--g) 20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(280px,31vw,420px);scroll-snap-align:start;border-radius:28px;padding:10px;transition:transform .7s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card .pic{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .pic img{transform:scale(1.05)}
+.card .badge{position:absolute;top:14px;left:14px;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;display:flex;gap:7px;align-items:center}
+.card .badge i{width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+.card .meta{font-size:13px;color:var(--ink3);margin:16px 8px 6px}
+.card h3{font-size:24px;letter-spacing:-.035em;margin:0 8px 12px}
+.card h3 span{color:var(--ink3);font-weight:500}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(30px,6vw,90px);align-items:start}
+.svc .display{position:sticky;top:120px;font-size:clamp(36px,4.6vw,72px)}
+.list{display:grid;gap:12px}
+.s{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;border-radius:24px;padding:18px 22px 18px 18px;transition:transform .6s var(--ease),background .3s}
+.s:hover{transform:translateX(6px);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
+.s img{width:84px;height:84px;object-fit:cover;border-radius:16px}
+.s h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.035em;margin-bottom:6px}
+.s p{color:var(--ink2);font-size:15px}
+.s .arr{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);transition:background .3s,transform .5s var(--ease)}
+.s:hover .arr{background:var(--coral);transform:rotate(-45deg)}
+
+/* process */
+.process{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw}
+.p-side{position:sticky;top:110px;align-self:start}
+.counter{height:1em;margin-top:5vh;font:700 clamp(110px,13vw,210px)/1 var(--display);letter-spacing:-.07em;overflow:hidden}
+.reelnums{display:flex;flex-direction:column;transition:transform .9s var(--ease)}
+.reelnums span{height:1em}
+.pbar{width:240px;height:2px;margin-top:4vh;background:var(--line);border-radius:2px;overflow:hidden}
+.pbar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--indigo),var(--coral));transition:width .9s var(--ease)}
+.steps{display:grid;gap:14px}
+.step{border-radius:26px;padding:clamp(24px,3vw,38px);min-height:42vh;display:flex;flex-direction:column;justify-content:flex-end;opacity:.45;transition:opacity .6s}
+.step.on{opacity:1}
+.step .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);font-weight:600}
+.step h3{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.04em;margin:14px 0 12px}
+.step p{color:var(--ink2);max-width:460px}
+
+/* proof */
+.proof{position:relative;overflow:hidden;text-align:center}
+.proof::before{content:"";position:absolute;left:50%;top:10%;width:min(900px,120vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(65,40,245,.38),transparent 70%);pointer-events:none}
+.proof .big{position:relative;font:700 clamp(120px,22vw,320px)/.85 var(--display);letter-spacing:-.08em}
+.proof-lead{position:relative;font:600 clamp(30px,5vw,80px)/1 var(--display);letter-spacing:-.05em;margin-top:18px}
+.proof .lede{position:relative;margin:22px auto 0}
+.facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(40px,7vh,72px);text-align:left}
+.fact{border-radius:24px;padding:24px}
+.fact b{display:block;font:700 clamp(36px,3.4vw,52px)/1 var(--display);letter-spacing:-.05em}
+.fact span{display:block;margin:10px 0 6px;font-weight:600}
+.fact p{color:var(--ink2);font-size:14.5px}
+
+/* clients */
+.clients{padding-top:0}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.logo-tile{aspect-ratio:16/10;border-radius:24px;display:grid;place-items:center;padding:18px;transition:transform .6s var(--ease),background .3s}
+.logo-tile img{width:auto;height:calc(var(--k)*clamp(40px,5.2vw,74px));max-width:82%;object-fit:contain;opacity:.72;transition:opacity .4s,transform .6s var(--ease)}
+.logo-tile:hover{transform:translateY(-4px);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
+.logo-tile:hover img{opacity:1;transform:scale(1.04)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.45fr;gap:6vw;align-items:start}
+.faq .display{font-size:clamp(36px,4.6vw,72px);position:sticky;top:120px}
+.faq-list{display:grid;gap:12px}
+details{border-radius:22px;padding:0 24px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:600 clamp(18px,1.5vw,21px)/1.25 var(--display);letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);position:relative;transition:transform .5s var(--ease),background .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:#fff;transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i{transform:rotate(45deg);background:var(--coral)}
+details p{color:var(--ink2);padding:0 0 22px;max-width:640px}
+
+/* cta + form */
+.cta{position:relative;overflow:hidden;padding:clamp(90px,15vh,170px) 0 clamp(80px,12vh,140px)}
+.cta::before{content:"";position:absolute;inset:auto -10% -30% -10%;height:90%;background:radial-gradient(50% 60% at 30% 70%,rgba(65,40,245,.55),transparent 70%),radial-gradient(40% 50% at 75% 75%,rgba(255,92,57,.35),transparent 70%);pointer-events:none}
+.cta-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.cta h2{font-size:clamp(44px,6vw,104px);letter-spacing:-.06em;line-height:.92;font-weight:700}
+.cta .lede{margin-top:24px}
+.alt{margin-top:30px;display:grid;gap:10px;color:var(--ink2);font-size:15px}
+.alt a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+.formbox{border-radius:30px;padding:clamp(22px,3vw,36px)}
+.f{display:grid;gap:7px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label,legend{font-size:13.5px;font-weight:600;color:var(--ink2)}
+input:not([type=checkbox]):not([type=radio]),textarea{width:100%;border:0;border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s}
+input:focus,textarea:focus{outline:0;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1.5px #8f80ff}
+textarea{min-height:110px;resize:vertical}
+::placeholder{color:var(--ink3)}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{margin-bottom:9px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-block;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:500;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background .2s,color .2s}
+.opt input:checked+span{background:#fff;color:var(--deep)}
+.opt input:focus-visible+span{outline:2px solid var(--coral);outline-offset:2px}
+.err{color:#ff9a84;font-size:13px;min-height:0}
+.err:empty{display:none}
+.formbox .btn{width:100%;margin-top:6px}
+.done h4{font-size:30px;letter-spacing:-.04em;margin-bottom:12px}
+.done p{color:var(--ink2)}
+.done .acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.done .btn{width:auto}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:32px}
+.fgrid .logo svg{width:120px;height:36px;stroke:#fff}
+.fgrid p{color:var(--ink2);font-size:15px;max-width:320px;margin-top:16px}
+.fgrid h4{font:600 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.fgrid ul a{color:var(--ink2)}
+.fgrid ul a:hover{color:#fff}
+.mark{margin-top:clamp(50px,8vh,90px);color:rgba(255,255,255,.05)}
+.mark svg{width:100%;height:auto;stroke:currentColor}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;font-size:13px;color:var(--ink3)}
+
+/* reveals */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .links,.pill>.btn{display:none}
+  .menu-btn{display:block}
+  .svc,.process,.faq,.cta-in{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .svc .display,.faq .display,.p-side{position:static}
+  .step{min-height:0}
+  .counter{display:none}
+  .pbar{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stats b{font-size:18px}
+  .stats div{font-size:12.5px}
+  .screen{grid-template-columns:1fr 1fr}
+  .screen img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+  .facts,.two{grid-template-columns:1fr}
+  .logos{grid-template-columns:1fr 1fr;gap:10px}
+  .logo-tile{border-radius:18px;padding:14px}
+  .s{grid-template-columns:auto 1fr;padding:14px}
+  .s img{width:64px;height:64px}
+  .s .arr{display:none}
+  .reel-btn{bottom:20px}
+  .cue{display:none}
+  .fgrid{grid-template-columns:1fr}
+  .head{align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .frame{transform:none!important}
+  .statement .w{color:var(--ink)}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 464 139"><path d="M55.42 20.81A22 18.5 0 1 0 36 48A25 20.5 0 1 1 13.93 78.12M169 50A36 39 0 1 1 97 50A36 39 0 1 1 169 50ZM169 11V89M205 11L237 89L269 11M305 11L342 60L379 11M342 60V128M379 11L416 60L453 11M416 60V128" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="342" cy="14" r="11" fill="#FF5C39" stroke="none"/><circle cx="416" cy="14" r="11" fill="#FF5C39" stroke="none"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="pill glass">
+    <a class="logo" href="#main" aria-label="Savyy home"><svg viewBox="0 0 464 139" aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#how">How we work</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-solid btn-sm" href="#contact">Book a free call</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<nav id="menu" class="glass" hidden aria-label="Mobile">
+  <a href="#work">Work</a><a href="#services">Services</a><a href="#how">How we work</a><a href="#faq">FAQ</a>
+  <a class="btn btn-solid" href="#contact">Book a free call</a>
+</nav>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <video id="reel" poster="assets/video/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/video/hero-reel.mp4" type="video/mp4"><source src="assets/video/hero-reel.webm" type="video/webm"></video>
+  <div class="shade"></div>
+  <div class="hero-in">
+    <span class="tag glass"><i></i>Social-first marketing studio</span>
+    <h1 id="h1"><span class="ln"><span>Stop the scroll.</span></span><span class="ln"><span class="chrome">Start the sale.</span></span></h1>
+    <p class="sub">Strategy, short video, creators and performance ads, planned together and run by one team, so every post has a job to do.</p>
+    <div class="ctas"><a class="btn btn-solid" href="#contact"><span class="dot"></span>Book a free call</a><a class="btn btn-glass glass" href="#work">See the work</a></div>
+    <div class="stats"><div><b>48h</b>to reply</div><div><b>45 min</b>free audit</div><div><b>1 team</b>one report</div></div>
+  </div>
+  <div class="cue" aria-hidden="true">Scroll<i></i></div>
+  <button class="reel-btn glass" id="reelBtn" type="button" aria-label="Pause background video"><svg viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button>
+</section>
+
+<section class="built" aria-labelledby="built-h">
+  <div class="wrap">
+    <span class="eyebrow rv">A campaign, start to finish</span>
+    <h2 id="built-h" class="display rv">Made like <span class="chrome">this.</span></h2>
+    <span class="url glass rv">Kadak Chai Co. · Reels series · sample concept</span>
+  </div>
+  <div class="stage wrap">
+    <div class="frame glass" id="frame">
+      <div class="bar"><i></i><i></i><i></i><span>savyy / campaigns / kadak-chai</span></div>
+      <div class="screen">
+        <img src="assets/renders/work-1.webp" alt="Chai-or-coffee poll story beside a cup of chai">
+        <img src="assets/renders/svc-2.webp" alt="A stopwatch next to a phone playing a short video" loading="lazy">
+        <img src="assets/renders/svc-1.webp" alt="A phone showing a monthly content calendar" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <p class="note wrap rv">One idea, cut into reels, stories and ads, then posted to a plan. Every concept on this page is a sample that shows how we think.</p>
+</section>
+
+<section class="trusted" aria-label="What we make">
+  <p class="rv">Everything your feed needs, under one roof.</p>
+  <div class="marquee" aria-hidden="true">
+    <div class="track"><span class="chip glass"><i></i>Instagram Reels</span><span class="chip glass v"><i></i>YouTube Shorts</span><span class="chip glass"><i></i>Meta ads</span><span class="chip glass v"><i></i>Creator drops</span><span class="chip glass"><i></i>Launch films</span><span class="chip glass v"><i></i>Carousels</span><span class="chip glass"><i></i>Google ads</span><span class="chip glass v"><i></i>Podcast clips</span>
+      <span class="chip glass"><i></i>Instagram Reels</span><span class="chip glass v"><i></i>YouTube Shorts</span><span class="chip glass"><i></i>Meta ads</span><span class="chip glass v"><i></i>Creator drops</span><span class="chip glass"><i></i>Launch films</span><span class="chip glass v"><i></i>Carousels</span><span class="chip glass"><i></i>Google ads</span><span class="chip glass v"><i></i>Podcast clips</span></div>
+    <div class="track rev"><span class="chip glass v"><i></i>Brand identity</span><span class="chip glass"><i></i>Websites</span><span class="chip glass v"><i></i>UGC</span><span class="chip glass"><i></i>Monthly reports</span><span class="chip glass v"><i></i>Content calendars</span><span class="chip glass"><i></i>Product shoots</span><span class="chip glass v"><i></i>Community</span><span class="chip glass"><i></i>Tone of voice</span>
+      <span class="chip glass v"><i></i>Brand identity</span><span class="chip glass"><i></i>Websites</span><span class="chip glass v"><i></i>UGC</span><span class="chip glass"><i></i>Monthly reports</span><span class="chip glass v"><i></i>Content calendars</span><span class="chip glass"><i></i>Product shoots</span><span class="chip glass v"><i></i>Community</span><span class="chip glass"><i></i>Tone of voice</span></div>
+  </div>
+</section>
+
+<section class="sec intro" aria-label="What we believe">
+  <div class="wrap">
+    <h2 class="statement" id="statement">Most brands post more and sell the same. We cut the [noise], make [sharper] content, and report what it [brought] [back].</h2>
+    <p class="lede rv">Social, video, creators, ads and brand used to mean five agencies and five reports. With us it's one plan, one team and one honest number at the end of each month.</p>
+  </div>
+</section>
+
+<section class="pain" aria-label="Sound familiar?">
+  <p class="pain-big rv">You've got a business to run, <em>orders to ship</em> and a team to lead.</p>
+  <p class="pain-small rv">The last thing you need is three agencies that don't talk to each other, and a feed nobody remembers.</p>
+  <a class="btn btn-glass glass rv" href="#contact">Let's fix that</a>
+</section>
+
+<section class="sec work" id="work" aria-labelledby="work-h">
+  <div class="wrap head">
+    <div><span class="eyebrow rv">Selected work</span><h2 id="work-h" class="display rv">Ideas that <span class="chrome">stop thumbs.</span></h2></div>
+    <div class="ctrl"><button class="round glass" id="prev" type="button" aria-label="Previous project">←</button><button class="round glass" id="next" type="button" aria-label="Next project">→</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Projects, scroll sideways">
+    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/work-1.webp" alt="Chai-or-coffee poll story beside a cup of chai" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Tea brand · Reels series</p><h3>Kadak Chai Co. <span>Street polls</span></h3></a>
+    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/work-2.webp" alt="Drop countdown story next to a shoebox" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Sneaker store · Drop-day launch</p><h3>Loop Sneakers <span>7-day countdown</span></h3></a>
+    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/work-3.webp" alt="Creator post about sunscreen with two tubes" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Skincare · Creator drive</p><h3>Dhoop Sunscreen <span>12 creators</span></h3></a>
+    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-4.webp" alt="Stacks of coins growing taller" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">D2C snacks · Performance ads</p><h3>Crunch Club <span>Creative testing</span></h3></a>
+    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-5.webp" alt="A plain phone screen beside a branded one" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Café chain · Brand &amp; web</p><h3>Brew Lane <span>Rebrand</span></h3></a>
+    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-3.webp" alt="One figure in a spotlight above a crowd" loading="lazy"><span class="badge glass"><i></i>Next</span></div><p class="meta">Your brand · Let's talk</p><h3>You're next <span>→</span></h3></a>
+  </div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap svc">
+    <div><span class="eyebrow rv">Services</span><h2 id="svc-h" class="display rv" style="margin-top:18px">Stop paying five agencies for work that should <span class="chrome">fit together.</span></h2></div>
+    <div class="list">
+      <a class="s glass rv" href="#contact" data-pick="Social media"><img src="assets/renders/svc-1.webp" alt="" loading="lazy"><div><h3>Social strategy</h3><p>A monthly plan built from your goals, daily posting, and an honest review.</p></div><span class="arr" aria-hidden="true">→</span></a>
+      <a class="s glass rv" href="#contact" data-pick="Short-form video"><img src="assets/renders/svc-2.webp" alt="" loading="lazy"><div><h3>Reels &amp; short video</h3><p>Hooked in the first second, captioned and cut for every platform.</p></div><span class="arr" aria-hidden="true">→</span></a>
+      <a class="s glass rv" href="#contact" data-pick="Creator campaigns"><img src="assets/renders/svc-3.webp" alt="" loading="lazy"><div><h3>Creator campaigns</h3><p>Creators your customers already trust, vetted, contracted and tracked.</p></div><span class="arr" aria-hidden="true">→</span></a>
+      <a class="s glass rv" href="#contact" data-pick="Performance ads"><img src="assets/renders/svc-4.webp" alt="" loading="lazy"><div><h3>Performance ads</h3><p>Meta, Google and YouTube ads built around testing new creative.</p></div><span class="arr" aria-hidden="true">→</span></a>
+      <a class="s glass rv" href="#contact" data-pick="Brand and web"><img src="assets/renders/svc-5.webp" alt="" loading="lazy"><div><h3>Brand &amp; web</h3><p>Identity, tone of voice and fast websites that sell.</p></div><span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap process">
+    <div class="p-side">
+      <span class="eyebrow rv">How we work</span>
+      <h2 id="how-h" class="display rv" style="margin-top:18px;font-size:clamp(36px,4.6vw,72px)">From first call to first report, in <span class="chrome">five steps.</span></h2>
+      <div class="counter" aria-hidden="true"><div class="reelnums" id="nums"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div></div>
+      <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step glass"><span class="k">01 · Listen</span><h3>We learn what you actually need.</h3><p>A free 45-minute call, plus a look at your channels, competitors and numbers before we suggest anything.</p></div>
+      <div class="step glass"><span class="k">02 · Plan</span><h3>One goal. One plan to reach it.</h3><p>A 90-day plan with the content mix, the budget split and the one number we'll be judged on.</p></div>
+      <div class="step glass"><span class="k">03 · Make</span><h3>Scripts, shoots and edits, in-house.</h3><p>Our team writes, shoots and cuts everything, and brings in creators where they fit.</p></div>
+      <div class="step glass"><span class="k">04 · Post</span><h3>On schedule, on every platform.</h3><p>Posted to plan, ads launched and tested, comments and DMs answered the same day.</p></div>
+      <div class="step glass"><span class="k">05 · Learn</span><h3>One page. Every month.</h3><p>What we did, what it brought back, and what changes next. No 40-slide decks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <p class="big chrome rv" aria-hidden="true">1</p>
+    <h2 id="proof-h" class="proof-lead rv"><span class="sr-only">One </span>team. One plan. One report.</h2>
+    <p class="lede rv">Strategists, editors, ad buyers and designers in one room, so nothing gets lost between agencies.</p>
+    <div class="facts">
+      <div class="fact glass rv"><b>48h</b><span>Reply time</span><p>Send a brief and hear back within two working days.</p></div>
+      <div class="fact glass rv"><b>45m</b><span>Free audit</span><p>A call that leaves you with ideas, whether or not we work together.</p></div>
+      <div class="fact glass rv"><b>1</b><span>Monthly report</span><p>One page, one number, plain words.</p></div>
+      <div class="fact glass rv"><b>0</b><span>Long contracts</span><p>Stay because it works, not because you signed for a year.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec clients" aria-labelledby="clients-h">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow rv">Clients</span><h2 id="clients-h" class="display rv">Brands that <span class="chrome">trust us.</span></h2></div><p class="lede rv">Hotels, jewellers, phones, beauty and universities. Some of the brands we've made work for.</p></div>
+    <ul class="logos">
+      <li class="logo-tile glass rv"><img src="assets/clients/hyatt.png" alt="Hyatt" width="900" height="217" style="--k:0.61" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/titan.png" alt="Titan" width="378" height="240" style="--k:1.00" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/samsung.png" alt="Samsung" width="798" height="122" style="--k:0.49" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/lg.png" alt="LG" width="541" height="240" style="--k:0.83" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/lakme.png" alt="Lakmé" width="900" height="209" style="--k:0.60" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/nykaa.png" alt="Nykaa" width="607" height="199" style="--k:0.72" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/realme.png" alt="realme" width="301" height="71" style="--k:0.61" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/baidyanath.png" alt="Baidyanath" width="592" height="183" style="--k:0.69" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/krishna-jewellers.png" alt="Krishna Jewellers, Pearls &amp; Gems" width="725" height="86" style="--k:0.43" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/lpu.png" alt="Lovely Professional University" width="504" height="240" style="--k:0.86" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div><span class="eyebrow rv">FAQ</span><h2 id="faq-h" class="display rv" style="margin-top:18px">Good questions, <span class="chrome">straight answers.</span></h2></div>
+    <div class="faq-list">
+      <details class="glass rv" open><summary>How soon can we start?<i aria-hidden="true"></i></summary><p>Usually within two weeks of the first call. One-off campaigns can move faster if the launch date is close.</p></details>
+      <details class="glass rv"><summary>Do you work with small brands?<i aria-hidden="true"></i></summary><p>Yes. Many of our plans start small, with one channel and one goal, then grow as the numbers do.</p></details>
+      <details class="glass rv"><summary>Who owns the content you make?<i aria-hidden="true"></i></summary><p>You do. Raw footage, edits and ad accounts stay in your name, even if we stop working together.</p></details>
+      <details class="glass rv"><summary>What does a monthly report look like?<i aria-hidden="true"></i></summary><p>One page: what we posted, what it cost, what it brought back, and the three things we'll change next month.</p></details>
+      <details class="glass rv"><summary>Is there a minimum contract?<i aria-hidden="true"></i></summary><p>No. Monthly plans run month to month with 30 days' notice. One-off campaigns end when the campaign does.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact" aria-labelledby="contact-h">
+  <div class="wrap cta-in">
+    <div>
+      <span class="eyebrow rv">Start a project</span>
+      <h2 id="contact-h" class="rv" style="margin-top:18px">Ready to be <span class="chrome">the one they stop for?</span></h2>
+      <p class="lede rv">Tell us a little about your brand. We'll reply within 48 hours with a time for your free 45-minute audit call.</p>
+      <div class="alt rv"><span>Prefer email? <a href="mailto:hello.savyy@gmail.com">hello.savyy@gmail.com</a></span><span>Rather talk? Call or WhatsApp <a href="tel:+917294810237">+91 72948 10237</a></span><span>No pressure, no jargon, no long contracts.</span></div>
+    </div>
+    <div class="formbox glass rv">
+      <form id="brief" novalidate>
+        <div class="two">
+          <div class="f"><label for="f-name">Your name</label><input id="f-name" autocomplete="name"><p class="err" id="e-name"></p></div>
+          <div class="f"><label for="f-email">Work email</label><input id="f-email" type="email" autocomplete="email"><p class="err" id="e-email"></p></div>
+        </div>
+        <div class="f"><label for="f-brand">Brand or company</label><input id="f-brand" autocomplete="organization"></div>
+        <fieldset><legend>What do you need?</legend><div class="opts" id="needs">
+          <label class="opt"><input type="checkbox" name="need" value="Social media"><span>Social</span></label>
+          <label class="opt"><input type="checkbox" name="need" value="Short-form video"><span>Video</span></label>
+          <label class="opt"><input type="checkbox" name="need" value="Creator campaigns"><span>Creators</span></label>
+          <label class="opt"><input type="checkbox" name="need" value="Performance ads"><span>Ads</span></label>
+          <label class="opt"><input type="checkbox" name="need" value="Brand and web"><span>Brand &amp; web</span></label>
+        </div><p class="err" id="e-need"></p></fieldset>
+        <fieldset><legend>Monthly budget</legend><div class="opts">
+          <label class="opt"><input type="radio" name="budget" value="Under ₹50k"><span>Under ₹50k</span></label>
+          <label class="opt"><input type="radio" name="budget" value="₹50k to ₹1.5L"><span>₹50k–1.5L</span></label>
+          <label class="opt"><input type="radio" name="budget" value="₹1.5L to ₹5L"><span>₹1.5L–5L</span></label>
+          <label class="opt"><input type="radio" name="budget" value="Above ₹5L"><span>₹5L+</span></label>
+          <label class="opt"><input type="radio" name="budget" value="Not sure yet" checked><span>Not sure</span></label>
+        </div></fieldset>
+        <div class="f"><label for="f-msg">Anything else?</label><textarea id="f-msg" placeholder="What you sell, who buys it, and what's not working yet."></textarea></div>
+        <button class="btn btn-solid" type="submit"><span class="dot"></span>Send my brief</button>
+      </form>
+      <div class="done" id="done" hidden><h4 tabindex="-1">Your brief is ready.</h4><p>Your email app should have opened with it. If not, copy it and send it to hello.savyy@gmail.com.</p><div class="acts"><button class="btn btn-solid" type="button" id="copy">Copy brief</button><button class="btn btn-glass glass" type="button" id="again">Edit answers</button></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#main" aria-label="Savyy home"><svg viewBox="0 0 464 139" aria-hidden="true"><use href="#logo"/></svg></a><p>A social-first marketing studio. Strategy, video, creators, ads and brand, run by one team.</p></div>
+      <div><h4>Studio</h4><ul><li><a href="#work">Work</a></li><li><a href="#how">How we work</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services" data-pick="Social media">Social</a></li><li><a href="#services" data-pick="Short-form video">Video</a></li><li><a href="#services" data-pick="Performance ads">Ads</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#contact">Book a free call</a></li><li><a href="mailto:hello.savyy@gmail.com">hello.savyy@gmail.com</a></li><li><a href="tel:+917294810237">+91 72948 10237</a></li></ul></div>
+    </div>
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 464 139"><use href="#logo"/></svg></div>
+    <div class="legal"><span>© 2026 Savyy</span><span>Design D · Glass</span></div>
+  </div>
+</footer>
+
+<script src="assets/savyy.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav hides on scroll down, returns on scroll up */
+const nav=$('#top');let last=0;
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('hide',y>last&&y>300&&$('#menu').hidden);last=y},{passive:true});
+
+/* statement: words light up as you scroll; [word] = coral */
+const st=$('#statement');
+st.innerHTML=st.textContent.split(/\s+/).map(w=>{const c=/^\[.*\]/.test(w);w=w.replace(/[\[\]]/g,'');return `<span class="w${c?' c':''}">${w}</span>`}).join(' ');
+const words=[...st.querySelectorAll('.w')];
+
+/* showcase frame straightens as it scrolls in */
+const frame=$('#frame');
+
+/* sticky step counter */
+const steps=$$('#steps .step'),nums=$('#nums'),pbar=$('#pbar');
+
+let tick=false;
+function update(){
+  tick=false;const vh=innerHeight;
+  if(!still){
+    const r=frame.getBoundingClientRect();const t=Math.min(1,Math.max(0,(r.top-vh*.18)/(vh*.7)));frame.style.setProperty('--t',t.toFixed(3));
+    const sr=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.85-sr.top)/(sr.height+vh*.35)));const n=Math.round(p*words.length);
+    words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  }
+  let a=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.55)a=i});
+  steps.forEach((s,i)=>s.classList.toggle('on',i===a));
+  nums.style.transform=`translateY(${-a}em)`;pbar.style.width=((a+1)/steps.length*100)+'%';
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',update);update();
+
+/* work rail */
+const rail=$('#rail'),step=()=>rail.querySelector('.card').offsetWidth+18;
+$('#prev').onclick=()=>rail.scrollBy({left:-step(),behavior:still?'auto':'smooth'});
+$('#next').onclick=()=>rail.scrollBy({left:step(),behavior:still?'auto':'smooth'});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#prev').click()}});
+}
+</script>
+</body>
+</html>
