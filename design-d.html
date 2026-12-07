@@ -191,6 +191,14 @@ p{margin:0}
 .fact span{display:block;margin:10px 0 6px;font-weight:600}
 .fact p{color:var(--ink2);font-size:14.5px}
 
+/* clients */
+.clients{padding-top:0}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.logo-tile{aspect-ratio:16/10;border-radius:24px;display:grid;place-items:center;padding:18px;transition:transform .6s var(--ease),background .3s}
+.logo-tile img{width:auto;height:calc(var(--k)*clamp(40px,5.2vw,74px));max-width:82%;object-fit:contain;opacity:.72;transition:opacity .4s,transform .6s var(--ease)}
+.logo-tile:hover{transform:translateY(-4px);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
+.logo-tile:hover img{opacity:1;transform:scale(1.04)}
+
 /* faq */
 .faq{display:grid;grid-template-columns:1fr 1.45fr;gap:6vw;align-items:start}
 .faq .display{font-size:clamp(36px,4.6vw,72px);position:sticky;top:120px}
@@ -257,6 +265,7 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
   .menu-btn{display:block}
   .svc,.process,.faq,.cta-in{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
   .svc .display,.faq .display,.p-side{position:static}
   .step{min-height:0}
   .counter{display:none}
@@ -270,6 +279,8 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
   .screen{grid-template-columns:1fr 1fr}
   .screen img:first-child{grid-column:1/-1;aspect-ratio:16/10}
   .facts,.two{grid-template-columns:1fr}
+  .logos{grid-template-columns:1fr 1fr;gap:10px}
+  .logo-tile{border-radius:18px;padding:14px}
   .s{grid-template-columns:auto 1fr;padding:14px}
   .s img{width:64px;height:64px}
   .s .arr{display:none}
@@ -418,6 +429,24 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
       <div class="fact glass rv"><b>1</b><span>Monthly report</span><p>One page, one number, plain words.</p></div>
       <div class="fact glass rv"><b>0</b><span>Long contracts</span><p>Stay because it works, not because you signed for a year.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="sec clients" aria-labelledby="clients-h">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow rv">Clients</span><h2 id="clients-h" class="display rv">Brands that <span class="chrome">trust us.</span></h2></div><p class="lede rv">Hotels, jewellers, phones, beauty and universities. Some of the brands we've made work for.</p></div>
+    <ul class="logos">
+      <li class="logo-tile glass rv"><img src="assets/clients/hyatt.png" alt="Hyatt" width="900" height="217" style="--k:0.61" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/titan.png" alt="Titan" width="378" height="240" style="--k:1.00" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/samsung.png" alt="Samsung" width="798" height="122" style="--k:0.49" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/lg.png" alt="LG" width="541" height="240" style="--k:0.83" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/lakme.png" alt="Lakmé" width="900" height="209" style="--k:0.60" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/nykaa.png" alt="Nykaa" width="607" height="199" style="--k:0.72" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/realme.png" alt="realme" width="301" height="71" style="--k:0.61" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/baidyanath.png" alt="Baidyanath" width="592" height="183" style="--k:0.69" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/krishna-jewellers.png" alt="Krishna Jewellers, Pearls &amp; Gems" width="725" height="86" style="--k:0.43" loading="lazy"></li>
+      <li class="logo-tile glass rv"><img src="assets/clients/lpu.png" alt="Lovely Professional University" width="504" height="240" style="--k:0.86" loading="lazy"></li>
+    </ul>
   </div>
 </section>
 
