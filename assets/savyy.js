@@ -1,5 +1,4 @@
-/* Shared behaviour for the design options (design-a/b/c.html):
-   hero reel (pause/play, reduced motion, reliable loop), header on scroll, reveals, mobile menu, brief form. */
+/* Site behaviour: hero reel (pause/play, reduced motion, reliable loop), header on scroll, reveals, mobile menu, brief form. */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;

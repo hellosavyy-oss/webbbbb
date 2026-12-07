@@ -16,7 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = next((int(a) for a in sys.argv[1:] if a.isdigit()), 8000)
-SKIP = {".git", "backups", "node_modules", "__pycache__"}
+SKIP = {".git", "node_modules", "__pycache__"}
 
 SNIPPET = b"""<script>/* live reload: injected by tools/live.py, not part of the site */
 (()=>{let v=null;setInterval(async()=>{try{const r=await fetch('/__live',{cache:'no-store'});const t=await r.text();
