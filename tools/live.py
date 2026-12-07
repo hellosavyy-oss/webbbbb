@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local preview server with live reload. No installs needed (Python 3 only).
 
-    python3 tools/live.py          # then open http://localhost:8000 in Safari
+    python3 tools/live.py          # then open http://127.0.0.1:8000 in Safari
     python3 tools/live.py 9000     # pick another port
 
 Every page reloads by itself a moment after you save any file in the site.
@@ -117,7 +117,7 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     Handler.extensions_map.update({".webm": "video/webm", ".mp4": "video/mp4", ".svg": "image/svg+xml", ".webp": "image/webp"})
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    url = "http://localhost:%d/" % PORT
+    url = "http://127.0.0.1:%d/" % PORT
     print("Savyy preview: %s  (saves reload the page; Ctrl+C to stop)" % url)
     if "--no-open" not in sys.argv:
         try:

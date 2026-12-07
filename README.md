@@ -5,7 +5,7 @@ Open `index.html` in a browser, or through a local web server:
     cd webbbbb
     python3 tools/live.py
 
-It opens http://localhost:8000 in your browser and reloads the page by itself whenever you save a file. Press Ctrl+C in the Terminal to stop it. It needs nothing but Python 3, and it serves the hero video the way Safari needs.
+It opens http://127.0.0.1:8000 in your browser and reloads the page by itself whenever you save a file. Press Ctrl+C in the Terminal to stop it. It needs nothing but Python 3, and it serves the hero video the way Safari needs.
 
 - `index.html` - the live site (v7: playful agency style modelled on the Emblematica layout: stone hero with a floating collage of "y" mascots, stickers and renders; service ticker; word-by-word manifesto; sticky stacked service cards in Indigo, Coral, Spark Yellow, Mist and Night; sample work; method; "Let's ___ together" brief form; giant wordmark footer)
 - `assets/` - logo, favicons, and `renders/` (the 11 service and work images)
