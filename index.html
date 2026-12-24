@@ -322,54 +322,79 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
   .statement .w{color:var(--ink)}
   html{scroll-behavior:auto}
 }
-/* Savyy — official studio palette */
-.pill.glass,#menu{background:#15122be8}
-.glass{box-shadow:inset 0 0 0 1px #ffffff26,0 12px 32px -22px #0007}
-.btn-solid,.btn-solid:hover{background:#ffffff;box-shadow:inset 0 0 0 1px #fff6}
-.btn .dot{background:#FF5C39}
-.built,.trusted{background:#15122B}
-.frame.glass{background:linear-gradient(130deg,#4128F5,#15122B 70%)}
-.intro{background:linear-gradient(#15122B,#15122B)}
-main,.pain{background:#15122B}
-:is(#services,#faq){
-  background:#ffffff;color:#15122B;
-  --ink:#15122B;--ink2:#39354d;--ink3:#524e66;--line:#15122b29
-}
-:is(#services,#faq) .chrome{background-image:none;color:#4128F5}
-#services{background:#F2F0FF}
-.s.glass,#faq details{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.s img{filter:grayscale(.82) sepia(.22)}
-.s .arr,summary i{background:#F2F0FF;color:#4128F5}
-.s:hover{background:#e4dfff}
-.s:hover .arr,details[open] summary i{background:#4128F5;color:#fff}
-summary i::before,summary i::after{background:currentColor}
-#how{background:radial-gradient(ellipse at 20% 10%,#4128F5,transparent 62%),linear-gradient(#241991,#000)}
-.step.glass{background:#ffffff0a}
-.step.on{background:linear-gradient(120deg,#4128F5,#15122B 85%)}
-.clients{background:#15122B}
-#faq details[open]{background:#F2F0FF}
-.cta{background:linear-gradient(150deg,#4128F5,#4128F5 65%,#271698)}
-.formbox.glass{background:#15122be0}
-footer{background:#15122B}
-
-/* Original Savyy portfolio palette */
-#work{background:#000000;color:#F5F4FF;--ink3:rgba(245,244,255,.42);--yellow:#FFD23F}
-#work .chrome{background-image:linear-gradient(180deg,#fff 10%,#c9c2ff 60%,#8f80ff 120%)}
-#work .glass{box-shadow:inset 0 1px rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1),0 24px 60px -18px rgba(0,0,0,.7)}
-
+/* Shared Savyy typography and identity */
 :root{--mono:"DM Mono",monospace}
-.eyebrow,.report-copy small,.step .k,.fgrid h4,.cue,.card .meta{font-family:var(--mono);letter-spacing:.08em;font-weight:500;text-transform:uppercase}
-.display,.statement,.proof-lead,.report-copy h2,.cta h2{font-weight:800}
-.built,.trusted{background:#4128F5}
-.built .chrome{background:none;color:#FFD23F}
-.intro{background:#15122B}
-#services .arr,summary i{background:#e4dfff}
-#services .s:hover .arr,details[open] summary i{background:#4128F5}
-#services :focus-visible,#faq :focus-visible{outline-color:#4128F5}
-#how{background:linear-gradient(155deg,#4128F5,#15122B 72%)}
-.step.on{background:#15122b}
-.step .k{color:#ff967f}
-.cta{background:#4128F5}
+.eyebrow,.report-copy small,.step .k,.fgrid h4,.cue,.card .meta,.tag,.url,.frame .bar span,.card .badge,.report-controls,.legal{
+ font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase
+}
+.hero h1,.display,.statement,.pain-big,.report-copy h2,.cta h2,.trusted p,.counter{font-weight:800}
+.eyebrow::before,.report-copy small::before{
+ content:"";display:inline-block;width:26px;height:17px;background:var(--symbol,url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC01IDIwMiAxMzAiIHdpZHRoPSIyMDIiIGhlaWdodD0iMTMwIj48dGl0bGU+U2F2eXk8L3RpdGxlPjxwYXRoIGQ9Ik0xODkuODcgMy41QzE5NS4xMiA4LjQgMTk1LjQgMTYuNjIgMTkwLjUgMjEuODdMMTUyIDYzLjEyTDE1MiAxMDhDMTUyIDExNS4xOCAxNDYuMTggMTIxIDEzOSAxMjFDMTMxLjgyIDEyMSAxMjYgMTE1LjE4IDEyNiAxMDhMMTI2IDYzLjEyTDk3IDMyLjA1TDY4IDYzLjEyTDY4IDEwOEM2OCAxMTUuMTggNjIuMTggMTIxIDU1IDEyMUM0Ny44MiAxMjEgNDIgMTE1LjE4IDQyIDEwOEw0MiA2My4xMkwzLjUgMjEuODdDLTEuNCAxNi42MiAtMS4xMiA4LjQgNC4xMyAzLjVDOS4zOCAtMS40IDE3LjYgLTEuMTIgMjIuNSA0LjEzTDU1IDM4Ljk1TDg3LjUgNC4xM0M4Ny42IDQuMDIgODcuNyAzLjkxIDg3LjgyIDMuODJDODcuOTEgMy43IDg4LjAyIDMuNiA4OC4xMyAzLjVDODguMTggMy40NSA4OC4yMyAzLjQgODguMjkgMy4zNkM4OC40NiAzLjE5IDg4LjY0IDMuMDQgODguODQgMi45Qzg4Ljk4IDIuNzYgODkuMTQgMi42NCA4OS4zIDIuNTNDODkuNDkgMi4zOCA4OS42OCAyLjI1IDg5Ljg5IDIuMTNDOTAuMDUgMi4wMSA5MC4yMiAxLjkxIDkwLjM5IDEuODFDOTAuNTggMS42OSA5MC43NyAxLjU4IDkwLjk4IDEuNDlDOTEuMTUgMS4zOCA5MS4zNCAxLjI5IDkxLjUzIDEuMjFDOTEuNzIgMS4xMiA5MS45MSAxLjAzIDkyLjExIDAuOTdDOTIuMyAwLjg3IDkyLjUgMC44IDkyLjcxIDAuNzNDOTIuOSAwLjY2IDkzLjA5IDAuNiA5My4yOCAwLjU2QzkzLjQ5IDAuNDggOTMuNyAwLjQyIDkzLjkyIDAuMzhDOTQuMTEgMC4zMiA5NC4zIDAuMjggOTQuNSAwLjI2Qzk0LjcxIDAuMiA5NC45MyAwLjE2IDk1LjE0IDAuMTRDOTUuMzQgMC4xIDk1LjU0IDAuMDggOTUuNzQgMC4wN0M5NS45NSAwLjA0IDk2LjE3IDAuMDIgOTYuMzggMC4wMkM5Ni41OSAwIDk2Ljc5IDAgOTcgMC4wMUM5Ny4yMSAwIDk3LjQxIDAgOTcuNjIgMC4wMkM5Ny44MyAwLjAyIDk4LjA1IDAuMDQgOTguMjYgMC4wN0M5OC40NiAwLjA4IDk4LjY2IDAuMSA5OC44NiAwLjE0Qzk5LjA3IDAuMTYgOTkuMjkgMC4yIDk5LjUgMC4yNkM5OS43IDAuMjggOTkuODkgMC4zMiAxMDAuMDggMC4zOEMxMDAuMyAwLjQyIDEwMC41MSAwLjQ4IDEwMC43MiAwLjU2QzEwMC45MSAwLjYgMTAxLjEgMC42NiAxMDEuMjkgMC43M0MxMDEuNSAwLjggMTAxLjcgMC44NyAxMDEuODkgMC45N0MxMDIuMDkgMS4wMyAxMDIuMjggMS4xMiAxMDIuNDcgMS4yMUMxMDIuNjYgMS4yOSAxMDIuODUgMS4zOCAxMDMuMDIgMS40OUMxMDMuMjMgMS41OCAxMDMuNDIgMS42OSAxMDMuNjEgMS44MUMxMDMuNzggMS45MSAxMDMuOTUgMi4wMSAxMDQuMTEgMi4xM0MxMDQuMzIgMi4yNSAxMDQuNTEgMi4zOCAxMDQuNyAyLjUzQzEwNC44NiAyLjY0IDEwNS4wMiAyLjc2IDEwNS4xNiAyLjlDMTA1LjM2IDMuMDQgMTA1LjU0IDMuMTkgMTA1LjcxIDMuMzZDMTA1Ljc3IDMuNCAxMDUuODIgMy40NSAxMDUuODcgMy41QzEwNS45OCAzLjYgMTA2LjA5IDMuNyAxMDYuMTggMy44MkMxMDYuMyAzLjkxIDEwNi40IDQuMDIgMTA2LjUgNC4xM0wxMzkgMzguOTVMMTcxLjUgNC4xM0MxNzYuNCAtMS4xMiAxODQuNjIgLTEuNCAxODkuODcgMy41WiIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik02OCAxMkM2OCAxOS4xOCA2Mi4xOCAyNSA1NSAyNUM0Ny44MiAyNSA0MiAxOS4xOCA0MiAxMkM0MiA0LjgyIDQ3LjgyIC0xIDU1IC0xQzYyLjE4IC0xIDY4IDQuODIgNjggMTJaTTE1MiAxMkMxNTIgMTkuMTggMTQ2LjE4IDI1IDEzOSAyNUMxMzEuODIgMjUgMTI2IDE5LjE4IDEyNiAxMkMxMjYgNC44MiAxMzEuODIgLTEgMTM5IC0xQzE0Ni4xOCAtMSAxNTIgNC44MiAxNTIgMTJaIiBmaWxsPSIjRkY1QzM5Ii8+PC9zdmc+")) center/contain no-repeat;
+ border-radius:0;vertical-align:middle;flex:none
+}
+.eyebrow::before{margin-right:12px}
+.pill.glass,#menu{background:#15122bf0}
+.glass{box-shadow:inset 0 0 0 1px #ffffff26,0 12px 32px -22px #0007}
+.btn-solid,.btn-solid:hover{background:white;box-shadow:inset 0 0 0 1px #fff6}
+.chrome{background:none;color:var(--mist)}
+.hero .btn-solid,.pain .btn{background:var(--indigo);color:white}
+.hero .btn-solid:hover,.pain .btn:hover{background:var(--night)}
+.hero .tag,.hero .btn-glass{background:#15122bbf}
+.hero .stats b,.metric b,.metric span{font-family:var(--mono);font-weight:500}
+.hero .stats,.hero .sub{color:var(--mist)}
+.hero h1{font-size:clamp(38px,min(10.4vw,18.5vh),164px)}
+.built,.trusted,#contact{background:var(--indigo);--ink2:var(--mist);--ink3:var(--mist)}
+.built .chrome{color:var(--yellow)}
+.frame.glass,.chip,.url{background:var(--night)}
+.frame .bar i:nth-child(2){background:var(--indigo)}
+.frame .bar i:nth-child(3),.chip.v i{background:var(--mist)}
+.trusted .chip.v{background:var(--mist);color:var(--night)}
+.trusted .chip.v i{background:var(--indigo)}
+main{background:var(--mist)}
+:is(.intro,.pain,#services,#faq){
+ --symbol:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC01IDIwMiAxMzAiIHdpZHRoPSIyMDIiIGhlaWdodD0iMTMwIj48dGl0bGU+U2F2eXk8L3RpdGxlPjxwYXRoIGQ9Ik0xODkuODcgMy41QzE5NS4xMiA4LjQgMTk1LjQgMTYuNjIgMTkwLjUgMjEuODdMMTUyIDYzLjEyTDE1MiAxMDhDMTUyIDExNS4xOCAxNDYuMTggMTIxIDEzOSAxMjFDMTMxLjgyIDEyMSAxMjYgMTE1LjE4IDEyNiAxMDhMMTI2IDYzLjEyTDk3IDMyLjA1TDY4IDYzLjEyTDY4IDEwOEM2OCAxMTUuMTggNjIuMTggMTIxIDU1IDEyMUM0Ny44MiAxMjEgNDIgMTE1LjE4IDQyIDEwOEw0MiA2My4xMkwzLjUgMjEuODdDLTEuNCAxNi42MiAtMS4xMiA4LjQgNC4xMyAzLjVDOS4zOCAtMS40IDE3LjYgLTEuMTIgMjIuNSA0LjEzTDU1IDM4Ljk1TDg3LjUgNC4xM0M4Ny42IDQuMDIgODcuNyAzLjkxIDg3LjgyIDMuODJDODcuOTEgMy43IDg4LjAyIDMuNiA4OC4xMyAzLjVDODguMTggMy40NSA4OC4yMyAzLjQgODguMjkgMy4zNkM4OC40NiAzLjE5IDg4LjY0IDMuMDQgODguODQgMi45Qzg4Ljk4IDIuNzYgODkuMTQgMi42NCA4OS4zIDIuNTNDODkuNDkgMi4zOCA4OS42OCAyLjI1IDg5Ljg5IDIuMTNDOTAuMDUgMi4wMSA5MC4yMiAxLjkxIDkwLjM5IDEuODFDOTAuNTggMS42OSA5MC43NyAxLjU4IDkwLjk4IDEuNDlDOTEuMTUgMS4zOCA5MS4zNCAxLjI5IDkxLjUzIDEuMjFDOTEuNzIgMS4xMiA5MS45MSAxLjAzIDkyLjExIDAuOTdDOTIuMyAwLjg3IDkyLjUgMC44IDkyLjcxIDAuNzNDOTIuOSAwLjY2IDkzLjA5IDAuNiA5My4yOCAwLjU2QzkzLjQ5IDAuNDggOTMuNyAwLjQyIDkzLjkyIDAuMzhDOTQuMTEgMC4zMiA5NC4zIDAuMjggOTQuNSAwLjI2Qzk0LjcxIDAuMiA5NC45MyAwLjE2IDk1LjE0IDAuMTRDOTUuMzQgMC4xIDk1LjU0IDAuMDggOTUuNzQgMC4wN0M5NS45NSAwLjA0IDk2LjE3IDAuMDIgOTYuMzggMC4wMkM5Ni41OSAwIDk2Ljc5IDAgOTcgMC4wMUM5Ny4yMSAwIDk3LjQxIDAgOTcuNjIgMC4wMkM5Ny44MyAwLjAyIDk4LjA1IDAuMDQgOTguMjYgMC4wN0M5OC40NiAwLjA4IDk4LjY2IDAuMSA5OC44NiAwLjE0Qzk5LjA3IDAuMTYgOTkuMjkgMC4yIDk5LjUgMC4yNkM5OS43IDAuMjggOTkuODkgMC4zMiAxMDAuMDggMC4zOEMxMDAuMyAwLjQyIDEwMC41MSAwLjQ4IDEwMC43MiAwLjU2QzEwMC45MSAwLjYgMTAxLjEgMC42NiAxMDEuMjkgMC43M0MxMDEuNSAwLjggMTAxLjcgMC44NyAxMDEuODkgMC45N0MxMDIuMDkgMS4wMyAxMDIuMjggMS4xMiAxMDIuNDcgMS4yMUMxMDIuNjYgMS4yOSAxMDIuODUgMS4zOCAxMDMuMDIgMS40OUMxMDMuMjMgMS41OCAxMDMuNDIgMS42OSAxMDMuNjEgMS44MUMxMDMuNzggMS45MSAxMDMuOTUgMi4wMSAxMDQuMTEgMi4xM0MxMDQuMzIgMi4yNSAxMDQuNTEgMi4zOCAxMDQuNyAyLjUzQzEwNC44NiAyLjY0IDEwNS4wMiAyLjc2IDEwNS4xNiAyLjlDMTA1LjM2IDMuMDQgMTA1LjU0IDMuMTkgMTA1LjcxIDMuMzZDMTA1Ljc3IDMuNCAxMDUuODIgMy40NSAxMDUuODcgMy41QzEwNS45OCAzLjYgMTA2LjA5IDMuNyAxMDYuMTggMy44MkMxMDYuMyAzLjkxIDEwNi40IDQuMDIgMTA2LjUgNC4xM0wxMzkgMzguOTVMMTcxLjUgNC4xM0MxNzYuNCAtMS4xMiAxODQuNjIgLTEuNCAxODkuODcgMy41WiIgZmlsbD0iIzE1MTIyQiIvPjxwYXRoIGQ9Ik02OCAxMkM2OCAxOS4xOCA2Mi4xOCAyNSA1NSAyNUM0Ny44MiAyNSA0MiAxOS4xOCA0MiAxMkM0MiA0LjgyIDQ3LjgyIC0xIDU1IC0xQzYyLjE4IC0xIDY4IDQuODIgNjggMTJaTTE1MiAxMkMxNTIgMTkuMTggMTQ2LjE4IDI1IDEzOSAyNUMxMzEuODIgMjUgMTI2IDE5LjE4IDEyNiAxMkMxMjYgNC44MiAxMzEuODIgLTEgMTM5IC0xQzE0Ni4xOCAtMSAxNTIgNC44MiAxNTIgMTJaIiBmaWxsPSIjRkY1QzM5Ii8+PC9zdmc+");--ink:var(--night);--ink2:#39354d;--ink3:#524e66;--line:#15122b29;color:var(--ink)
+}
+.intro,#faq{background:white}
+.statement .w{color:#aba8c0}
+.statement .w.on{color:var(--night)}
+.statement .w.on.c,.pain-big em,#services .chrome,#faq .chrome{color:var(--indigo)}
+.pain-big em{font-weight:800}
+#work{background:#000;--ink3:var(--mist)}
+#work .card,.round,.card .badge{background:var(--night)}
+#work .round:hover,.card .badge{background:var(--indigo)}
+.card .badge i{background:var(--coral)}
+#services{background:var(--mist)}
+.s.glass,#faq details{background:white;box-shadow:inset 0 0 0 1px var(--line)}
+.s .arr,summary i{background:var(--mist);color:var(--indigo)}
+.s:hover{box-shadow:inset 0 0 0 2px var(--indigo)}
+.s:hover .arr,details[open] summary i{background:var(--indigo);color:white}
+summary i::before,summary i::after{background:currentColor}
+:is(#services,#faq,.pain) :focus-visible{outline-color:var(--indigo)}
+#how{background:linear-gradient(160deg,var(--indigo),var(--night) 72%)}
+#how .counter{color:var(--mist)}
+.step.glass{background:var(--night)}
+.step .k{color:var(--coral)}
+.pbar i{background:var(--coral)}
+.report{background:black;margin-bottom:0}
+.report-copy p,.report-controls,.metric span{color:var(--mist)}
+.metric span{background:var(--indigo)}
+.metric{background:linear-gradient(135deg,#4128f54d,#15122bc9 80%)}
+.clients{background:var(--night);padding-top:clamp(70px,9vw,144px)}
+.logo-tile:hover{background:var(--indigo)}
+#faq details[open]{background:var(--mist)}
+.formbox.glass,footer{background:var(--night)}
+.formbox{--ink2:var(--mist);--ink3:#d0cce8}
+.formbox .opt input:checked+span{background:var(--indigo);color:white}
+.formbox .btn-solid{background:var(--mist);color:var(--night)}
+.fgrid h4,.fgrid ul a:hover{color:var(--coral)}
+.mark{color:white}
+@media(max-width:640px){
+ .tag,.url,.frame .bar span,.report-controls,.card .meta,.legal{font-size:10px}
+ .hero .ctas{gap:8px}
+ .hero .btn{font-size:14px;padding:14px 16px}
+ .hero .stats b{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.statement .w{color:var(--night)}}
 .brand-links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:36px}
 .brand-links a:first-child{font-weight:600}
 .brand-links a:first-child:hover{text-decoration:underline}
@@ -467,7 +492,7 @@ footer{background:#15122B}
 
 <section class="sec" id="services" aria-labelledby="svc-h">
   <div class="wrap svc">
-    <div><span class="eyebrow rv">Services</span><h2 id="svc-h" class="display rv" style="margin-top:18px">Stop paying five agencies for work that should <span class="chrome">fit together.</span></h2></div>
+    <div><span class="eyebrow rv">Services</span><h2 id="svc-h" class="display rv" style="margin-top:18px">Stop paying five agencies for work that should fit <span class="chrome">together.</span></h2></div>
     <div class="list">
       <a class="s glass rv" href="#contact" data-pick="Social media"><img src="assets/renders/svc-1.webp" alt="" loading="lazy"><div><h3>Social strategy</h3><p>A monthly plan built from your goals, daily posting, and an honest review.</p></div><span class="arr" aria-hidden="true">→</span></a>
       <a class="s glass rv" href="#contact" data-pick="Short-form video"><img src="assets/renders/svc-2.webp" alt="" loading="lazy"><div><h3>Reels &amp; short video</h3><p>Hooked in the first second, captioned and cut for every platform.</p></div><span class="arr" aria-hidden="true">→</span></a>
@@ -482,7 +507,7 @@ footer{background:#15122B}
   <div class="wrap process">
     <div class="p-side">
       <span class="eyebrow rv">How we work</span>
-      <h2 id="how-h" class="display rv" style="margin-top:18px;font-size:clamp(36px,4.6vw,72px)">From first call to first report, in <span class="chrome">five steps.</span></h2>
+      <h2 id="how-h" class="display rv" style="margin-top:18px;font-size:clamp(36px,4.6vw,72px)">From first call to first report, in <span class="chrome"><span style="color:var(--yellow)">five</span> steps.</span></h2>
       <div class="counter" aria-hidden="true"><div class="reelnums" id="nums"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div></div>
       <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
     </div>
@@ -528,7 +553,7 @@ footer{background:#15122B}
   const cards = samples.map(([name,value,gain,points],i) => {
     const card = document.createElement('div');
     card.className = 'metric';
-    const color = ['#8ce6ae','#d8c799','#f1f4e8','#9bc6bb'][i%4];
+    const color = ['#F2F0FF','#FF5C39','#FFFFFF','#F2F0FF'][i%4];
     card.innerHTML = `<span>+${gain}%</span>${name}<b>${value}</b>
       <svg viewBox="0 0 150 56">
         <linearGradient id="trend${i}" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".43"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient>
@@ -599,7 +624,7 @@ footer{background:#15122B}
 
 <section class="sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq">
-    <div><span class="eyebrow rv">FAQ</span><h2 id="faq-h" class="display rv" style="margin-top:18px">Good questions, <span class="chrome">straight answers.</span></h2></div>
+    <div><span class="eyebrow rv">FAQ</span><h2 id="faq-h" class="display rv" style="margin-top:18px">Good questions, straight <span class="chrome">answers.</span></h2></div>
     <div class="faq-list">
       <details class="glass rv" open><summary>How soon can we start?<i aria-hidden="true"></i></summary><p>Usually within two weeks of the first call. One-off campaigns can move faster if the launch date is close.</p></details>
       <details class="glass rv"><summary>Do you work with small brands?<i aria-hidden="true"></i></summary><p>Yes. Many of our plans start small, with one channel and one goal, then grow as the numbers do.</p></details>
@@ -614,7 +639,7 @@ footer{background:#15122B}
   <div class="wrap cta-in">
     <div>
       <span class="eyebrow rv">Start a project</span>
-      <h2 id="contact-h" class="rv" style="margin-top:18px">Ready to be <span class="chrome">the one they stop for?</span></h2>
+      <h2 id="contact-h" class="rv" style="margin-top:18px">Ready to be <span class="chrome">the one they <span style="color:var(--yellow)">stop</span> for?</span></h2>
       <p class="lede rv">Tell us a little about your brand. We'll reply within 12 hours with a time for your free 45-minute audit call.</p>
       <div class="alt rv"><span>Prefer email? <a href="mailto:hello.savyy@gmail.com">hello.savyy@gmail.com</a></span><span>Rather talk? Call or WhatsApp <a href="tel:+917294810237">+91 72948 10237</a></span><span>No pressure, no jargon, no long contracts.</span></div>
     </div>
