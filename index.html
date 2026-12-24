@@ -69,7 +69,7 @@ p{margin:0}
 /* hero */
 .hero{position:relative;height:100svh;min-height:640px;display:grid;place-items:center;overflow:hidden;text-align:center}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 46%,rgba(7,12,9,.15),rgba(7,12,9,.75) 80%),linear-gradient(180deg,rgba(7,12,9,.45) 0%,transparent 30% 60%,var(--deep) 100%)}
+.shade{--deep:#07051A;position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 46%,rgba(7,5,26,.15),rgba(7,5,26,.75) 80%),linear-gradient(180deg,rgba(7,5,26,.45) 0%,transparent 30% 60%,var(--deep) 100%)}
 .hero-in{position:relative;z-index:1;padding:90px var(--g) 0;max-width:1200px}
 .tag{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:9px 16px 9px 12px;font-size:13.5px;font-weight:500;color:var(--ink)}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 12px var(--sage)}
@@ -323,29 +323,19 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,8vh,90px) 0 30px}
   html{scroll-behavior:auto}
 }
 /* Savyy — forest, carbon and ivory */
-.hero video{filter:saturate(.58) sepia(.18)}
-.shade{background:linear-gradient(180deg,#121e19aa,transparent 32%,#06070655 69%,var(--deep)),radial-gradient(ellipse at center,#060b0878,#14251edb)}
 .pill.glass,#menu{background:#0b110ed9}
 .glass{box-shadow:inset 0 0 0 1px #ffffff26,0 12px 32px -22px #0007}
 .btn-solid,.btn-solid:hover{background:#fafbf6;box-shadow:inset 0 0 0 1px #fff6}
 .btn .dot{background:#215d42}
 .built,.trusted{background:#060706}
 .frame.glass{background:linear-gradient(130deg,#172820,#0f1210 70%)}
-.screen,.card .pic{background:#194b34}
-.screen img,.card .pic img{mix-blend-mode:luminosity}
-.screen img:first-child,.card:nth-child(3n+1) .pic img{mix-blend-mode:normal;filter:saturate(.48) sepia(.32) brightness(.84)}
-.screen img:last-child,.card:nth-child(3n) .pic img{mix-blend-mode:normal;filter:grayscale(.95) sepia(.2) contrast(1.12)}
 .intro{background:linear-gradient(#060706,#162b22)}
 main,.pain{background:#162b22}
-:is(#work,#services,#faq){
+:is(#services,#faq){
   background:#fcfcf9;color:#0b0e0c;
   --ink:#0b0e0c;--ink2:#35413a;--ink3:#49574e;--line:#142b1e29
 }
-:is(#work,#services,#faq) .chrome{background-image:none;color:#15402d}
-#work .round,.card.glass,.card .badge.glass{background:#101210;color:#fff}
-.card.glass{--ink3:#c0c9c1;box-shadow:none}
-.card:nth-child(3n+2){background:#102e22}
-.card .badge.glass{background:#090f0cbb}
+:is(#services,#faq) .chrome{background-image:none;color:#15402d}
 #services{background:#edf1eb}
 .s.glass,#faq details{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .s img{filter:grayscale(.82) sepia(.22)}
@@ -361,11 +351,15 @@ summary i::before,summary i::after{background:currentColor}
 .cta{background:linear-gradient(150deg,#192e24,#0d1e17 65%,#101812)}
 .formbox.glass{background:#0d1712a8}
 footer{background:#060806}
-.mark{color:#20382c}
+
+/* Original Savyy portfolio palette */
+#work{background:#07051A;color:#F5F4FF;--ink3:rgba(245,244,255,.42);--sand:#FFD23F}
+#work .chrome{background-image:linear-gradient(180deg,#fff 10%,#c9c2ff 60%,#8f80ff 120%)}
+#work .glass{box-shadow:inset 0 1px rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1),0 24px 60px -18px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 464 139"><path d="M55.42 20.81A22 18.5 0 1 0 36 48A25 20.5 0 1 1 13.93 78.12M169 50A36 39 0 1 1 97 50A36 39 0 1 1 169 50ZM169 11V89M205 11L237 89L269 11M305 11L342 60L379 11M342 60V128M379 11L416 60L453 11M416 60V128" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="342" cy="14" r="11" fill="#9ad7ac" stroke="none"/><circle cx="416" cy="14" r="11" fill="#9ad7ac" stroke="none"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 464 139"><path d="M55.42 20.81A22 18.5 0 1 0 36 48A25 20.5 0 1 1 13.93 78.12M169 50A36 39 0 1 1 97 50A36 39 0 1 1 169 50ZM169 11V89M205 11L237 89L269 11M305 11L342 60L379 11M342 60V128M379 11L416 60L453 11M416 60V128" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="342" cy="14" r="11" fill="#FF5C39" stroke="none"/><circle cx="416" cy="14" r="11" fill="#FF5C39" stroke="none"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="top">
