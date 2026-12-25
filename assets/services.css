@@ -21,16 +21,12 @@ main[data-middle] .do-head h2 span{color:inherit}
 .go{border-radius:50%;align-self:flex-end;background:var(--art);color:var(--paper);font-size:26px;width:44px;height:44px;flex:none}
 .face small{display:block;font:500 14px var(--mono);letter-spacing:.1em;margin-bottom:7px}
 .face strong{display:block;font:800 clamp(24px,2.24vw,34px)/1.06 var(--display);letter-spacing:-.045em}
-.back{transform:rotateY(180deg);background:var(--indigo);color:white;border-color:#ffffff70;padding-top:64px;justify-content:center;font-size:18px;line-height:1.38}
+.back{transform:rotateY(180deg);background:var(--indigo);color:white;border-color:#ffffff70;justify-content:center;font-size:18px;line-height:1.38}
 .flip-tile:last-child .back{background:var(--night)}
 .back b{margin-top:auto;font-size:16px}
-.flip-toggle{position:absolute;top:18px;right:18px;background:#f2f0ff;color:var(--night);padding:6px 12px;border:1px solid #15122b20;border-radius:30px;font:500 12px 'DM Mono',monospace;cursor:pointer}
-.flip-tile.turned .turn,.flip-link:focus-visible .turn{transform:rotateY(180deg)}
+.flip-link:focus-visible .turn{transform:rotateY(180deg)}
 @media(hover:hover) and (pointer:fine){
  .flip-tile:hover .turn{transform:rotateY(180deg)}
- .flip-toggle{pointer-events:none;visibility:hidden}
- .front:after{content:"FLIP";border:1px solid #15122b20;position:absolute;top:var(--pad);right:var(--pad);font:500 12px 'DM Mono',monospace;background:#f2f0ff;color:var(--night);padding:5px 12px;border-radius:30px}
- .back{padding-top:var(--pad)}
 }
 @media(min-width:701px) and (max-width:1000px){
  .flip-tile:last-child{grid-column:1/-1}
@@ -38,12 +34,10 @@ main[data-middle] .do-head h2 span{color:inherit}
  .flip-tile:last-child .face{flex-direction:row;align-items:center;justify-content:start;gap:3vw}
  .flip-tile:last-child .go,.flip-tile:last-child b{margin:auto 0 auto auto;white-space:nowrap}
  .flip-tile:last-child .back span{max-width:500px}
- .flip-tile:last-child .front:after{top:50%;transform:translateY(-50%);right:105px}
 }
 @media(max-width:1000px){.flip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.flip-grid{grid-template-columns:1fr}.flip-link{min-height:235px}.flip-toggle{padding:10px 16px}.face strong{font-size:24px}.do-head h2{font-size:15vw}}
+@media(max-width:700px){.flip-grid{grid-template-columns:1fr}.flip-link{min-height:235px}.face strong{font-size:24px}.do-head h2{font-size:12.8vw}}
 @media(prefers-reduced-motion:reduce){.turn{transition:none}}
-.flip-toggle,.front:after{padding-left:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23444550' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4v6h6M21 20v-6h-6M3 10a9 9 0 0 1 17-2M21 14a9 9 0 0 1-17 2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px center;background-size:14px}
 /* Carry the last colour of the hero into the scrolling surface. */
 #what-we-do{position:relative;isolation:isolate}
 #what-we-do::before{content:"";position:absolute;inset:0 0 auto;height:clamp(170px,35vh,400px);background:linear-gradient(var(--night),transparent);z-index:-1;pointer-events:none}
