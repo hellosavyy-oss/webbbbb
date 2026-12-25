@@ -11,7 +11,7 @@ main[data-middle] .do-head h2 span{color:inherit}
 .face{grid-area:1/1;display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:14px;padding:var(--pad);border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #fffc;overflow:hidden;position:relative}
 .flip-tile{--paper:var(--mist);--type:var(--night);--art:var(--indigo)}
 .flip-tile:is(:nth-child(2),:nth-child(5)){--paper:var(--night);--type:white;--art:var(--coral)}
-.flip-tile:is(:nth-child(3),:nth-child(4)){--paper:#fff}
+.flip-tile:is(:nth-child(3),:nth-child(4),:nth-child(8)){--paper:#fff}
 .flip-tile:last-child{--paper:var(--indigo);--type:white;--art:white}
 .front{background:var(--paper);color:var(--type);border:1px solid #a8a1d744}
 .glyph,.go{display:grid;place-items:center}
@@ -32,7 +32,7 @@ main[data-middle] .do-head h2 span{color:inherit}
  .front:after{content:"FLIP";border:1px solid #15122b20;position:absolute;top:var(--pad);right:var(--pad);font:500 12px 'DM Mono',monospace;background:#f2f0ff;color:var(--night);padding:5px 12px;border-radius:30px}
  .back{padding-top:var(--pad)}
 }
-@media(min-width:701px){
+@media(min-width:701px) and (max-width:1000px){
  .flip-tile:last-child{grid-column:1/-1}
  .flip-tile:last-child .flip-link{min-height:152px}
  .flip-tile:last-child .face{flex-direction:row;align-items:center;justify-content:start;gap:3vw}
