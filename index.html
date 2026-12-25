@@ -134,11 +134,6 @@ p{margin:0}
   .intro .lede{text-wrap:pretty}
 }
 
-/* pain */
-.pain{text-align:center;max-width:980px;margin:0 auto;padding:clamp(60px,10vh,120px) var(--g)}
-.pain-big{font:600 clamp(28px,4.2vw,64px)/1.1 var(--display);letter-spacing:-.04em}
-.pain-big em{font-style:normal;color:var(--ink3)}
-.pain-small{color:var(--ink2);max-width:600px;margin:26px auto 34px;font-size:clamp(16px,1.3vw,19px)}
 
 /* work carousel */
 .ctrl{display:flex;gap:10px}
@@ -330,7 +325,7 @@ footer{border-top:1px solid transparent;padding:clamp(56px,8vh,90px) 0 30px}
 .eyebrow,.step .k,.fgrid h4,.cue,.card .meta,.tag,.url,.frame .bar span,.card .badge,.report-controls,.legal{
  font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase
 }
-.hero h1,.display,.statement,.pain-big,.report-copy h2,.cta h2,.trusted p,.counter{font-weight:800}
+.hero h1,.display,.statement,.report-copy h2,.cta h2,.trusted p,.counter{font-weight:800}
 .eyebrow::before{
  content:"";display:inline-block;width:26px;height:17px;background:var(--symbol,var(--reverse-mark)) center/contain no-repeat;
  border-radius:0;vertical-align:middle;flex:none
@@ -339,8 +334,8 @@ footer{border-top:1px solid transparent;padding:clamp(56px,8vh,90px) 0 30px}
 .glass{box-shadow:inset 0 0 0 1px #ffffff26,0 12px 32px -22px #0007}
 .btn-solid,.btn-solid:hover{background:white;box-shadow:inset 0 0 0 1px #fff6}
 .chrome{background:none;color:var(--mist)}
-.hero .btn-solid,.pain .btn{background:var(--indigo);color:white}
-.hero .btn-solid:hover,.pain .btn:hover{background:var(--night)}
+.hero .btn-solid{background:var(--indigo);color:white}
+.hero .btn-solid:hover{background:var(--night)}
 .hero .tag,.hero .btn-glass{background:#15122bbf}
 .hero .stats b,.metric b,.metric span{font-family:var(--mono);font-weight:500}
 .hero .stats,.hero .sub{color:var(--mist)}
@@ -366,11 +361,6 @@ main{background:var(--night)}
 .statement .w{color:#716d85}
 .statement .w.on{color:var(--night)}
 .statement .w.on.c,.clients .chrome,#faq .chrome{color:var(--indigo)}
-.pain{--ink2:var(--mist);position:relative;isolation:isolate;color:white}
-.pain::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 49% at 50% 50%,#4128f545,transparent)}
-.pain-big em{color:var(--yellow);font-weight:800}
-.pain .btn{box-shadow:inset 0 0 0 1px #ffffff42,0 8px 32px #4128f542}
-.pain .btn:hover{background:var(--mist);color:var(--night)}
 #work .badge{background:var(--indigo)}
 .card .badge i{background:var(--coral)}
 .s.glass,#faq details{background:white;box-shadow:inset 0 0 0 1px var(--line)}
@@ -458,12 +448,12 @@ summary i::before,summary i::after{background:currentColor}
 @media(max-height:710px){.hero .cue{display:none}}
 /* One surface under the content. Only its background color changes per frame. */
 main#main[data-tone] > section:not(.hero){background:transparent;color:var(--page-text)}
-main[data-tone] .pain::before,main[data-tone] .cta::before{display:none}
+main[data-tone] .cta::before{display:none}
 main[data-tone="light"]{--page-text:var(--night);--page-label:#39354d;--page-accent:var(--indigo);--page-symbol:var(--primary-mark)}
 main[data-tone="dark"]{--page-text:#fff;--page-label:var(--mist);--page-accent:var(--yellow);--page-symbol:var(--reverse-mark)}
-main[data-tone] :is(.eyebrow,.report-controls,.pain-small,.trusted p,.intro .lede,.built .note,#contact .cta-in>div:first-child .lede,.alt,.alt a){color:var(--page-label);--symbol:var(--page-symbol)}
+main[data-tone] :is(.eyebrow,.report-controls,.trusted p,.intro .lede,.built .note,#contact .cta-in>div:first-child .lede,.alt,.alt a){color:var(--page-label);--symbol:var(--page-symbol)}
 main[data-tone] :is(.display .chrome,.cta h2 .chrome,.statement .w.on,.cta h2,.alt a,#how .counter){color:var(--page-text)}
-main[data-tone] :is(.statement .w.on.c,.pain-big em,.built .chrome,#faq .chrome,#work .chrome,#contact h2 .chrome span,#how .chrome span){color:var(--page-accent)!important}
+main[data-tone] :is(.statement .w.on.c,.built .chrome,#faq .chrome,#work .chrome,#contact h2 .chrome span,#how .chrome span){color:var(--page-accent)!important}
 main[data-tone] .statement .w{transition:opacity .5s;color:var(--page-text)}
 main[data-tone] .statement .w:not(.on){opacity:.8}
 main[data-tone] :is(.chip:not(.v),.frame,.url,.step,.formbox,.report-copy,.report .metric){color:white;--ink2:var(--mist);--ink3:var(--mist)}
@@ -472,8 +462,6 @@ main[data-tone] .card .badge{color:white}
 main[data-tone] .report-copy .eyebrow{--symbol:var(--reverse-mark)}
 main[data-tone] .report-copy p{color:var(--mist)}
 main[data-tone] .alt a{border-color:currentColor}
-main[data-tone="dark"] .pain .btn{background:white;color:var(--night)}
-main[data-tone="dark"] .pain .btn:hover{background:var(--mist)}
 main#main[data-tone] .clients .head .chrome{color:var(--page-text)}
 main[data-tone] .intro .lede{color:var(--page-label)}
 main[data-tone] .report-controls button{color:white}
@@ -639,11 +627,6 @@ main[data-tone][data-middle] :is(.statement .w.on.c,.display .chrome,.cta h2 .ch
   </div>
 </section>
 
-<section class="pain" aria-label="Sound familiar?">
-  <p class="pain-big rv">You've got a business to run, <em>orders to ship</em> and a team to lead.</p>
-  <p class="pain-small rv">The last thing you need is three agencies that don't talk to each other, and a feed nobody remembers.</p>
-  <a class="btn btn-glass glass rv" href="#contact">Let's fix that</a>
-</section>
 <script>
 (() => {
   const stage = document.querySelector('.orbit');
@@ -866,7 +849,7 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
     ['.built',0,night],['.built',.48,indigo],['.built',.85,mist],['.trusted',.38,indigo],
     ['.intro',.42,white],['#work',.32,mist],['#work',.78,white],
     ['#how',.12,indigo],['#how',.82,night],
-    ['.pain',.12,night],['.pain',.9,indigo],['.clients',.22,indigo],
+    ['.report',.8,night],['.clients',.22,indigo],
     ['.clients',.87,mist],['#faq',.42,white],['#faq',.72,white],
     ['#contact',.22,indigo],['#contact',.62,indigo],['#contact',1,night]
   ].map(([selector,part,rgb])=>({node:surface.querySelector(selector),part,rgb}));
