@@ -111,8 +111,7 @@ p{margin:0}
 .built .note{margin:34px auto 0;max-width:520px;color:var(--ink2)}
 
 /* marquee */
-.trusted{padding:clamp(50px,7vh,90px) 0 clamp(60px,9vh,110px)}
-.trusted p{text-align:center;font:600 clamp(20px,2.1vw,30px)/1.2 var(--display);letter-spacing:-.025em;color:var(--ink2);margin-bottom:clamp(28px,5vh,48px);padding:0 var(--g)}
+.trusted{padding:clamp(24px,3vw,40px) 0 clamp(60px,9vh,110px)}
 .marquee{display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);overflow:hidden}
 .track{display:flex;gap:14px;width:max-content;animation:slide 48s linear infinite}
 .track.rev{animation-direction:reverse;animation-duration:56s}
@@ -122,7 +121,7 @@ p{margin:0}
 .chip.v i{background:#c6bcff}
 
 /* statement */
-.intro{padding-block:clamp(64px,8vw,120px);text-align:center}
+.intro{padding-block:clamp(64px,8vw,120px) 0;text-align:center}
 .statement{max-width:21em;margin-inline:auto;font-size:clamp(26px,4.25vw,60px);letter-spacing:-.045em;line-height:1.07}
 .statement .w{color:rgba(242,240,255,.28);transition:color .5s}
 .statement .w.on{color:var(--ink)}
@@ -325,7 +324,7 @@ footer{border-top:1px solid transparent;padding:clamp(56px,8vh,90px) 0 30px}
 .eyebrow,.step .k,.fgrid h4,.cue,.card .meta,.tag,.url,.frame .bar span,.card .badge,.report-controls,.legal{
  font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase
 }
-.hero h1,.display,.statement,.report-copy h2,.cta h2,.trusted p,.counter{font-weight:800}
+.hero h1,.display,.statement,.report-copy h2,.cta h2,.counter{font-weight:800}
 .eyebrow::before{
  content:"";display:inline-block;width:26px;height:17px;background:var(--symbol,var(--reverse-mark)) center/contain no-repeat;
  border-radius:0;vertical-align:middle;flex:none
@@ -451,7 +450,7 @@ main#main[data-tone] > section:not(.hero){background:transparent;color:var(--pag
 main[data-tone] .cta::before{display:none}
 main[data-tone="light"]{--page-text:var(--night);--page-label:#39354d;--page-accent:var(--indigo);--page-symbol:var(--primary-mark)}
 main[data-tone="dark"]{--page-text:#fff;--page-label:var(--mist);--page-accent:var(--yellow);--page-symbol:var(--reverse-mark)}
-main[data-tone] :is(.eyebrow,.report-controls,.trusted p,.intro .lede,.built .note,#contact .cta-in>div:first-child .lede,.alt,.alt a){color:var(--page-label);--symbol:var(--page-symbol)}
+main[data-tone] :is(.eyebrow,.report-controls,.intro .lede,.built .note,#contact .cta-in>div:first-child .lede,.alt,.alt a){color:var(--page-label);--symbol:var(--page-symbol)}
 main[data-tone] :is(.display .chrome,.cta h2 .chrome,.statement .w.on,.cta h2,.alt a,#how .counter){color:var(--page-text)}
 main[data-tone] :is(.statement .w.on.c,.built .chrome,#faq .chrome,#work .chrome,#contact h2 .chrome span,#how .chrome span){color:var(--page-accent)!important}
 main[data-tone] .statement .w{transition:opacity .5s;color:var(--page-text)}
@@ -465,7 +464,7 @@ main[data-tone] .alt a{border-color:currentColor}
 main#main[data-tone] .clients .head .chrome{color:var(--page-text)}
 main[data-tone] .intro .lede{color:var(--page-label)}
 main[data-tone] .report-controls button{color:white}
-main[data-tone][data-middle] :is(.eyebrow,.intro .lede,.alt,.alt a,.trusted p,.cta .lede){color:var(--page-text)}
+main[data-tone][data-middle] :is(.eyebrow,.intro .lede,.alt,.alt a,.cta .lede){color:var(--page-text)}
 main[data-tone][data-middle] .statement .w{opacity:1}
 main[data-tone][data-middle] :is(.statement .w.on.c,.display .chrome,.cta h2 .chrome span,#how .chrome span){color:var(--page-text)!important}
 </style>
@@ -513,7 +512,6 @@ main[data-tone][data-middle] :is(.statement .w.on.c,.display .chrome,.cta h2 .ch
 </section>
 
 <section class="trusted" aria-label="What we make">
-  <p class="rv">Everything your feed needs, under one roof.</p>
   <div class="marquee" aria-hidden="true">
     <div class="track"><span class="chip glass"><i></i>Instagram Reels</span><span class="chip glass v"><i></i>YouTube Shorts</span><span class="chip glass"><i></i>Meta ads</span><span class="chip glass v"><i></i>Creator drops</span><span class="chip glass"><i></i>Launch films</span><span class="chip glass v"><i></i>Carousels</span><span class="chip glass"><i></i>Google ads</span><span class="chip glass v"><i></i>Podcast clips</span>
       <span class="chip glass"><i></i>Instagram Reels</span><span class="chip glass v"><i></i>YouTube Shorts</span><span class="chip glass"><i></i>Meta ads</span><span class="chip glass v"><i></i>Creator drops</span><span class="chip glass"><i></i>Launch films</span><span class="chip glass v"><i></i>Carousels</span><span class="chip glass"><i></i>Google ads</span><span class="chip glass v"><i></i>Podcast clips</span></div>
