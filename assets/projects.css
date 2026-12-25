@@ -8,13 +8,13 @@ body{background:#F2F0FF;color:#15122B;margin:0;font:18px/1.5 Figtree,Arial,sans-
 .project header{padding:clamp(54px,7vw,108px) 0}
 .project header span,.project figcaption,.project h3{font:500 14px 'DM Mono',monospace;letter-spacing:.065em;text-transform:uppercase}
 .project header span{color:#4128F5}
-.project h1,.project h2{font:700 clamp(46px,7.6vw,113px)/.98 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:-.052em;margin:22px 0;text-wrap:balance}
+.project h1,.project h2{font:800 clamp(46px,7.6vw,113px)/.98 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:-.052em;margin:22px 0;text-wrap:balance}
 .project header p{color:#15122B;max-width:680px;font-size:clamp(19px,2vw,26px);margin:0}
 .case-study{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
 .project figure{margin:0;position:sticky;top:28px}
 .project figure img{display:block;max-height:72vh;width:100%;object-fit:contain;border-radius:18px;background:#15122B}
 .project figcaption{padding:16px 0;color:#15122B;font-size:12px}
-.project article{background:#F2F0FF;color:#15122B;padding:clamp(24px,3.6vw,56px);border-radius:18px;border:1px solid #15122B38;border-top:4px solid var(--accent)}
+.project article{background:#F2F0FF;color:#15122B;padding:clamp(24px,3.6vw,56px);border-radius:18px;border:1px solid #15122B38;border-top:7px solid var(--accent)}
 .project h2{font-size:clamp(34px,4vw,64px);margin:0}
 .project h3{margin:30px 0 6px;color:#4128F5}
 .project article p{margin:8px 0 0}
@@ -24,3 +24,8 @@ body{background:#F2F0FF;color:#15122B;margin:0;font:18px/1.5 Figtree,Arial,sans-
 .project nav a:first-child{display:block;background:#F2F0FF;border-radius:40px;padding:9px 16px}
 
 .project header span:before{content:"";display:inline-block;width:10px;height:10px;background:#FF5C39;border-radius:50%;margin-right:12px}
+.project header{position:relative;background:#4128F5;color:#F2F0FF;margin:0 -5vw;padding-inline:5vw}
+.project header span,.project header p{color:#F2F0FF}
+.project header h1{max-width:14ch;text-wrap:balance}
+.case-study{margin-top:clamp(30px,5vw,76px)}
+.project-end a:first-child{background:#FF5C39;color:#15122B}
