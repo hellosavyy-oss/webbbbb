@@ -501,6 +501,35 @@ footer{border-color:#F2F0FF26}
  #how,.clients,#contact{background:var(--night)}
  #contact::before{display:none}
 }
+/* Mist edition */
+main#main .trusted .chip.glass{color:var(--night);background:var(--mist);box-shadow:inset 0 0 0 1px #15122B38}
+.trusted .chip.v i{background:var(--indigo)}
+#work .card,#work .card:hover{box-shadow:none;padding:0;background:var(--night)}
+#work .card .pic{border-radius:14px}
+#work .card .badge{background:var(--night)}
+#work .card .meta,#work .card h3{margin-left:0}
+#work .card h3 span{opacity:.8}
+#work .card:hover .pic{outline:2px solid var(--coral);outline-offset:-2px}
+main#main #how .step{background:var(--mist);color:var(--night);--ink2:var(--night);box-shadow:inset 0 0 0 1px #15122B26;opacity:1;border-radius:16px}
+#how .step .k{color:var(--indigo)}
+#how .step img{border-radius:9px}
+#how .step.on img{box-shadow:0 5px 0 var(--coral)}
+#how .pbar i{background:var(--indigo)}
+#faq details,#faq details[open]{background:var(--mist);box-shadow:none;border:0;border-bottom:1px solid #15122B42;border-radius:0}
+#faq summary i,#faq details[open] summary i{background:transparent;color:var(--indigo)}
+#faq details[open] summary{color:var(--indigo)}
+#contact .formbox{border-radius:16px;box-shadow:inset 0 4px var(--indigo)}
+#contact .formbox .btn-solid{background:var(--mist);color:var(--night)}
+#contact .formbox .btn-solid:hover{background:var(--yellow)}
+#contact .formbox .opt input:checked+span{background:var(--mist);color:var(--night)}
+#main[data-tone] .clients .head .chrome{color:var(--page-text)}
+main#main[data-tone] #work .display .chrome{color:var(--page-text)!important}
+@media(prefers-reduced-motion:reduce){
+ #how,#contact{background:var(--mist);color:var(--night);--ink2:var(--night);--ink3:var(--night);--symbol:var(--primary-mark)}
+ #how .counter,#how .chrome,#contact .chrome,#contact .alt a{color:var(--night)}
+ #how .chrome span,#contact .chrome span{color:var(--indigo)!important}
+ #contact .formbox{color:var(--mist)}
+}
 </style>
 <link rel="stylesheet" href="assets/services.css">
 </head>
@@ -881,13 +910,13 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
   const colour=name=>tokens.getPropertyValue(name).trim().slice(1).match(/../g).map(x=>parseInt(x,16));
   const night=colour('--night'), mist=colour('--mist'), indigo=colour('--indigo');
   const stops = [
-    ['.hero',.74,night],['.intro',.21,mist],['.trusted',.22,mist],
-    ['#work',.16,night],['#work',.75,night],
-    ['.built',.13,mist],['.built',.90,mist],
-    ['#how',.28,mist],['#how',.6,indigo],['#how',.83,night],
-    ['.report',.95,night],['.clients',.45,night],
-    ['#faq',.10,mist],['#faq',.86,mist],
-    ['#contact',.21,night],['#contact',.97,night]
+    ['.hero',.72,night],['.intro',.18,mist],['.trusted',.26,mist],
+    ['#work',.14,night],['#work',.79,night],
+    ['.built',.10,mist],['.built',.97,mist],
+    ['#how',.65,mist],['#how',.94,night],
+    ['.report',.95,night],['.clients',.40,night],
+    ['#faq',.12,mist],['#faq',.93,mist],
+    ['#contact',.54,mist],['#contact',.79,night]
   ].map(([selector,part,rgb])=>({node:surface.querySelector(selector),part,rgb}));
   let points=[],frame=0;
   function measure(){
