@@ -358,14 +358,14 @@ footer{border-top:1px solid transparent;padding:clamp(56px,8vh,90px) 0 30px}
 .trusted .chip.v{background:white;color:var(--night)}
 .trusted .chip.v i{background:var(--indigo)}
 main{background:var(--night)}
-:is(.intro,#services,#faq,#work){
+:is(.intro,#faq,#work){
  --symbol:var(--primary-mark);--ink:var(--night);--ink2:#39354d;--ink3:#524e66;--line:#15122b29;color:var(--ink)
 }
 .intro{background:linear-gradient(var(--mist),white 54%,var(--mist))}
 #faq{background:linear-gradient(white,white calc(100% - var(--section-space)),var(--haze) calc(100% - var(--section-space)*.55),var(--wash))}
 .statement .w{color:#716d85}
 .statement .w.on{color:var(--night)}
-.statement .w.on.c,.clients .chrome,#services .chrome,#faq .chrome{color:var(--indigo)}
+.statement .w.on.c,.clients .chrome,#faq .chrome{color:var(--indigo)}
 .pain{--ink2:var(--mist);position:relative;isolation:isolate;color:white}
 .pain::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 49% at 50% 50%,#4128f545,transparent)}
 .pain-big em{color:var(--yellow);font-weight:800}
@@ -378,7 +378,7 @@ main{background:var(--night)}
 .s:hover{box-shadow:inset 0 0 0 2px var(--indigo)}
 .s:hover .arr,details[open] summary i{background:var(--indigo);color:white}
 summary i::before,summary i::after{background:currentColor}
-:is(#services,#faq,#work) :focus-visible{outline-color:var(--indigo)}
+:is(#faq,#work) :focus-visible{outline-color:var(--indigo)}
 #how{background:linear-gradient(var(--wash),#7361fa calc(var(--section-space)*.6),var(--indigo) var(--section-space),#30219d 27%,var(--night) 80%)}
 #how .counter{color:var(--mist)}
 .step.glass{background:#201c43;--ink2:var(--mist)}
@@ -427,10 +427,6 @@ summary i::before,summary i::after{background:currentColor}
 #work .card{transition:transform .45s var(--ease),box-shadow .45s}
 #work .card:hover{transform:translateY(-3px) rotate(-.6deg)}
 #work .card:nth-child(even):hover{transform:translateY(-3px) rotate(.6deg)}
-#services{background:linear-gradient(white 30%,#faf9ff calc(100% - var(--section-space)),var(--haze) calc(100% - var(--section-space)*.6),var(--wash))}
-#services .s{background:var(--mist)}
-#services .arr{background:white}
-#services .s:hover .arr{background:var(--indigo);color:white}
 @media(prefers-reduced-motion:no-preference){
  .ln>span{animation:line-in .95s var(--ease) both}
  .ln:nth-child(2)>span{animation-delay:.14s}
@@ -467,7 +463,7 @@ main[data-tone="light"]{--page-text:var(--night);--page-label:#39354d;--page-acc
 main[data-tone="dark"]{--page-text:#fff;--page-label:var(--mist);--page-accent:var(--yellow);--page-symbol:var(--reverse-mark)}
 main[data-tone] :is(.eyebrow,.report-controls,.pain-small,.trusted p,.intro .lede,.built .note,#contact .cta-in>div:first-child .lede,.alt,.alt a){color:var(--page-label);--symbol:var(--page-symbol)}
 main[data-tone] :is(.display .chrome,.cta h2 .chrome,.statement .w.on,.cta h2,.alt a,#how .counter){color:var(--page-text)}
-main[data-tone] :is(.statement .w.on.c,.pain-big em,.built .chrome,#services .chrome,#faq .chrome,#work .chrome,#contact h2 .chrome span,#how .chrome span){color:var(--page-accent)!important}
+main[data-tone] :is(.statement .w.on.c,.pain-big em,.built .chrome,#faq .chrome,#work .chrome,#contact h2 .chrome span,#how .chrome span){color:var(--page-accent)!important}
 main[data-tone] .statement .w{transition:opacity .5s;color:var(--page-text)}
 main[data-tone] .statement .w:not(.on){opacity:.8}
 main[data-tone] :is(.chip:not(.v),.frame,.url,.step,.formbox,.report-copy,.report .metric){color:white;--ink2:var(--mist);--ink3:var(--mist)}
@@ -522,7 +518,7 @@ main[data-tone][data-middle] :is(.statement .w.on.c,.display .chrome,.cta h2 .ch
 </section>
 
 <section class="built" id="what-we-do" aria-labelledby="built-h">
-<div class="wrap"><div class="do-head"><div><span class="eyebrow">Our services</span><h2 id="built-h">What services<br>we <span>offer.</span></h2></div><p>Nine ways to put your brand in front of the right people. Pick a card to see how.</p></div>
+<div class="wrap" id="services"><div class="do-head"><div><span class="eyebrow">Our services</span><h2 id="built-h">What services<br>we <span>offer.</span></h2></div><p>Nine ways to put your brand in front of the right people. Pick a card to see how.</p></div>
 <div class="flip-grid"><div class="flip-tile" style="--accent:#4128F5">
  <a href="work-branding.html" aria-label="Branding — explore our work" class="flip-link"><span class="turn">
  <span class="face front"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 8 12 14 2 8Z M2 12l10 6 10-6M2 16l10 6 10-6"/></svg></span>
@@ -608,19 +604,6 @@ main[data-tone][data-middle] :is(.statement .w.on.c,.display .chrome,.cta h2 .ch
     <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-4.webp" alt="Stacks of coins growing taller" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">D2C snacks · Performance ads</p><h3>Crunch Club <span>Creative testing</span></h3></a>
     <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-5.webp" alt="A plain phone screen beside a branded one" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Café chain · Brand &amp; web</p><h3>Brew Lane <span>Rebrand</span></h3></a>
     <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-3.webp" alt="One figure in a spotlight above a crowd" loading="lazy"><span class="badge glass"><i></i>Next</span></div><p class="meta">Your brand · Let's talk</p><h3>You're next <span>→</span></h3></a>
-  </div>
-</section>
-
-<section class="sec" id="services" aria-labelledby="svc-h">
-  <div class="wrap svc">
-    <div><span class="eyebrow rv">Services</span><h2 id="svc-h" class="display rv" style="margin-top:18px">Stop paying five agencies for work that should fit <span class="chrome">together.</span></h2></div>
-    <div class="list">
-      <a class="s glass rv" href="#contact" data-pick="Social media"><img src="assets/renders/svc-1.webp" alt="" loading="lazy"><div><h3>Social strategy</h3><p>A monthly plan built from your goals, daily posting, and an honest review.</p></div><span class="arr" aria-hidden="true">→</span></a>
-      <a class="s glass rv" href="#contact" data-pick="Short-form video"><img src="assets/renders/svc-2.webp" alt="" loading="lazy"><div><h3>Reels &amp; short video</h3><p>Hooked in the first second, captioned and cut for every platform.</p></div><span class="arr" aria-hidden="true">→</span></a>
-      <a class="s glass rv" href="#contact" data-pick="Creator campaigns"><img src="assets/renders/svc-3.webp" alt="" loading="lazy"><div><h3>Creator campaigns</h3><p>Creators your customers already trust, vetted, contracted and tracked.</p></div><span class="arr" aria-hidden="true">→</span></a>
-      <a class="s glass rv" href="#contact" data-pick="Performance ads"><img src="assets/renders/svc-4.webp" alt="" loading="lazy"><div><h3>Performance ads</h3><p>Meta, Google and YouTube ads built around testing new creative.</p></div><span class="arr" aria-hidden="true">→</span></a>
-      <a class="s glass rv" href="#contact" data-pick="Branding"><img src="assets/renders/svc-5.webp" alt="" loading="lazy"><div><h3>Brand &amp; web</h3><p>Identity, tone of voice and fast websites that sell.</p></div><span class="arr" aria-hidden="true">→</span></a>
-    </div>
   </div>
 </section>
 
@@ -805,7 +788,7 @@ main[data-tone][data-middle] :is(.statement .w.on.c,.display .chrome,.cta h2 .ch
     <div class="fgrid">
       <div><a class="logo" href="#main" aria-label="Savyy home"><svg viewBox="0 0 464 139" aria-hidden="true"><use href="#logo"/></svg></a><p>A social-first marketing studio. Strategy, video, creators, ads and brand, run by one team.</p></div>
       <div><h4>Studio</h4><ul><li><a href="#work">Work</a></li><li><a href="#how">How we work</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Services</h4><ul><li><a href="#services" data-pick="Social media">Social</a></li><li><a href="#services" data-pick="Short-form video">Video</a></li><li><a href="#services" data-pick="Performance ads">Ads</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#what-we-do" data-pick="Social media">Social</a></li><li><a href="#what-we-do" data-pick="Short-form video">Video</a></li><li><a href="#what-we-do" data-pick="Performance ads">Ads</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#contact">Book a free call</a></li><li><a href="mailto:hello.savyy@gmail.com">hello.savyy@gmail.com</a></li><li><a href="tel:+917294810237">+91 72948 10237</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Savyy</span><span>Made in India</span></div>
@@ -881,8 +864,8 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
   // Stops are relative to the actual section heights, including expanded FAQ items.
   const stops = [
     ['.built',0,night],['.built',.48,indigo],['.built',.85,mist],['.trusted',.38,indigo],
-    ['.intro',.42,white],['#work',.32,mist],['#services',.32,white],
-    ['#services',.75,white],['#how',.12,indigo],['#how',.82,night],
+    ['.intro',.42,white],['#work',.32,mist],['#work',.78,white],
+    ['#how',.12,indigo],['#how',.82,night],
     ['.pain',.12,night],['.pain',.9,indigo],['.clients',.22,indigo],
     ['.clients',.87,mist],['#faq',.42,white],['#faq',.72,white],
     ['#contact',.22,indigo],['#contact',.62,indigo],['#contact',1,night]
