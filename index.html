@@ -559,6 +559,40 @@ main#main .trusted .chip.glass{background:transparent;color:var(--ribbon);box-sh
  .trusted .marquee{transform:rotate(-3deg)}
  main#main .trusted .chip.glass{padding:13px 9px;gap:18px}
 }
+/* Selected work */
+#work-h{letter-spacing:-.033em;margin-top:6px}
+#work .head{margin-bottom:clamp(32px,5vh,60px)}
+#work .rail{--edge:max(var(--g),(100vw - var(--max))/2);padding-inline:var(--edge);scroll-padding-inline:var(--edge)}
+#work .card{min-width:0;align-self:flex-start}
+#work .pic img{display:block}
+#work .card .badge{font:500 12px/1.4 var(--mono)}
+#work .round{font-size:22px}
+html:has(#work-viewer[open]){overflow:hidden}
+#work-viewer{background:var(--night);color:var(--mist);border:1px solid #ffffff30;border-radius:24px;padding:18px;width:min(1040px,94vw);max-height:95dvh;margin:auto}
+#work-viewer::backdrop{background:#090819dd;backdrop-filter:blur(7px)}
+#work-viewer .viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+#work-viewer h3{font-size:24px;letter-spacing:-.035em}
+#work-viewer .round{height:38px;width:38px;background:var(--coral);color:var(--night);flex:none;font-size:22px}
+#work-viewer .round:hover{background:var(--yellow)}
+#work-viewer img{width:100%;height:min(63dvh,700px);display:block;object-fit:contain;background:#0d0b1e;border-radius:12px;margin:14px 0}
+#work-viewer a{text-decoration:underline;text-underline-offset:3px}
+#work-viewer output{margin:auto 5px;font:500 12px/1.4 var(--mono);letter-spacing:.08em}
+#work-viewer :focus-visible,#work :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+@media(max-width:850px){
+ #work .head{display:block;position:relative}
+ #work .ctrl{position:absolute;top:-6px;right:var(--g);gap:7px}
+ #work .round{height:39px;width:39px}
+ #work-h{margin-top:10px;font-size:clamp(42px,8.2vw,68px)}
+ #work .card .badge,#work .card .meta{font-size:11px}
+}
+@media(max-width:640px){
+ #work-h{font-size:12vw}
+ #work-h span{display:block}
+ #work .card{flex-basis:min(80vw,350px)}
+ #work .card h3{font-size:22px}
+ #work-viewer .ctrl{gap:6px}
+ #work-viewer .viewer-bar{font-size:13px}
+}
 </style>
 <link rel="stylesheet" href="assets/services.css">
 </head>
@@ -618,11 +652,26 @@ main#main .trusted .chip.glass{background:transparent;color:var(--ribbon);box-sh
     <div class="ctrl"><button class="round glass" id="prev" type="button" aria-label="Previous project">←</button><button class="round glass" id="next" type="button" aria-label="Next project">→</button></div>
   </div>
   <div class="rail" id="rail" tabindex="0" aria-label="Projects, scroll sideways">
-    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/work-1.webp" alt="Chai-or-coffee poll story beside a cup of chai" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Tea brand · Reels series</p><h3>Kadak Chai Co. <span>Street polls</span></h3></a>
-    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/work-2.webp" alt="Drop countdown story next to a shoebox" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Sneaker store · Drop-day launch</p><h3>Loop Sneakers <span>7-day countdown</span></h3></a>
-    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/work-3.webp" alt="Creator post about sunscreen with two tubes" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Skincare · Creator drive</p><h3>Dhoop Sunscreen <span>12 creators</span></h3></a>
-    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-4.webp" alt="Stacks of coins growing taller" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">D2C snacks · Performance ads</p><h3>Crunch Club <span>Creative testing</span></h3></a>
-    <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-5.webp" alt="A plain phone screen beside a branded one" loading="lazy"><span class="badge glass"><i></i>Concept</span></div><p class="meta">Café chain · Brand &amp; web</p><h3>Brew Lane <span>Rebrand</span></h3></a>
+    <a class="card glass" href="https://www.behance.net/gallery/226343807/Drink-N-Dream-Rebrand" aria-haspopup="dialog" data-gallery="assets/selected/drink-n-dream-1.webp assets/selected/drink-n-dream-2.webp assets/selected/drink-n-dream-3.webp">
+      <div class="pic"><img src="assets/selected/drink-n-dream-cover.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Fresh fruit falling into a purple cup of soft serve"><span class="badge glass"><i></i>Packaging</span></div>
+      <p class="meta">Desserts · Rebrand</p><h3>Drink ’N Dream</h3>
+    </a>
+    <a class="card glass" href="https://www.behance.net/gallery/243358323/91Threads-Brand-Guide" aria-haspopup="dialog" data-gallery="assets/selected/91threads-1.webp assets/selected/91threads-2.webp assets/selected/91threads-3.webp">
+      <div class="pic"><img src="assets/selected/91threads-cover.webp" width="800" height="1000" loading="lazy" decoding="async" alt="A model in a red sari in warm light"><span class="badge glass"><i></i>Art direction</span></div>
+      <p class="meta">Fashion · Brand guide</p><h3>91Threads</h3>
+    </a>
+    <a class="card glass" href="https://www.behance.net/gallery/147286309/Sportswear-Logo-Juru" aria-haspopup="dialog" data-gallery="assets/selected/juru-1.webp assets/selected/juru-2.webp assets/selected/juru-3.webp">
+      <div class="pic"><img src="assets/selected/juru-cover.webp" width="800" height="1000" loading="lazy" decoding="async" alt="A sprinter in blue and red light against the white JURU mark"><span class="badge glass"><i></i>Identity</span></div>
+      <p class="meta">Sportswear · Visual identity</p><h3>JURU</h3>
+    </a>
+    <a class="card glass" href="https://www.behance.net/gallery/243367275/RFL-Brand-Guidelines" aria-haspopup="dialog" data-gallery="assets/selected/rfl-1.webp assets/selected/rfl-2.webp assets/selected/rfl-3.webp">
+      <div class="pic"><img src="assets/selected/rfl-cover.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Hands holding black, green and white business cards"><span class="badge glass"><i></i>Print</span></div>
+      <p class="meta">Branding · Stationery</p><h3>RFL</h3>
+    </a>
+    <a class="card glass" href="https://www.behance.net/gallery/243356891/Caramel-by-Aasawari-Agrawal" aria-haspopup="dialog" data-gallery="assets/selected/caramel-1.webp assets/selected/caramel-2.webp assets/selected/caramel-3.webp">
+      <div class="pic"><img src="assets/selected/caramel-cover.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Black and white portrait from the Caramel brand guide"><span class="badge glass"><i></i>Branding</span></div>
+      <p class="meta">Fashion · Brand identity</p><h3>Caramel</h3>
+    </a>
     <a class="card glass" href="#contact"><div class="pic"><img src="assets/renders/svc-3.webp" alt="One figure in a spotlight above a crowd" loading="lazy"><span class="badge glass"><i></i>Next</span></div><p class="meta">Your brand · Let's talk</p><h3>You're next <span>→</span></h3></a>
   </div>
 </section>
@@ -868,6 +917,18 @@ main#main .trusted .chip.glass{background:transparent;color:var(--ribbon);box-sh
   </div>
 </footer>
 
+<dialog id="work-viewer" aria-labelledby="work-project">
+  <div class="viewer-bar"><h3 id="work-project"></h3><button type="button" class="round" aria-label="Close" data-close>×</button></div>
+  <img alt="">
+  <div class="viewer-bar">
+    <a target="_blank" rel="noopener">View on Behance ↗</a>
+    <div class="ctrl">
+      <button type="button" class="round" aria-label="Previous image" data-back>←</button>
+      <output aria-live="polite"></output>
+      <button type="button" class="round" aria-label="Next image" data-forward>→</button>
+    </div>
+  </div>
+</dialog>
 <script src="assets/savyy.js?v=contact-20261229"></script>
 <script>
 {
@@ -908,10 +969,58 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(update)
 addEventListener('resize',update);update();
 
 /* work rail */
-const rail=$('#rail'),step=()=>rail.querySelector('.card').offsetWidth+18;
-$('#prev').onclick=()=>rail.scrollBy({left:-step(),behavior:still?'auto':'smooth'});
-$('#next').onclick=()=>rail.scrollBy({left:step(),behavior:still?'auto':'smooth'});
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#prev').click()}});
+const rail=$('#rail');
+function shiftProject(direction){
+  const limit=rail.scrollWidth-rail.clientWidth;
+  const delta=rail.querySelector('.card').offsetWidth+parseFloat(getComputedStyle(rail).columnGap);
+  const x=rail.scrollLeft;
+  const next=direction>0 && x>=limit-2 ? 0 : direction<0 && x<=2 ? limit : x+direction*delta;
+  rail.scrollTo({left:next,behavior:'instant'});
+}
+$('#prev').onclick=()=>shiftProject(-1);
+$('#next').onclick=()=>shiftProject(1);
+rail.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    shiftProject(e.key==='ArrowRight'?1:-1);
+  }
+});
+
+const viewer=$('#work-viewer');
+if(viewer && typeof viewer.showModal==='function'){
+  const photo=viewer.querySelector('img'),title=$('#work-project');
+  let photos=[],current=0;
+  function showPhoto(step){
+    current=(current+step+photos.length)%photos.length;
+    photo.alt=title.textContent+' · '+(current+1);
+    photo.src=photos[current];
+    viewer.querySelector('output').textContent=(current+1)+' / '+photos.length;
+  }
+  rail.querySelectorAll('[data-gallery]').forEach(card=>{
+    card.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      title.textContent=card.querySelector('h3').textContent;
+      viewer.querySelector('a').href=card.href;
+      photos=card.dataset.gallery.split(' ');
+      current=0;
+      showPhoto(0);
+      viewer.showModal();
+    });
+  });
+  viewer.querySelector('[data-close]').onclick=()=>viewer.close();
+  viewer.querySelector('[data-back]').onclick=()=>showPhoto(-1);
+  viewer.querySelector('[data-forward]').onclick=()=>showPhoto(1);
+  viewer.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      showPhoto(e.key==='ArrowRight'?1:-1);
+    }
+  });
+  viewer.addEventListener('click',e=>{
+    if(e.target===viewer && !viewer.matches(':hover'))viewer.close();
+  });
+}
 }
 </script>
 <script>
